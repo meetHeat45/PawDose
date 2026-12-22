@@ -1,27 +1,16 @@
-# Personal Planner 2027 — v16 QA & Regression Report
+# Personal Planner 2027 — v17 QA & Regression Report
 
-## Environment
-- Headless Chromium (`412×915` primary + 7 viewport sweep), Node.js `node --check`, isolated single-file test (`/tmp/solo_v16_test/index.html` with no sibling `.css`/`.js` files).
+## Verified Checks (PASS — Isolated Single-File Headless Chromium)
+- **Glassmorphism Audit**: `0` occurrences of `backdrop-filter`, `backdrop-blur`, or `blur-2xl` in `index.html`. Computed `backdropFilter` verified `'none'` on both `.bento-card` and `header`.
+- **Syntax**: `node --check` passed on extracted inline scripts and `sw.js` (`v17`).
+- **Custom Habit Schedules**: Created `Strength training` on Mon/Wed/Fri; verified `scheduleDays: [1, 3, 5]` saved cleanly in `planner_2027_v1`.
+- **Dashboard Widget Toggles**: Toggled `Reading` off in Settings and verified `[data-widget-id="reading"]` hidden on Today without data loss.
+- **All 6 Solid Themes + Data Safety**: Verified 6 distinct solid `backgroundColor` values (`jungle`, `ocean`, `space`, `autumn`, `winter`, `zen`) and byte-for-byte identical `planner_2027_v1` before/after switching.
+- **Expanded Analytics & Weekly Review**: Verified 7 bars each in Water/Sleep/Reading mini-charts, `Monthly comparison`, and saved Weekly Review persisted in `state.weeklyReviews`.
+- **Android Back-Button**: Dispatched `popstate` with `More` drawer open and verified it closed cleanly.
+- **Zero Horizontal Overflow**: Passed at `320, 360, 390, 430, 768, 1024, 1440px`.
+- **Refresh Persistence & Runtime**: Selected theme (`zen`) survived full reload; `JS_ERRORS: 0`.
 
-## Verified Checks (PASS)
-- **Syntax**: `index.html` inline scripts, `themes.js`, `sound.js`, and `sw.js` all passed `node --check`.
-- **All 6 Immersive Themes + Midnight**: Rendered 7 Appearance Studio cards; switching updated `document.body` background color cleanly to 6 distinct palettes (`jungle`, `ocean`, `space`, `autumn`, `winter`, `zen`).
-- **Data Safety**: `localStorage.getItem('planner_2027_v1')` remained **byte-for-byte identical** before and after switching through all themes.
-- **Persistence**: Selected theme (`zen`) survived full browser refresh via separate key `planner_2027_appearance_v1`.
-- **Mobile Bottom Navigation**: Verified `display: grid` on `412px`, `More` drawer opens and navigates to Settings cleanly.
-- **Contextual Greeting**: Rendered time-aware eyebrow (`Winding down · Daily Snapshot`).
-- **Analytics Comparison**: Displayed real-data `7-day avg completion` and `Habit consistency` (with honest prompt when prior-week history is absent).
-- **Zero Horizontal Overflow across 7 Viewports**:
-  - `320px`: `scrollWidth=314 <= clientWidth=314`
-  - `360px`: `scrollWidth=354 <= clientWidth=354`
-  - `390px`: `scrollWidth=384 <= clientWidth=384`
-  - `430px`: `scrollWidth=424 <= clientWidth=424`
-  - `768px`: `scrollWidth=762 <= clientWidth=762`
-  - `1024px`: `scrollWidth=1018 <= clientWidth=1018`
-  - `1440px`: `scrollWidth=1434 <= clientWidth=1434`
-- **Runtime Errors**: `JS_ERRORS: 0` (excluding expected offline CDN/CORS `file://` sandbox warnings).
-
-## Known Limitations (Honest Disclosure)
-- **CDN dependencies on first load**: Tailwind CSS, Lucide icons, and Google Fonts (`DM Sans`, `Fraunces`, `Inter`) require one online load before the service worker caches them for offline use (system fonts fall back gracefully offline).
-- **Web Audio Soundscapes**: Tested button bindings and UI state in headless Chromium; actual audible speaker playback and Android Chrome hardware audio focus were not tested inside the headless VM.
-- **Real Android Device Install / Health Connect**: PWA service worker cache upgrade and manifest JSON are valid, but physical Android Chrome installation and Health Connect integration were not tested on hardware.
+## Known Limitations
+- Previously removed **Clear Your Head** (folded into Focus quick-add in `v7`) and **Move** card (removed in `v9`) remain excluded to honor your earlier requests.
+- Physical Android Chrome PWA install, speaker playback of Web Audio soundscapes, first-load CDN caching (Tailwind/Lucide/fonts), and live screen-reader audit were not performed inside the headless VM.

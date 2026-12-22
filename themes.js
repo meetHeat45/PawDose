@@ -9,6 +9,51 @@
 
   const THEMES = [
     {
+      id: 'muji',
+      name: 'Muji Grid',
+      vibe: '5mm dot grid · graphite ink · terracotta dot',
+      thumbBg: 'linear-gradient(155deg, #f7f6f2 0%, #efede6 100%)',
+      thumbCard: '#fcfbf8',
+      thumbPill: '#c2593f',
+      swatches: ['#f7f6f2', '#e0ddd5', '#2f2e2b', '#c2593f']
+    },
+    {
+      id: 'moleskine',
+      name: 'Moleskine',
+      vibe: 'Archival cream · brown ink · burgundy ribbon',
+      thumbBg: 'linear-gradient(155deg, #f2eadc 0%, #e5dac7 100%)',
+      thumbCard: '#f9f3e8',
+      thumbPill: '#7a2e3a',
+      swatches: ['#f2eadc', '#d6cbb8', '#2b2620', '#7a2e3a']
+    },
+    {
+      id: 'swiss',
+      name: 'Swiss Print',
+      vibe: 'Crisp white · 0px grid · international orange',
+      thumbBg: 'linear-gradient(155deg, #fcfcfb 0%, #efefec 100%)',
+      thumbCard: '#ffffff',
+      thumbPill: '#d94e1f',
+      swatches: ['#ffffff', '#1a1a1a', '#555552', '#d94e1f']
+    },
+    {
+      id: 'linen',
+      name: 'Warm Linen',
+      vibe: 'Evening walnut paper · ivory ink · brass accent',
+      thumbBg: 'linear-gradient(155deg, #29251f 0%, #1f1c18 100%)',
+      thumbCard: '#322c24',
+      thumbPill: '#d4a359',
+      swatches: ['#1f1c18', '#3c362e', '#eae3d5', '#d4a359']
+    },
+    {
+      id: 'midori',
+      name: 'Midori',
+      vibe: 'Japanese stationery · MD cream grid · vermilion mark',
+      thumbBg: 'linear-gradient(155deg, #faf8f3 0%, #f2eee4 100%)',
+      thumbCard: '#fdfcf8',
+      thumbPill: '#2f4858',
+      swatches: ['#faf8f3', '#dcd7cb', '#2f4858', '#b84a39']
+    },
+    {
       id: 'jungle',
       name: 'Jungle',
       vibe: 'Rainforest · emerald glass · sunlit canopy',
@@ -55,8 +100,8 @@
     },
     {
       id: 'zen',
-      name: 'Zen',
-      vibe: 'Minimal sage · warm beige · calm focus',
+      name: 'Paper (Zen)',
+      vibe: 'Handmade cotton paper · ink · Notion calm',
       thumbBg: 'linear-gradient(155deg, #e6e3d8 0%, #d9dfd3 55%, #c9cec2 100%)',
       thumbCard: 'rgba(252, 250, 245, 0.85)',
       thumbPill: '#557153',
@@ -74,7 +119,7 @@
   ];
 
   const VALID_IDS = new Set(THEMES.map(t => t.id));
-  let prefs = { theme: 'midnight', previousTheme: null, animations: true };
+  let prefs = { theme: 'midori', previousTheme: null, animations: true };
   let previewingTheme = null;
 
   function loadPrefs() {
@@ -99,7 +144,7 @@
     const host = document.getElementById('themeAtmosphere');
     if (!host) return;
     host.innerHTML = '';
-    if (!prefs.animations || themeId === 'zen' || themeId === 'midnight') return;
+    if (!prefs.animations || ['zen', 'midori', 'muji', 'moleskine', 'swiss', 'linen', 'midnight'].includes(themeId)) return;
 
     const add = (cls, styleObj) => {
       const el = document.createElement('div');
@@ -173,7 +218,7 @@
     const id = VALID_IDS.has(themeId) ? themeId : 'midnight';
     document.documentElement.setAttribute('data-app-theme', id);
     document.documentElement.setAttribute('data-theme-animations', prefs.animations ? 'on' : 'off');
-    if (id === 'winter' || id === 'zen') {
+    if (id === 'winter' || id === 'zen' || id === 'midori' || id === 'muji' || id === 'moleskine' || id === 'swiss') {
       document.documentElement.classList.remove('dark');
     } else {
       document.documentElement.classList.add('dark');

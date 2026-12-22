@@ -1,21 +1,11 @@
 # Personal Planner 2027 — Changelog
 
-## v16 (Premium Redesign & Mobile-First Upgrade)
-- **Editorial Design System (`design-system.css`)**: Added DM Sans + Fraunces typography with graceful offline fallbacks, tabular numerals across all metrics/timers/charts, serif Diary composer/entries, refined multi-level surface discipline, smooth SVG ring/bar transitions, tactile button press feedback, and consistent focus rings.
-- **Android Mobile-First Navigation**: Added fixed safe-area bottom navigation bar (`Today`, `Goals`, `Diary`, `Stats`, `More`) on `< 768px` with a slide-up drawer for `Calendar`, `2027 Roadmap`, `Streaks`, and `Settings & Themes`.
-- **Optional Offline Ambient Soundscapes (`sound.js`)**: Pure Web Audio API synthesized ambient environments (Jungle, Ocean, Space, Autumn, Winter, Zen) with Play/Pause, Volume slider, and Mute controls inside Appearance Studio. Never autoplays.
-- **Contextual Greeting**: Dynamic time-of-day greeting (`Good morning`, `Good afternoon`, `Good evening`, `Winding down`, `Quiet night`) in Daily Snapshot.
-- **Analytics Upgrade**: Updated heading to `Last 7 calendar days` and added `7-day avg completion`, prior-week comparison (computed only from real saved records), and `Habit consistency`.
-- **Self-Contained `index.html`**: `themes.css`, `design-system.css`, `themes.js`, and `sound.js` are all inlined inside `index.html` so it works cleanly in standalone Canvas previews and single-file deploys while modular copies remain in the ZIP.
-- **Service Worker**: Bumped to `personal-planner-2027-v16` with updated `APP_SHELL`.
-
-## v15
-- Fixed external `./themes.css` and `./themes.js` failure in standalone `index.html` previews by inlining both files.
-- Fixed CSS rule that overrode `position: fixed` on modals, `#toast`, and `#themePreviewBar`.
-- Extended nested slate surface/border tinting to all six immersive themes.
-
-## v14
-- Added complete **Theme & Appearance Studio** (`Jungle`, `Ocean`, `Space`, `Autumn`, `Winter`, `Zen`, plus `Midnight`) with live preview bar, revert to previous theme, and animations toggle.
-- Fixed true 7-calendar-day analytics with dashed `"No data"` gap bars and replaced `Avg. movement` with `Avg. reading`.
-- Added Goal & Milestone editing preserving completion state for unchanged milestones.
-- Added valid `YYYY-MM-DD` `isoDate` fields to starter diary entries.
+## v17 (Zero-Glassmorphism Solid Editorial Redesign & Feature Completion)
+- **Zero Glassmorphism**: Removed **100%** of `backdrop-filter`, `backdrop-blur-*`, and `blur-2xl` rules (`0` remaining across HTML/CSS). Replaced frosty translucent cards with solid, tactile matte/paper surfaces, crisp `1px` borders, and subtle elevation shadows across every theme, header, modal, bottom nav, and drawer.
+- **6 Solid Immersive Themes + Midnight**: Rewrote `Jungle`, `Ocean`, `Space`, `Autumn`, `Winter`, and `Zen` as opaque editorial palettes (botanical slate-green, marine ink, matte obsidian-indigo, espresso-walnut copper, Scandinavian porcelain, warm archival linen).
+- **Dashboard Layout Customizer**: Added `Settings → Dashboard layout` toggles to show/hide `Today's Focus`, `Water`, `Sleep`, `Habits`, `Reading`, and `Mood & Energy` (persisted in `state.widgetPrefs`, never deleting hidden data).
+- **Custom Habit Schedules**: Added `M–S` day selector pills when creating habits, schedule badges on habit rows, and scheduled-day habit counts.
+- **Expanded Real-Data Analytics**: Added 7-day mini trend charts for **Water**, **Sleep**, and **Reading**, **Monthly comparison** (this month vs last month), and **Goal progress breakdown** bars.
+- **Guided Weekly Review**: Added `Weekly review` inside **Stats** with a live 7-day summary and 3 persisted prompts (`Biggest win`, `What slowed me down`, `Focus for next week`) saved under `state.weeklyReviews`.
+- **Android Back-Button Support**: Added `history.pushState` / `popstate` routing so Back closes the `More` drawer or open modals first before stepping back through tabs.
+- **Service Worker**: Bumped to `personal-planner-2027-v17`.

@@ -52,7 +52,6 @@
       background: linear-gradient(180deg, rgba(24, 33, 52, 0.86) 0%, rgba(15, 22, 36, 0.92) 100%);
       border: 1px solid rgba(148, 163, 184, 0.14);
       box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      backdrop-filter: blur(12px);
     }
     .bento-card:hover {
       border-color: rgba(141, 162, 251, 0.28);
@@ -166,275 +165,252 @@
   </style>
   <style id="themeStudioStyles">
 /* =====================================================================
-   PERSONAL PLANNER 2027 — THEME & APPEARANCE STUDIO (v14)
-   6 Complete Immersive Themes + Midnight Default
-   100% Offline • Zero External Images • GPU-Friendly Animations
+   PERSONAL PLANNER 2027 — SOLID EDITORIAL THEMES (v17)
+   ZERO GLASSMORPHISM • ZERO BACKDROP BLUR • ZERO NEON GLOW
+   6 Complete Matte/Paper Environments + Midnight Default
+   100% Offline • Zero External Images • High-Contrast Accessible
    ===================================================================== */
 
 :root,
 html[data-app-theme="midnight"] {
   --planner-accent: #8da2fb;
-  --planner-accent-deep: #6875f5;
-  --t-bg: #070a12;
-  --t-bg-image:
-    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(99, 102, 241, 0.16), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 85% 15%, rgba(167, 139, 250, 0.11), transparent 55%),
-    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(56, 189, 248, 0.08), transparent 60%);
-  --t-card-bg: linear-gradient(155deg, rgba(22, 31, 52, 0.88) 0%, rgba(14, 20, 35, 0.92) 100%);
-  --t-card-border: rgba(148, 163, 184, 0.16);
-  --t-card-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --t-header-bg: rgba(9, 13, 22, 0.86);
-  --t-nav-bg: rgba(15, 23, 42, 0.78);
-  --t-surface-subtle: rgba(2, 6, 23, 0.58);
-  --t-surface-hover: rgba(30, 41, 59, 0.82);
-  --t-btn-bg: rgba(30, 41, 59, 0.72);
-  --t-btn-border: rgba(148, 163, 184, 0.22);
-  --t-text: #f1f5f9;
-  --t-text-heading: #ffffff;
-  --t-text-muted: #94a3b8;
-  --t-text-soft: #cbd5e1;
-  --t-accent-text: #0f172a;
+  --planner-accent-deep: #6366f1;
+  --t-bg: #0c0f16;
+  --t-bg-image: none;
+  --t-card-bg: #151923;
+  --t-card-border: #252b3b;
+  --t-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  --t-header-bg: #10131c;
+  --t-nav-bg: #171c28;
+  --t-surface-subtle: #11151f;
+  --t-surface-hover: #1e2433;
+  --t-btn-bg: #1d2230;
+  --t-btn-border: #2f374b;
+  --t-text: #e6eaf2;
+  --t-text-heading: #f8fafc;
+  --t-text-muted: #8f9bb0;
+  --t-text-soft: #c7d0df;
+  --t-accent-text: #0b0f19;
   --t-ring-start: #8da2fb;
-  --t-ring-end: #fcd34d;
-  --t-bar-start: #818cf8;
+  --t-ring-end: #f5c96b;
+  --t-bar-start: #7b93f8;
   --t-bar-end: #34d399;
-  --t-scroll-track: #0b1120;
-  --t-scroll-thumb: #334155;
-  --t-badge-bg: rgba(99, 102, 241, 0.18);
+  --t-scroll-track: #0c0f16;
+  --t-scroll-thumb: #2f374b;
+  --t-badge-bg: #222940;
   --t-badge-text: #c7d2fe;
-  --t-badge-border: rgba(129, 140, 248, 0.30);
+  --t-badge-border: #38446b;
   --t-is-light: 0;
   color-scheme: dark;
 }
 
-/* 1. JUNGLE THEME — Deep rainforest, emerald glass, filtered sunlight */
+/* 1. JUNGLE THEME — Deep botanical slate-green, matte moss paper, sunlit sage */
 html[data-app-theme="jungle"] {
-  --planner-accent: #34d399;
-  --planner-accent-deep: #059669;
-  --t-bg: #04130d;
-  --t-bg-image:
-    radial-gradient(ellipse 90% 55% at 18% -5%, rgba(52, 211, 153, 0.22), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 88% 10%, rgba(163, 230, 53, 0.12), transparent 55%),
-    radial-gradient(ellipse 80% 55% at 50% 105%, rgba(6, 78, 59, 0.65), transparent 65%),
-    repeating-linear-gradient(125deg, rgba(16, 185, 129, 0.03) 0px, rgba(16, 185, 129, 0.03) 2px, transparent 2px, transparent 26px);
-  --t-card-bg: linear-gradient(155deg, rgba(10, 42, 30, 0.84) 0%, rgba(6, 28, 20, 0.90) 100%);
-  --t-card-border: rgba(74, 222, 128, 0.20);
-  --t-card-shadow: 0 12px 32px -12px rgba(0, 12, 8, 0.72), inset 0 1px 0 rgba(167, 243, 208, 0.10);
-  --t-header-bg: rgba(4, 20, 14, 0.86);
-  --t-nav-bg: rgba(8, 34, 24, 0.82);
-  --t-surface-subtle: rgba(3, 18, 12, 0.65);
-  --t-surface-hover: rgba(16, 62, 44, 0.82);
-  --t-btn-bg: rgba(13, 52, 37, 0.76);
-  --t-btn-border: rgba(74, 222, 128, 0.25);
-  --t-text: #ecfdf5;
-  --t-text-heading: #f0fdf4;
-  --t-text-muted: #86efac;
-  --t-text-soft: #bbf7d0;
-  --t-accent-text: #052e16;
-  --t-ring-start: #34d399;
-  --t-ring-end: #bef264;
-  --t-bar-start: #10b981;
-  --t-bar-end: #a3e635;
-  --t-scroll-track: #04130d;
-  --t-scroll-thumb: #14532d;
-  --t-badge-bg: rgba(16, 185, 129, 0.20);
-  --t-badge-text: #a7f3d0;
-  --t-badge-border: rgba(52, 211, 153, 0.35);
+  --planner-accent: #52c994;
+  --planner-accent-deep: #258f62;
+  --t-bg: #0b1712;
+  --t-bg-image: repeating-linear-gradient(125deg, rgba(82, 201, 148, 0.025) 0px, rgba(82, 201, 148, 0.025) 1px, transparent 1px, transparent 28px);
+  --t-card-bg: #12231b;
+  --t-card-border: #213d30;
+  --t-card-shadow: 0 3px 10px rgba(3, 10, 7, 0.34);
+  --t-header-bg: #0d1c16;
+  --t-nav-bg: #152a20;
+  --t-surface-subtle: #0e1d17;
+  --t-surface-hover: #1a3428;
+  --t-btn-bg: #193126;
+  --t-btn-border: #2b503f;
+  --t-text: #e4f2eb;
+  --t-text-heading: #f3fbf7;
+  --t-text-muted: #8ab49f;
+  --t-text-soft: #bfd9cc;
+  --t-accent-text: #062115;
+  --t-ring-start: #52c994;
+  --t-ring-end: #c3e88d;
+  --t-bar-start: #37b47c;
+  --t-bar-end: #a3d977;
+  --t-scroll-track: #0b1712;
+  --t-scroll-thumb: #2b503f;
+  --t-badge-bg: #1b382a;
+  --t-badge-text: #9ee8c5;
+  --t-badge-border: #2f5e48;
   color-scheme: dark;
 }
 
-/* 2. OCEAN THEME — Deep navy sea, aqua glass, underwater light */
+/* 2. OCEAN THEME — Deep marine ink, matte slate-navy, crisp aqua */
 html[data-app-theme="ocean"] {
-  --planner-accent: #22d3ee;
-  --planner-accent-deep: #0284c7;
-  --t-bg: #03111f;
-  --t-bg-image:
-    radial-gradient(ellipse 95% 55% at 50% -10%, rgba(34, 211, 238, 0.22), transparent 60%),
-    radial-gradient(ellipse 65% 45% at 10% 35%, rgba(14, 165, 233, 0.16), transparent 60%),
-    radial-gradient(ellipse 75% 50% at 90% 90%, rgba(8, 145, 178, 0.22), transparent 60%),
-    repeating-radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.04) 0px, transparent 18px, transparent 42px);
-  --t-card-bg: linear-gradient(155deg, rgba(8, 42, 68, 0.80) 0%, rgba(5, 26, 46, 0.88) 100%);
-  --t-card-border: rgba(56, 189, 248, 0.22);
-  --t-card-shadow: 0 12px 34px -12px rgba(0, 8, 22, 0.72), inset 0 1px 0 rgba(186, 230, 253, 0.12);
-  --t-header-bg: rgba(3, 18, 34, 0.86);
-  --t-nav-bg: rgba(7, 34, 56, 0.82);
-  --t-surface-subtle: rgba(2, 16, 30, 0.65);
-  --t-surface-hover: rgba(14, 58, 92, 0.82);
-  --t-btn-bg: rgba(12, 48, 76, 0.78);
-  --t-btn-border: rgba(56, 189, 248, 0.26);
-  --t-text: #e0f2fe;
-  --t-text-heading: #f0f9ff;
-  --t-text-muted: #7dd3fc;
-  --t-text-soft: #bae6fd;
-  --t-accent-text: #082f49;
-  --t-ring-start: #22d3ee;
-  --t-ring-end: #60a5fa;
-  --t-bar-start: #06b6d4;
-  --t-bar-end: #3b82f6;
-  --t-scroll-track: #03111f;
-  --t-scroll-thumb: #0c4a6e;
-  --t-badge-bg: rgba(6, 182, 212, 0.20);
-  --t-badge-text: #a5f3fc;
-  --t-badge-border: rgba(34, 211, 238, 0.35);
+  --planner-accent: #4cc2e8;
+  --planner-accent-deep: #157ba6;
+  --t-bg: #091521;
+  --t-bg-image: repeating-linear-gradient(180deg, rgba(76, 194, 232, 0.02) 0px, rgba(76, 194, 232, 0.02) 1px, transparent 1px, transparent 22px);
+  --t-card-bg: #102131;
+  --t-card-border: #1e3a54;
+  --t-card-shadow: 0 3px 10px rgba(2, 10, 18, 0.36);
+  --t-header-bg: #0c1a27;
+  --t-nav-bg: #13283b;
+  --t-surface-subtle: #0d1c2b;
+  --t-surface-hover: #173047;
+  --t-btn-bg: #162e44;
+  --t-btn-border: #274b6b;
+  --t-text: #e2eff8;
+  --t-text-heading: #f2f8fc;
+  --t-text-muted: #84adc8;
+  --t-text-soft: #bcd5e6;
+  --t-accent-text: #062133;
+  --t-ring-start: #4cc2e8;
+  --t-ring-end: #7aa8f8;
+  --t-bar-start: #2ea8d4;
+  --t-bar-end: #5f8ff0;
+  --t-scroll-track: #091521;
+  --t-scroll-thumb: #274b6b;
+  --t-badge-bg: #17344d;
+  --t-badge-text: #9be0f7;
+  --t-badge-border: #2b5980;
   color-scheme: dark;
 }
 
-/* 3. SPACE THEME — Midnight cosmos, nebula glow, electric violet glass */
+/* 3. SPACE THEME — Matte obsidian-indigo, warm slate-violet ink, crisp stars */
 html[data-app-theme="space"] {
-  --planner-accent: #c084fc;
-  --planner-accent-deep: #6366f1;
-  --t-bg: #04020d;
-  --t-bg-image:
-    radial-gradient(ellipse 70% 50% at 15% 15%, rgba(139, 92, 246, 0.28), transparent 60%),
-    radial-gradient(ellipse 65% 45% at 85% 20%, rgba(56, 189, 248, 0.18), transparent 55%),
-    radial-gradient(ellipse 80% 55% at 50% 95%, rgba(217, 70, 239, 0.16), transparent 65%);
-  --t-card-bg: linear-gradient(155deg, rgba(24, 15, 52, 0.80) 0%, rgba(12, 8, 28, 0.88) 100%);
-  --t-card-border: rgba(192, 132, 252, 0.24);
-  --t-card-shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(233, 213, 255, 0.12);
-  --t-header-bg: rgba(7, 4, 18, 0.88);
-  --t-nav-bg: rgba(20, 12, 42, 0.82);
-  --t-surface-subtle: rgba(6, 3, 16, 0.68);
-  --t-surface-hover: rgba(46, 26, 86, 0.80);
-  --t-btn-bg: rgba(34, 20, 68, 0.78);
-  --t-btn-border: rgba(192, 132, 252, 0.28);
-  --t-text: #f5f3ff;
-  --t-text-heading: #ffffff;
-  --t-text-muted: #c4b5fd;
-  --t-text-soft: #ddd6fe;
-  --t-accent-text: #1e1b4b;
-  --t-ring-start: #c084fc;
-  --t-ring-end: #38bdf8;
-  --t-bar-start: #a855f7;
-  --t-bar-end: #38bdf8;
-  --t-scroll-track: #04020d;
-  --t-scroll-thumb: #4c1d95;
-  --t-badge-bg: rgba(168, 85, 247, 0.22);
-  --t-badge-text: #e9d5ff;
-  --t-badge-border: rgba(192, 132, 252, 0.36);
+  --planner-accent: #b794f6;
+  --planner-accent-deep: #6b4cd6;
+  --t-bg: #0d0b17;
+  --t-bg-image: radial-gradient(rgba(226, 232, 240, 0.08) 1px, transparent 1px);
+  --t-card-bg: #171427;
+  --t-card-border: #2d2749;
+  --t-card-shadow: 0 3px 10px rgba(4, 2, 10, 0.42);
+  --t-header-bg: #110e1d;
+  --t-nav-bg: #1c1830;
+  --t-surface-subtle: #121020;
+  --t-surface-hover: #241f3d;
+  --t-btn-bg: #221d39;
+  --t-btn-border: #3a325c;
+  --t-text: #eae6f7;
+  --t-text-heading: #f8f6fc;
+  --t-text-muted: #9c92bf;
+  --t-text-soft: #cdc6e4;
+  --t-accent-text: #160e2e;
+  --t-ring-start: #b794f6;
+  --t-ring-end: #67c6f7;
+  --t-bar-start: #9b72f2;
+  --t-bar-end: #5ab2ee;
+  --t-scroll-track: #0d0b17;
+  --t-scroll-thumb: #3a325c;
+  --t-badge-bg: #282145;
+  --t-badge-text: #d6c5fb;
+  --t-badge-border: #433770;
   color-scheme: dark;
 }
 
-/* 4. AUTUMN THEME — Warm espresso forest, amber & burnt-orange glass */
+/* 4. AUTUMN THEME — Warm espresso-walnut, matte copper & amber stationery */
 html[data-app-theme="autumn"] {
-  --planner-accent: #f59e0b;
-  --planner-accent-deep: #c2410c;
-  --t-bg: #160c07;
-  --t-bg-image:
-    radial-gradient(ellipse 85% 50% at 20% 0%, rgba(245, 158, 11, 0.20), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 85% 15%, rgba(234, 88, 12, 0.18), transparent 55%),
-    radial-gradient(ellipse 80% 55% at 50% 100%, rgba(120, 53, 15, 0.35), transparent 65%),
-    repeating-linear-gradient(135deg, rgba(251, 146, 60, 0.03) 0px, rgba(251, 146, 60, 0.03) 2px, transparent 2px, transparent 30px);
-  --t-card-bg: linear-gradient(155deg, rgba(46, 25, 14, 0.86) 0%, rgba(30, 16, 9, 0.92) 100%);
-  --t-card-border: rgba(251, 146, 60, 0.24);
-  --t-card-shadow: 0 12px 32px -12px rgba(10, 4, 0, 0.72), inset 0 1px 0 rgba(254, 215, 170, 0.10);
-  --t-header-bg: rgba(24, 12, 7, 0.88);
-  --t-nav-bg: rgba(42, 22, 12, 0.82);
-  --t-surface-subtle: rgba(18, 9, 5, 0.65);
-  --t-surface-hover: rgba(74, 38, 18, 0.82);
-  --t-btn-bg: rgba(62, 32, 16, 0.78);
-  --t-btn-border: rgba(251, 146, 60, 0.28);
-  --t-text: #fff7ed;
-  --t-text-heading: #ffedd5;
-  --t-text-muted: #fdba74;
-  --t-text-soft: #fed7aa;
-  --t-accent-text: #2c1002;
-  --t-ring-start: #fbbf24;
-  --t-ring-end: #f97316;
-  --t-bar-start: #f59e0b;
-  --t-bar-end: #ea580c;
-  --t-scroll-track: #160c07;
-  --t-scroll-thumb: #7c2d12;
-  --t-badge-bg: rgba(245, 158, 11, 0.20);
-  --t-badge-text: #fde68a;
-  --t-badge-border: rgba(251, 191, 36, 0.35);
+  --planner-accent: #e89b4c;
+  --planner-accent-deep: #b85d1c;
+  --t-bg: #18110c;
+  --t-bg-image: repeating-linear-gradient(90deg, rgba(232, 155, 76, 0.02) 0px, rgba(232, 155, 76, 0.02) 1px, transparent 1px, transparent 24px);
+  --t-card-bg: #241a13;
+  --t-card-border: #3f2d21;
+  --t-card-shadow: 0 3px 10px rgba(8, 4, 2, 0.38);
+  --t-header-bg: #1d140e;
+  --t-nav-bg: #2b1f16;
+  --t-surface-subtle: #1e150f;
+  --t-surface-hover: #33241a;
+  --t-btn-bg: #302218;
+  --t-btn-border: #4f392a;
+  --t-text: #f3e8dd;
+  --t-text-heading: #fcf5ee;
+  --t-text-muted: #b59a84;
+  --t-text-soft: #dbc9b8;
+  --t-accent-text: #221104;
+  --t-ring-start: #e89b4c;
+  --t-ring-end: #d9663c;
+  --t-bar-start: #e08d3c;
+  --t-bar-end: #cc5c34;
+  --t-scroll-track: #18110c;
+  --t-scroll-thumb: #4f392a;
+  --t-badge-bg: #3a2619;
+  --t-badge-text: #f6cfa4;
+  --t-badge-border: #613f28;
   color-scheme: dark;
 }
 
-/* 5. WINTER THEME — Cool frosted white, icy-blue & silver glass */
+/* 5. WINTER THEME — Scandinavian matte porcelain & icy slate paper */
 html[data-app-theme="winter"] {
-  --planner-accent: #0284c7;
-  --planner-accent-deep: #0369a1;
-  --t-bg: #eef5fc;
-  --t-bg-image:
-    radial-gradient(ellipse 90% 55% at 15% 0%, rgba(186, 230, 253, 0.85), transparent 60%),
-    radial-gradient(ellipse 75% 50% at 88% 12%, rgba(224, 231, 255, 0.80), transparent 55%),
-    radial-gradient(ellipse 80% 55% at 50% 100%, rgba(203, 213, 225, 0.55), transparent 65%);
-  --t-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(241, 247, 253, 0.80) 100%);
-  --t-card-border: rgba(148, 163, 184, 0.35);
-  --t-card-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --t-header-bg: rgba(248, 251, 255, 0.88);
-  --t-nav-bg: rgba(226, 236, 248, 0.85);
-  --t-surface-subtle: rgba(241, 246, 252, 0.92);
-  --t-surface-hover: rgba(224, 238, 252, 0.95);
-  --t-btn-bg: rgba(226, 236, 248, 0.88);
-  --t-btn-border: rgba(148, 163, 184, 0.42);
-  --t-text: #0f172a;
-  --t-text-heading: #020617;
-  --t-text-muted: #475569;
+  --planner-accent: #1d6fa3;
+  --planner-accent-deep: #134e75;
+  --t-bg: #eef2f6;
+  --t-bg-image: none;
+  --t-card-bg: #ffffff;
+  --t-card-border: #d5dde7;
+  --t-card-shadow: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --t-header-bg: #f7f9fb;
+  --t-nav-bg: #e3e9f0;
+  --t-surface-subtle: #f4f6f9;
+  --t-surface-hover: #e8eef4;
+  --t-btn-bg: #edf1f6;
+  --t-btn-border: #cbd5e1;
+  --t-text: #1e293b;
+  --t-text-heading: #0f172a;
+  --t-text-muted: #5a697d;
   --t-text-soft: #334155;
   --t-accent-text: #ffffff;
-  --t-ring-start: #0284c7;
-  --t-ring-end: #38bdf8;
-  --t-bar-start: #0284c7;
-  --t-bar-end: #6366f1;
-  --t-scroll-track: #e2e8f0;
-  --t-scroll-thumb: #94a3b8;
-  --t-badge-bg: rgba(2, 132, 199, 0.12);
-  --t-badge-text: #0369a1;
-  --t-badge-border: rgba(2, 132, 199, 0.28);
+  --t-ring-start: #1d6fa3;
+  --t-ring-end: #4b9cd3;
+  --t-bar-start: #1d6fa3;
+  --t-bar-end: #3f72af;
+  --t-scroll-track: #e3e9f0;
+  --t-scroll-thumb: #9fb0c4;
+  --t-badge-bg: #e0eef7;
+  --t-badge-text: #134e75;
+  --t-badge-border: #b8d6ea;
   --t-is-light: 1;
   color-scheme: light;
 }
 
-/* 6. ZEN THEME — Calm sage, warm beige & parchment minimalism */
+/* 6. ZEN THEME — Warm archival linen, sage ink & quiet stationery */
 html[data-app-theme="zen"] {
-  --planner-accent: #557153;
-  --planner-accent-deep: #3e563c;
-  --t-bg: #f3f1ea;
-  --t-bg-image:
-    radial-gradient(ellipse 85% 55% at 18% 0%, rgba(182, 200, 178, 0.42), transparent 60%),
-    radial-gradient(ellipse 75% 50% at 88% 12%, rgba(223, 213, 195, 0.55), transparent 58%),
-    radial-gradient(ellipse 80% 55% at 50% 100%, rgba(209, 216, 203, 0.40), transparent 65%);
-  --t-card-bg: linear-gradient(155deg, rgba(252, 250, 245, 0.94) 0%, rgba(244, 240, 231, 0.90) 100%);
-  --t-card-border: rgba(132, 145, 126, 0.28);
-  --t-card-shadow: 0 8px 22px -12px rgba(45, 55, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  --t-header-bg: rgba(246, 244, 237, 0.92);
-  --t-nav-bg: rgba(232, 228, 217, 0.88);
-  --t-surface-subtle: rgba(239, 235, 226, 0.85);
-  --t-surface-hover: rgba(225, 221, 209, 0.92);
-  --t-btn-bg: rgba(232, 228, 217, 0.86);
-  --t-btn-border: rgba(132, 145, 126, 0.34);
-  --t-text: #2c352d;
-  --t-text-heading: #1d241e;
-  --t-text-muted: #626e61;
-  --t-text-soft: #435043;
-  --t-accent-text: #f8f7f2;
-  --t-ring-start: #557153;
-  --t-ring-end: #9caf88;
-  --t-bar-start: #557153;
-  --t-bar-end: #8fa382;
-  --t-scroll-track: #e6e2d8;
-  --t-scroll-thumb: #9ca896;
-  --t-badge-bg: rgba(85, 113, 83, 0.12);
-  --t-badge-text: #3e563c;
-  --t-badge-border: rgba(85, 113, 83, 0.28);
+  --planner-accent: #4d6b4c;
+  --planner-accent-deep: #374f36;
+  --t-bg: #f2efe7;
+  --t-bg-image: none;
+  --t-card-bg: #fcfaf5;
+  --t-card-border: #dad4c5;
+  --t-card-shadow: 0 2px 6px rgba(42, 38, 28, 0.05);
+  --t-header-bg: #f7f4ec;
+  --t-nav-bg: #e7e2d5;
+  --t-surface-subtle: #f1ede3;
+  --t-surface-hover: #e6e0d2;
+  --t-btn-bg: #ebe6d9;
+  --t-btn-border: #cfc8b6;
+  --t-text: #2c332b;
+  --t-text-heading: #1b211a;
+  --t-text-muted: #5e665c;
+  --t-text-soft: #414a40;
+  --t-accent-text: #f8f6f0;
+  --t-ring-start: #4d6b4c;
+  --t-ring-end: #8fa382;
+  --t-bar-start: #4d6b4c;
+  --t-bar-end: #7c9473;
+  --t-scroll-track: #e7e2d5;
+  --t-scroll-thumb: #b2ac9c;
+  --t-badge-bg: #e2e8de;
+  --t-badge-text: #344a33;
+  --t-badge-border: #c1ccb9;
   --t-is-light: 1;
   color-scheme: light;
+}
+
+/* Subtle dot pattern spacing for Space */
+html[data-app-theme="space"] body {
+  background-size: 48px 48px;
 }
 
 /* =====================================================================
-   GLOBAL THEME APPLICATION (transforms EVERY surface & control)
+   GLOBAL SOLID SURFACE APPLICATION (ZERO GLASSMORPHISM)
    ===================================================================== */
 html[data-app-theme] body {
   background-color: var(--t-bg) !important;
   background-image: var(--t-bg-image) !important;
-  background-attachment: fixed;
   color: var(--t-text) !important;
-  transition: background-color 0.35s ease, color 0.25s ease;
-}
-
-html[data-app-theme="zen"] body {
-  letter-spacing: 0.01em;
+  transition: background-color 0.25s ease, color 0.2s ease;
 }
 
 html[data-app-theme] header {
@@ -449,26 +425,27 @@ html[data-app-theme] header nav {
 
 html[data-app-theme] .bento-card {
   background: var(--t-card-bg) !important;
-  border-color: var(--t-card-border) !important;
+  border: 1px solid var(--t-card-border) !important;
   box-shadow: var(--t-card-shadow) !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition: background 0.35s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
 }
 
 html[data-app-theme] .glass-btn {
   background: var(--t-btn-bg) !important;
-  border-color: var(--t-btn-border) !important;
+  border: 1px solid var(--t-btn-border) !important;
   color: var(--t-text) !important;
 }
-
 html[data-app-theme] .glass-btn:hover {
   background: var(--t-surface-hover) !important;
 }
 
 html[data-app-theme] .accent-btn {
-  background: linear-gradient(135deg, var(--planner-accent), var(--planner-accent-deep)) !important;
+  background: var(--planner-accent) !important;
   color: var(--t-accent-text) !important;
+  border: 1px solid transparent !important;
+}
+html[data-app-theme] .accent-btn:hover {
+  filter: brightness(0.95);
 }
 
 html[data-app-theme] input,
@@ -478,19 +455,18 @@ html[data-app-theme] select {
   border-color: var(--t-card-border) !important;
   color: var(--t-text-heading) !important;
 }
-
 html[data-app-theme] input::placeholder,
 html[data-app-theme] textarea::placeholder {
   color: var(--t-text-muted) !important;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 html[data-app-theme] #toast {
-  background: linear-gradient(135deg, var(--planner-accent), var(--planner-accent-deep)) !important;
+  background: var(--planner-accent) !important;
   color: var(--t-accent-text) !important;
 }
 
-/* Theme-aware scrollbars */
+/* Scrollbars */
 html[data-app-theme] * {
   scrollbar-color: var(--t-scroll-thumb) var(--t-scroll-track);
 }
@@ -501,18 +477,40 @@ html[data-app-theme] ::-webkit-scrollbar-thumb {
   border-radius: 999px;
 }
 
-/* Active nav tab pill uses theme accent */
+/* Active nav tab pill */
 html[data-app-theme] .nav-tab[aria-current="page"] {
   background: var(--t-badge-bg) !important;
   color: var(--t-badge-text) !important;
   border-color: var(--t-badge-border) !important;
 }
 
-/* Progress ring gradient stops respond to theme */
+/* Progress ring & bar colors */
 html[data-app-theme] #ringGrad stop:first-child { stop-color: var(--t-ring-start); }
 html[data-app-theme] #ringGrad stop:last-child { stop-color: var(--t-ring-end); }
 html[data-app-theme] #monthProgressBar {
-  background: linear-gradient(90deg, var(--t-bar-start), var(--t-bar-end)) !important;
+  background: var(--planner-accent) !important;
+}
+
+/* Solid nested surfaces & borders for ALL immersive themes */
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/40,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/50,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/55,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/60,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/65,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/70,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-900\/50,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-900\/60,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-900\/70,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-900\/80 {
+  background-color: var(--t-surface-subtle) !important;
+}
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-800,
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-800\/80,
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-800\/90,
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-700,
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-700\/70,
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-700\/80 {
+  border-color: var(--t-card-border) !important;
 }
 
 /* Light-surface themes (Winter & Zen) readability overrides */
@@ -538,53 +536,19 @@ html[data-app-theme="winter"] .text-amber-200,
 html[data-app-theme="zen"] .text-amber-200,
 html[data-app-theme="winter"] .text-amber-300,
 html[data-app-theme="zen"] .text-amber-300 { color: var(--planner-accent-deep) !important; }
-html[data-app-theme="winter"] .bg-slate-950\/50,
-html[data-app-theme="winter"] .bg-slate-950\/55,
-html[data-app-theme="winter"] .bg-slate-950\/60,
-html[data-app-theme="winter"] .bg-slate-950\/65,
-html[data-app-theme="winter"] .bg-slate-950\/70,
-html[data-app-theme="winter"] .bg-slate-950\/40,
-html[data-app-theme="winter"] .bg-slate-900\/50,
-html[data-app-theme="winter"] .bg-slate-900\/60,
-html[data-app-theme="winter"] .bg-slate-900\/80,
-html[data-app-theme="zen"] .bg-slate-950\/50,
-html[data-app-theme="zen"] .bg-slate-950\/55,
-html[data-app-theme="zen"] .bg-slate-950\/60,
-html[data-app-theme="zen"] .bg-slate-950\/65,
-html[data-app-theme="zen"] .bg-slate-950\/70,
-html[data-app-theme="zen"] .bg-slate-950\/40,
-html[data-app-theme="zen"] .bg-slate-900\/50,
-html[data-app-theme="zen"] .bg-slate-900\/60,
-html[data-app-theme="zen"] .bg-slate-900\/80 {
-  background-color: var(--t-surface-subtle) !important;
-}
 html[data-app-theme="winter"] .bg-slate-800,
 html[data-app-theme="winter"] .bg-slate-800\/70,
 html[data-app-theme="winter"] .bg-slate-800\/80,
+html[data-app-theme="winter"] .bg-slate-800\/90,
 html[data-app-theme="zen"] .bg-slate-800,
 html[data-app-theme="zen"] .bg-slate-800\/70,
-html[data-app-theme="zen"] .bg-slate-800\/80 {
+html[data-app-theme="zen"] .bg-slate-800\/80,
+html[data-app-theme="zen"] .bg-slate-800\/90 {
   background-color: var(--t-surface-hover) !important;
 }
-html[data-app-theme="winter"] .border-slate-800,
-html[data-app-theme="winter"] .border-slate-800\/80,
-html[data-app-theme="winter"] .border-slate-800\/90,
-html[data-app-theme="winter"] .border-slate-700,
-html[data-app-theme="winter"] .border-slate-700\/70,
-html[data-app-theme="winter"] .border-slate-700\/80,
-html[data-app-theme="zen"] .border-slate-800,
-html[data-app-theme="zen"] .border-slate-800\/80,
-html[data-app-theme="zen"] .border-slate-800\/90,
-html[data-app-theme="zen"] .border-slate-700,
-html[data-app-theme="zen"] .border-slate-700\/70,
-html[data-app-theme="zen"] .border-slate-700\/80 {
-  border-color: var(--t-card-border) !important;
-}
 
-/* Keep main UI above decorative atmosphere layer without breaking fixed modals/toasts */
-main, footer {
-  position: relative;
-}
+/* Layering without overriding fixed modals/toasts */
+main, footer { position: relative; }
 header { z-index: 40; }
 main { z-index: 10; }
 #toast { z-index: 60; }
@@ -593,35 +557,10 @@ html[data-app-theme] #themePreviewBar {
   background: var(--t-card-bg);
   border-color: var(--planner-accent);
   color: var(--t-text-heading);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
-/* Nested surface & border tinting for ALL immersive themes */
-html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/40,
-html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/50,
-html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/55,
-html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/60,
-html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/65,
-html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/70,
-html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-900\/50,
-html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-900\/60,
-html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-900\/70,
-html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-900\/80 {
-  background-color: var(--t-surface-subtle) !important;
-}
-html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-800,
-html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-800\/80,
-html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-800\/90,
-html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-700,
-html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-700\/70,
-html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-700\/80 {
-  border-color: var(--t-card-border) !important;
-}
-
-/* =====================================================================
-   LIGHTWEIGHT ATMOSPHERE LAYER & SUBTLE ANIMATIONS
-   ===================================================================== */
+/* Subtle optional atmosphere layer (solid shapes, zero blur) */
 #themeAtmosphere {
   position: fixed;
   inset: 0;
@@ -629,139 +568,101 @@ html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-700\/80 {
   pointer-events: none;
   overflow: hidden;
 }
-
-.atmo-item {
-  position: absolute;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-/* Jungle: sunlit dust motes + soft canopy beam */
+.atmo-item { position: absolute; pointer-events: none; will-change: transform, opacity; }
 .atmo-jungle-beam {
-  top: -20%;
-  left: -10%;
-  width: 65vw;
-  height: 120vh;
-  background: linear-gradient(120deg, rgba(167, 243, 208, 0.08), rgba(163, 230, 53, 0.03), transparent 70%);
+  top: -10%; left: -5%; width: 45vw; height: 110vh;
+  background: linear-gradient(120deg, rgba(167, 243, 208, 0.045), transparent 65%);
   transform: rotate(-8deg);
-  animation: jungleBeam 14s ease-in-out infinite alternate;
+  animation: jungleBeam 16s ease-in-out infinite alternate;
 }
 .atmo-jungle-mote {
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(190, 242, 100, 0.65), transparent 70%);
+  background: rgba(163, 230, 53, 0.32);
   animation: floatUp linear infinite;
 }
-
-/* Ocean: gentle caustics + rising bubbles */
 .atmo-ocean-light {
-  top: -10%;
-  left: -15%;
-  width: 130vw;
-  height: 55vh;
-  background: radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.14), transparent 70%);
-  animation: oceanSway 11s ease-in-out infinite alternate;
+  top: -5%; left: 0; width: 100vw; height: 35vh;
+  background: linear-gradient(180deg, rgba(76, 194, 232, 0.06), transparent);
+  animation: oceanSway 12s ease-in-out infinite alternate;
 }
 .atmo-ocean-bubble {
   border-radius: 999px;
-  border: 1px solid rgba(186, 230, 253, 0.45);
-  background: rgba(186, 230, 253, 0.08);
+  border: 1px solid rgba(186, 230, 253, 0.32);
+  background: transparent;
   animation: bubbleRise linear infinite;
 }
-
-/* Space: twinkling stars + slow nebula drift */
 .atmo-space-nebula {
-  top: 5%;
-  right: -15%;
-  width: 60vw;
-  height: 60vw;
-  border-radius: 999px;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.16), rgba(56, 189, 248, 0.06) 45%, transparent 72%);
-  animation: nebulaDrift 20s ease-in-out infinite alternate;
+  top: 8%; right: -10%; width: 44vw; height: 44vw; border-radius: 999px;
+  background: rgba(147, 108, 240, 0.04);
+  animation: nebulaDrift 22s ease-in-out infinite alternate;
 }
 .atmo-space-star {
   border-radius: 999px;
-  background: #f8fafc;
-  box-shadow: 0 0 6px rgba(226, 232, 240, 0.8);
+  background: #e2e8f0;
   animation: twinkle ease-in-out infinite;
 }
-
-/* Autumn: occasional falling amber/copper leaves */
 .atmo-autumn-leaf {
-  width: 12px;
-  height: 8px;
+  width: 11px; height: 7px;
   border-radius: 0 100% 0 100%;
-  opacity: 0.72;
+  opacity: 0.65;
   animation: leafFall linear infinite;
 }
-
-/* Winter: gentle snowfall */
 .atmo-winter-flake {
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(186, 230, 253, 0.4));
-  box-shadow: 0 0 4px rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.25);
   animation: snowFall linear infinite;
 }
 
-/* Keyframes */
 @keyframes jungleBeam {
-  from { opacity: 0.45; transform: rotate(-10deg) translateX(-2%); }
-  to { opacity: 0.85; transform: rotate(-4deg) translateX(4%); }
+  from { opacity: 0.4; transform: rotate(-10deg) translateX(-2%); }
+  to { opacity: 0.8; transform: rotate(-4deg) translateX(3%); }
 }
 @keyframes floatUp {
   0% { transform: translateY(105vh) translateX(0); opacity: 0; }
-  15% { opacity: 0.75; }
-  85% { opacity: 0.65; }
-  100% { transform: translateY(-10vh) translateX(24px); opacity: 0; }
+  15%, 85% { opacity: 0.6; }
+  100% { transform: translateY(-10vh) translateX(20px); opacity: 0; }
 }
 @keyframes oceanSway {
-  from { transform: translateX(-4%) scaleY(1); opacity: 0.55; }
-  to { transform: translateX(4%) scaleY(1.12); opacity: 0.9; }
+  from { transform: translateX(-3%); opacity: 0.5; }
+  to { transform: translateX(3%); opacity: 0.9; }
 }
 @keyframes bubbleRise {
-  0% { transform: translateY(105vh) translateX(0); opacity: 0; }
-  20% { opacity: 0.7; }
-  100% { transform: translateY(-10vh) translateX(-18px); opacity: 0; }
+  0% { transform: translateY(105vh); opacity: 0; }
+  20% { opacity: 0.65; }
+  100% { transform: translateY(-10vh) translateX(-14px); opacity: 0; }
 }
 @keyframes nebulaDrift {
-  from { transform: translate(0, 0) scale(1); opacity: 0.65; }
-  to { transform: translate(-8vw, 6vh) scale(1.15); opacity: 0.95; }
+  from { transform: translate(0, 0); opacity: 0.6; }
+  to { transform: translate(-5vw, 4vh); opacity: 0.9; }
 }
 @keyframes twinkle {
-  0%, 100% { opacity: 0.25; transform: scale(0.8); }
-  50% { opacity: 0.95; transform: scale(1.25); }
+  0%, 100% { opacity: 0.22; }
+  50% { opacity: 0.92; }
 }
 @keyframes leafFall {
   0% { transform: translateY(-8vh) translateX(0) rotate(0deg); opacity: 0; }
-  10% { opacity: 0.78; }
-  50% { transform: translateY(50vh) translateX(30px) rotate(140deg); }
-  90% { opacity: 0.7; }
-  100% { transform: translateY(108vh) translateX(-15px) rotate(300deg); opacity: 0; }
+  10%, 90% { opacity: 0.72; }
+  50% { transform: translateY(50vh) translateX(26px) rotate(130deg); }
+  100% { transform: translateY(108vh) translateX(-12px) rotate(280deg); opacity: 0; }
 }
 @keyframes snowFall {
   0% { transform: translateY(-6vh) translateX(0); opacity: 0; }
-  12% { opacity: 0.85; }
-  55% { transform: translateY(52vh) translateX(18px); }
-  100% { transform: translateY(106vh) translateX(-12px); opacity: 0.2; }
+  12% { opacity: 0.8; }
+  55% { transform: translateY(52vh) translateX(14px); }
+  100% { transform: translateY(106vh) translateX(-10px); opacity: 0.2; }
 }
 
-/* Disable all atmosphere animations cleanly when user toggles off or prefers reduced motion */
-html[data-theme-animations="off"] #themeAtmosphere .atmo-item {
-  display: none !important;
-}
+html[data-theme-animations="off"] #themeAtmosphere .atmo-item { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  #themeAtmosphere .atmo-item {
-    animation: none !important;
-    display: none !important;
-  }
+  #themeAtmosphere .atmo-item { animation: none !important; display: none !important; }
 }
 
-/* =====================================================================
-   APPEARANCE STUDIO PREVIEW CARDS
-   ===================================================================== */
+/* Appearance Studio solid preview cards */
 .studio-theme-card {
   border: 1.5px solid var(--t-card-border);
   background: var(--t-surface-subtle);
-  transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.16s ease, border-color 0.2s ease;
 }
 .studio-theme-card:hover {
   transform: translateY(-2px);
@@ -769,30 +670,398 @@ html[data-theme-animations="off"] #themeAtmosphere .atmo-item {
 }
 .studio-theme-card.is-active {
   border-color: var(--planner-accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--planner-accent) 30%, transparent);
+  box-shadow: 0 0 0 2px var(--t-badge-bg);
 }
 .studio-thumb {
-  height: 76px;
-  border-radius: 12px;
+  height: 74px;
+  border-radius: 10px;
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   padding: 8px;
+  border: 1px solid rgba(128, 128, 128, 0.16);
 }
-.studio-thumb-pill {
-  height: 10px;
-  border-radius: 999px;
-  width: 60%;
-  opacity: 0.9;
-}
+.studio-thumb-pill { height: 9px; border-radius: 999px; width: 58%; }
 .studio-thumb-card {
-  height: 22px;
-  border-radius: 7px;
-  width: 100%;
-  margin-top: 5px;
-  border: 1px solid rgba(255,255,255,0.18);
+  height: 22px; border-radius: 6px; width: 100%; margin-top: 5px;
+  border: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+/* 7. MIDORI THEME — Japanese Minimal Stationery (MD Cream Paper & Sumi Ink) */
+html[data-app-theme="midori"] {
+  --planner-accent: #2f4858;
+  --planner-accent-deep: #1f3340;
+  --t-bg: #faf8f3;
+  --t-bg-image:
+    linear-gradient(to right, rgba(47, 72, 88, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(47, 72, 88, 0.04) 1px, transparent 1px);
+  --t-card-bg: #fdfcf8;
+  --t-card-border: #dcd7cb;
+  --t-card-shadow: none;
+  --t-header-bg: #faf8f3;
+  --t-nav-bg: transparent;
+  --t-surface-subtle: #f4f1ea;
+  --t-surface-hover: #ece8de;
+  --t-btn-bg: transparent;
+  --t-btn-border: #cfc9bc;
+  --t-text: #2e2b27;
+  --t-text-heading: #1c1a17;
+  --t-text-muted: #78736a;
+  --t-text-soft: #4e4a43;
+  --t-accent-text: #faf8f3;
+  --t-ring-start: #2f4858;
+  --t-ring-end: #b84a39;
+  --t-bar-start: #2f4858;
+  --t-bar-end: #2f4858;
+  --t-scroll-track: #f2efe7;
+  --t-scroll-thumb: #bfb8aa;
+  --t-badge-bg: #2f4858;
+  --t-badge-text: #faf8f3;
+  --t-badge-border: #2f4858;
+  --t-is-light: 1;
+  color-scheme: light;
+}
+html[data-app-theme="midori"] body {
+  background-size: 24px 24px;
+}
+html[data-app-theme="midori"] .bento-card {
+  border-radius: 3px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #d9d4c7 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding-left: 0.25rem !important;
+  padding-right: 0.25rem !important;
+}
+html[data-app-theme="midori"] header {
+  border-bottom: 1px solid #d4cec0 !important;
+}
+html[data-app-theme="midori"] header nav {
+  border: 0 !important;
+  padding: 0 !important;
+  gap: 0.25rem !important;
+}
+html[data-app-theme="midori"] .nav-tab {
+  border-radius: 2px !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  background: transparent !important;
+  color: #6b655c !important;
+}
+html[data-app-theme="midori"] .nav-tab[aria-current="page"] {
+  background: transparent !important;
+  color: #1c1a17 !important;
+  border-bottom: 2px solid #b84a39 !important;
+  font-weight: 700 !important;
+}
+html[data-app-theme="midori"] .glass-btn,
+html[data-app-theme="midori"] .accent-btn,
+html[data-app-theme="midori"] input,
+html[data-app-theme="midori"] select,
+html[data-app-theme="midori"] textarea {
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+html[data-app-theme="midori"] .text-white { color: #1c1a17 !important; }
+html[data-app-theme="midori"] .text-slate-100,
+html[data-app-theme="midori"] .text-slate-200 { color: #2e2b27 !important; }
+html[data-app-theme="midori"] .text-slate-300 { color: #4e4a43 !important; }
+html[data-app-theme="midori"] .text-slate-400,
+html[data-app-theme="midori"] .text-slate-500 { color: #78736a !important; }
+html[data-app-theme="midori"] .text-indigo-100,
+html[data-app-theme="midori"] .text-indigo-200,
+html[data-app-theme="midori"] .text-indigo-300 { color: #2f4858 !important; }
+html[data-app-theme="midori"] .text-amber-200,
+html[data-app-theme="midori"] .text-amber-300 { color: #b84a39 !important; }
+html[data-app-theme="midori"] .bg-slate-800,
+html[data-app-theme="midori"] .bg-slate-800\/70,
+html[data-app-theme="midori"] .bg-slate-800\/80,
+html[data-app-theme="midori"] .bg-slate-800\/90 {
+  background-color: #ece8de !important;
+}
+html[data-app-theme="midori"] #diaryBodyInput {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    rgba(47, 72, 88, 0.14) 27px,
+    rgba(47, 72, 88, 0.14) 28px
+  ) !important;
+  background-attachment: local;
+  line-height: 28px !important;
+  padding-top: 6px !important;
+}
+html[data-app-theme="midori"] #mobileBottomNav {
+  background: #faf8f3 !important;
+  border-top: 1px solid #d4cec0 !important;
+}
+html[data-app-theme="midori"] .mbn-btn[aria-current="page"] {
+  background: transparent !important;
+  color: #b84a39 !important;
+}
+html[data-app-theme="midori"] .studio-theme-card {
+  border-radius: 3px !important;
+  background: #fdfcf8 !important;
+  border-color: #dcd7cb !important;
+}
+
+/* =====================================================================
+   v20: FULL HIGH-CONTRAST TEXT AUDIT FOR LIGHT THEMES (Midori, Winter, Zen)
+   Ensures EVERY Tailwind pastel/tinted text class is crisp & readable,
+   while preserving light text inside dark solid .accent-btn / #toast controls.
+   ===================================================================== */
+html[data-app-theme="midori"] .text-amber-100,
+html[data-app-theme="midori"] .text-amber-200,
+html[data-app-theme="midori"] .text-amber-300,
+html[data-app-theme="winter"] .text-amber-100,
+html[data-app-theme="zen"] .text-amber-100 { color: #9a3e2e !important; }
+
+html[data-app-theme="midori"] .text-emerald-100,
+html[data-app-theme="midori"] .text-emerald-300,
+html[data-app-theme="winter"] .text-emerald-100,
+html[data-app-theme="winter"] .text-emerald-300,
+html[data-app-theme="zen"] .text-emerald-100,
+html[data-app-theme="zen"] .text-emerald-300 { color: #1e6049 !important; }
+
+html[data-app-theme="midori"] .text-sky-300,
+html[data-app-theme="winter"] .text-sky-300,
+html[data-app-theme="zen"] .text-sky-300 { color: #1b5678 !important; }
+
+html[data-app-theme="midori"] .text-rose-200,
+html[data-app-theme="midori"] .text-rose-300,
+html[data-app-theme="midori"] .text-rose-400,
+html[data-app-theme="winter"] .text-rose-200,
+html[data-app-theme="winter"] .text-rose-300,
+html[data-app-theme="winter"] .text-rose-400,
+html[data-app-theme="zen"] .text-rose-200,
+html[data-app-theme="zen"] .text-rose-300,
+html[data-app-theme="zen"] .text-rose-400 { color: #9f293b !important; }
+
+html[data-app-theme="midori"] .text-slate-600,
+html[data-app-theme="winter"] .text-slate-600,
+html[data-app-theme="zen"] .text-slate-600 { color: #57524a !important; }
+
+/* Keep placeholder & form labels clearly legible on light paper */
+html[data-app-theme="midori"] input::placeholder,
+html[data-app-theme="midori"] textarea::placeholder { color: #7a7368 !important; opacity: 1 !important; }
+
+/* Solid light-theme subtle backgrounds for status pills & badges */
+html[data-app-theme="midori"] .bg-emerald-500\/15,
+html[data-app-theme="midori"] .bg-emerald-500\/20,
+html[data-app-theme="winter"] .bg-emerald-500\/20,
+html[data-app-theme="zen"] .bg-emerald-500\/20 { background-color: #e2efe8 !important; border-color: #b4d4c3 !important; }
+
+html[data-app-theme="midori"] .bg-amber-400\/15,
+html[data-app-theme="midori"] .bg-amber-500\/15,
+html[data-app-theme="midori"] .bg-amber-500\/20 { background-color: #f5e6e1 !important; border-color: #e2c1b7 !important; }
+
+html[data-app-theme="midori"] .bg-indigo-500\/15,
+html[data-app-theme="midori"] .bg-indigo-500\/20 { background-color: #e4ebf0 !important; border-color: #b8c9d4 !important; }
+
+html[data-app-theme="midori"] .bg-rose-500\/15,
+html[data-app-theme="midori"] .bg-rose-500\/20 { background-color: #f7e4e7 !important; border-color: #e3b8bf !important; }
+
+/* ALWAYS preserve high-contrast text inside solid dark accent buttons & toast */
+html[data-app-theme] .accent-btn,
+html[data-app-theme] .accent-btn *,
+html[data-app-theme] #toast,
+html[data-app-theme] #toast * {
+  color: var(--t-accent-text) !important;
+}
+html[data-app-theme="midori"] .accent-btn span,
+html[data-app-theme="midori"] button.accent-btn {
+  color: #faf8f3 !important;
+}
+html[data-app-theme="midori"] #mobileBottomNav .mbn-btn[aria-current="page"] {
+  color: #b84a39 !important;
+}
+html[data-app-theme="midori"] .border-slate-800,
+html[data-app-theme="midori"] .border-slate-700 {
+  border-color: #d9d4c7 !important;
+}
+
+/* =====================================================================
+   v21: FOUR NEW ANTI-AI STATIONERY & PRINT THEMES
+   Muji Grid, Moleskine Field Journal, Swiss Print, Warm Linen Evening
+   ===================================================================== */
+
+/* 8. MUJI GRID NOTEBOOK — Warm off-white, 5mm dot grid, terracotta marker */
+html[data-app-theme="muji"] {
+  --planner-accent: #c2593f;
+  --planner-accent-deep: #9c402a;
+  --t-bg: #f7f6f2;
+  --t-bg-image: radial-gradient(rgba(82, 80, 74, 0.16) 1px, transparent 1px);
+  --t-card-bg: #fcfbf8;
+  --t-card-border: #e0ddd5;
+  --t-card-shadow: none;
+  --t-header-bg: #f7f6f2;
+  --t-nav-bg: #efede6;
+  --t-surface-subtle: #f1efe9;
+  --t-surface-hover: #e7e4dc;
+  --t-btn-bg: #f1efe9;
+  --t-btn-border: #d5d1c7;
+  --t-text: #2f2e2b;
+  --t-text-heading: #1a1917;
+  --t-text-muted: #6f6c64;
+  --t-text-soft: #4a4842;
+  --t-accent-text: #ffffff;
+  --t-ring-start: #c2593f;
+  --t-ring-end: #52504a;
+  --t-bar-start: #c2593f;
+  --t-bar-end: #c2593f;
+  --t-scroll-track: #efede6;
+  --t-scroll-thumb: #bfb9ad;
+  --t-badge-bg: #f5e5df;
+  --t-badge-text: #9c402a;
+  --t-badge-border: #e4c2b6;
+  --t-is-light: 1;
+  color-scheme: light;
+}
+html[data-app-theme="muji"] body { background-size: 20px 20px; }
+
+/* 9. MOLESKINE FIELD JOURNAL — Archival cream paper, brown ink, burgundy ribbon */
+html[data-app-theme="moleskine"] {
+  --planner-accent: #7a2e3a;
+  --planner-accent-deep: #5a1f29;
+  --t-bg: #f2eadc;
+  --t-bg-image: repeating-linear-gradient(to bottom, transparent, transparent 27px, rgba(90, 74, 52, 0.055) 27px, rgba(90, 74, 52, 0.055) 28px);
+  --t-card-bg: #f9f3e8;
+  --t-card-border: #d6cbb8;
+  --t-card-shadow: 0 1px 3px rgba(43, 38, 32, 0.07);
+  --t-header-bg: #efe5d4;
+  --t-nav-bg: #e5dac7;
+  --t-surface-subtle: #ede4d4;
+  --t-surface-hover: #e2d6c1;
+  --t-btn-bg: #ebe1cf;
+  --t-btn-border: #cbbca4;
+  --t-text: #2b2620;
+  --t-text-heading: #191511;
+  --t-text-muted: #6b5f50;
+  --t-text-soft: #484035;
+  --t-accent-text: #faf6ee;
+  --t-ring-start: #7a2e3a;
+  --t-ring-end: #3f5c45;
+  --t-bar-start: #7a2e3a;
+  --t-bar-end: #7a2e3a;
+  --t-scroll-track: #e5dac7;
+  --t-scroll-thumb: #b5a58d;
+  --t-badge-bg: #efe0e2;
+  --t-badge-text: #5a1f29;
+  --t-badge-border: #d8bcc0;
+  --t-is-light: 1;
+  color-scheme: light;
+}
+
+/* 10. SWISS TYPOGRAPHIC PRINT — Stark white, black ink, 0px corners, intl orange */
+html[data-app-theme="swiss"] {
+  --planner-accent: #d94e1f;
+  --planner-accent-deep: #b03a12;
+  --t-bg: #fcfcfb;
+  --t-bg-image: none;
+  --t-card-bg: #ffffff;
+  --t-card-border: #1a1a1a;
+  --t-card-shadow: none;
+  --t-header-bg: #ffffff;
+  --t-nav-bg: #f1f1ef;
+  --t-surface-subtle: #f5f5f3;
+  --t-surface-hover: #e8e8e5;
+  --t-btn-bg: #f5f5f3;
+  --t-btn-border: #1a1a1a;
+  --t-text: #1a1a1a;
+  --t-text-heading: #000000;
+  --t-text-muted: #555552;
+  --t-text-soft: #2e2e2c;
+  --t-accent-text: #ffffff;
+  --t-ring-start: #d94e1f;
+  --t-ring-end: #111111;
+  --t-bar-start: #d94e1f;
+  --t-bar-end: #d94e1f;
+  --t-scroll-track: #efefef;
+  --t-scroll-thumb: #1a1a1a;
+  --t-badge-bg: #111111;
+  --t-badge-text: #ffffff;
+  --t-badge-border: #111111;
+  --t-is-light: 1;
+  color-scheme: light;
+}
+
+/* 11. WARM LINEN EVENING MODE — Charcoal-walnut night paper, brass & ivory ink */
+html[data-app-theme="linen"] {
+  --planner-accent: #d4a359;
+  --planner-accent-deep: #b38136;
+  --t-bg: #1f1c18;
+  --t-bg-image: radial-gradient(rgba(234, 227, 213, 0.03) 1px, transparent 1px);
+  --t-card-bg: #29251f;
+  --t-card-border: #3c362e;
+  --t-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --t-header-bg: #23201b;
+  --t-nav-bg: #2f2a23;
+  --t-surface-subtle: #24201b;
+  --t-surface-hover: #363028;
+  --t-btn-bg: #322c24;
+  --t-btn-border: #4a4237;
+  --t-text: #eae3d5;
+  --t-text-heading: #f7f2e7;
+  --t-text-muted: #a69c8b;
+  --t-text-soft: #d1c7b6;
+  --t-accent-text: #1c1812;
+  --t-ring-start: #d4a359;
+  --t-ring-end: #c97f5c;
+  --t-bar-start: #d4a359;
+  --t-bar-end: #b88c46;
+  --t-scroll-track: #1f1c18;
+  --t-scroll-thumb: #4a4237;
+  --t-badge-bg: #3b3123;
+  --t-badge-text: #f0cf99;
+  --t-badge-border: #5c4c36;
+  color-scheme: dark;
+}
+html[data-app-theme="linen"] body { background-size: 24px 24px; }
+
+/* Unified high-contrast text overrides for light stationery themes (Muji, Moleskine, Swiss) */
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-white { color: var(--t-text-heading) !important; }
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-slate-100,
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-slate-200 { color: var(--t-text) !important; }
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-slate-300 { color: var(--t-text-soft) !important; }
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-slate-400,
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-slate-500,
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-slate-600 { color: var(--t-text-muted) !important; }
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-indigo-100,
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-indigo-200,
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-indigo-300 { color: var(--planner-accent-deep) !important; }
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-amber-100,
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-amber-200,
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-amber-300 { color: var(--planner-accent-deep) !important; }
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-emerald-100,
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-emerald-300 { color: #1e6049 !important; }
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-sky-300 { color: #1b5678 !important; }
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-rose-200,
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-rose-300,
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .text-rose-400 { color: #9f293b !important; }
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .bg-slate-800,
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .bg-slate-800\/70,
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .bg-slate-800\/80,
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .bg-slate-800\/90 { background-color: var(--t-surface-hover) !important; }
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .bg-emerald-500\/20 { background-color: #e2efe8 !important; border-color: #b4d4c3 !important; }
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .border-slate-800,
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) .border-slate-700 { border-color: var(--t-card-border) !important; }
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) input::placeholder,
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"], html[data-app-theme="swiss"]) textarea::placeholder { color: var(--t-text-muted) !important; opacity: 1 !important; }
+
+/* Ruled notebook lines in Diary for Muji, Moleskine & Linen */
+:is(html[data-app-theme="muji"], html[data-app-theme="moleskine"]) #diaryBodyInput {
+  background-image: repeating-linear-gradient(to bottom, transparent, transparent 27px, rgba(82, 74, 62, 0.14) 27px, rgba(82, 74, 62, 0.14) 28px) !important;
+  background-attachment: local;
+  line-height: 28px !important;
+  padding-top: 6px !important;
+}
+html[data-app-theme="linen"] #diaryBodyInput {
+  background-image: repeating-linear-gradient(to bottom, transparent, transparent 27px, rgba(234, 227, 213, 0.08) 27px, rgba(234, 227, 213, 0.08) 28px) !important;
+  background-attachment: local;
+  line-height: 28px !important;
+  padding-top: 6px !important;
 }
 
   </style>
@@ -872,10 +1141,6 @@ html[data-app-theme] .bento-card {
   transition: transform 0.2s var(--ease-spring), border-color 0.25s ease, box-shadow 0.25s ease, background 0.35s ease !important;
 }
 
-/* Remove loud unrequested blur glow inside Daily Snapshot on refined themes */
-#view-today .blur-2xl {
-  opacity: 0.35;
-}
 
 /* Micro-interactions: smooth ring & bar transitions + tactile press feedback */
 #todayRingCircle {
@@ -925,10 +1190,8 @@ button:not(:disabled):active {
     bottom: 0;
     z-index: 45;
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-    background: var(--t-header-bg, rgba(9, 13, 22, 0.94));
+    background: var(--t-header-bg, #10131c);
     border-top: 1px solid var(--t-card-border, rgba(148, 163, 184, 0.18));
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
   }
   .mbn-btn {
     min-height: 48px;
@@ -967,9 +1230,7 @@ button:not(:disabled):active {
   position: fixed;
   inset: 0;
   z-index: 52;
-  background: rgba(2, 6, 23, 0.62);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(2, 6, 23, 0.72);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1029,6 +1290,139 @@ a:focus-visible {
   }
 }
 
+/* =====================================================================
+   v18: HANDMADE PAPER × NOTION EDITORIAL POLISH
+   Crisp hairline borders, flat tactile surfaces, cotton-paper grain,
+   notebook-ruled diary composer, refined 10px/8px Notion radii.
+   ===================================================================== */
+:root {
+  --radius-card: 10px !important;
+  --radius-control: 8px !important;
+}
+
+/* Subtle offline cotton-paper fiber grain across the entire page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image:
+    radial-gradient(rgba(45, 38, 28, 0.55) 0.5px, transparent 0.5px),
+    radial-gradient(rgba(45, 38, 28, 0.35) 0.5px, transparent 0.5px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+html.dark body::before {
+  opacity: 0.055;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.55) 0.5px, transparent 0.5px),
+    radial-gradient(rgba(255, 255, 255, 0.30) 0.5px, transparent 0.5px);
+}
+
+/* Notion-style flat, clean editorial cards with crisp hairline rules */
+html[data-app-theme] .bento-card {
+  border-radius: 10px !important;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
+}
+html[data-app-theme="zen"] .bento-card {
+  background: #fcfbf7 !important;
+  border-color: #e2ddd0 !important;
+  box-shadow: 0 1px 2px rgba(45, 38, 28, 0.05) !important;
+}
+html[data-app-theme="zen"] body {
+  background-color: #f4f1e8 !important;
+}
+
+/* Refined Notion-style compact buttons & inputs */
+html[data-app-theme] .glass-btn,
+html[data-app-theme] .accent-btn {
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+html[data-app-theme] input,
+html[data-app-theme] select,
+html[data-app-theme] textarea {
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+/* Handmade ruled-notebook feel inside the Diary composer */
+html[data-app-theme="zen"] #diaryBodyInput,
+html[data-app-theme="winter"] #diaryBodyInput {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    rgba(120, 113, 108, 0.14) 27px,
+    rgba(120, 113, 108, 0.14) 28px
+  ) !important;
+  background-attachment: local;
+  line-height: 28px !important;
+  padding-top: 6px !important;
+}
+html[data-app-theme="midnight"] #diaryBodyInput,
+html[data-app-theme="jungle"] #diaryBodyInput,
+html[data-app-theme="ocean"] #diaryBodyInput,
+html[data-app-theme="space"] #diaryBodyInput,
+html[data-app-theme="autumn"] #diaryBodyInput {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    rgba(255, 255, 255, 0.06) 27px,
+    rgba(255, 255, 255, 0.06) 28px
+  ) !important;
+  background-attachment: local;
+  line-height: 28px !important;
+  padding-top: 6px !important;
+}
+
+/* Flatter, cleaner navigation pills like Notion tabs */
+html[data-app-theme] .nav-tab {
+  border-radius: 7px !important;
+}
+html[data-app-theme] #mobileBottomNav {
+  box-shadow: none !important;
+}
+
+/* Ensure Midori cut-paper 3px radius wins over Notion 10px default */
+html[data-app-theme="midori"] .bento-card,
+html[data-app-theme="midori"] .studio-theme-card {
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+html[data-app-theme="midori"] .glass-btn,
+html[data-app-theme="midori"] .accent-btn,
+html[data-app-theme="midori"] input,
+html[data-app-theme="midori"] select,
+html[data-app-theme="midori"] textarea {
+  border-radius: 3px !important;
+}
+
+/* Swiss Typographic Print: razor-sharp 0px corners & bold grid borders */
+html[data-app-theme="swiss"] .bento-card,
+html[data-app-theme="swiss"] .studio-theme-card,
+html[data-app-theme="swiss"] .glass-btn,
+html[data-app-theme="swiss"] .accent-btn,
+html[data-app-theme="swiss"] input,
+html[data-app-theme="swiss"] select,
+html[data-app-theme="swiss"] textarea,
+html[data-app-theme="swiss"] .nav-tab {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+html[data-app-theme="muji"] .bento-card,
+html[data-app-theme="muji"] .studio-theme-card {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+html[data-app-theme="moleskine"] .bento-card,
+html[data-app-theme="moleskine"] .studio-theme-card {
+  border-radius: 6px !important;
+}
+
   </style>
   <script id="themeStudioScript">
 /* =====================================================================
@@ -1041,6 +1435,51 @@ a:focus-visible {
   const APPEARANCE_KEY = 'planner_2027_appearance_v1';
 
   const THEMES = [
+    {
+      id: 'muji',
+      name: 'Muji Grid',
+      vibe: '5mm dot grid · graphite ink · terracotta dot',
+      thumbBg: 'linear-gradient(155deg, #f7f6f2 0%, #efede6 100%)',
+      thumbCard: '#fcfbf8',
+      thumbPill: '#c2593f',
+      swatches: ['#f7f6f2', '#e0ddd5', '#2f2e2b', '#c2593f']
+    },
+    {
+      id: 'moleskine',
+      name: 'Moleskine',
+      vibe: 'Archival cream · brown ink · burgundy ribbon',
+      thumbBg: 'linear-gradient(155deg, #f2eadc 0%, #e5dac7 100%)',
+      thumbCard: '#f9f3e8',
+      thumbPill: '#7a2e3a',
+      swatches: ['#f2eadc', '#d6cbb8', '#2b2620', '#7a2e3a']
+    },
+    {
+      id: 'swiss',
+      name: 'Swiss Print',
+      vibe: 'Crisp white · 0px grid · international orange',
+      thumbBg: 'linear-gradient(155deg, #fcfcfb 0%, #efefec 100%)',
+      thumbCard: '#ffffff',
+      thumbPill: '#d94e1f',
+      swatches: ['#ffffff', '#1a1a1a', '#555552', '#d94e1f']
+    },
+    {
+      id: 'linen',
+      name: 'Warm Linen',
+      vibe: 'Evening walnut paper · ivory ink · brass accent',
+      thumbBg: 'linear-gradient(155deg, #29251f 0%, #1f1c18 100%)',
+      thumbCard: '#322c24',
+      thumbPill: '#d4a359',
+      swatches: ['#1f1c18', '#3c362e', '#eae3d5', '#d4a359']
+    },
+    {
+      id: 'midori',
+      name: 'Midori',
+      vibe: 'Japanese stationery · MD cream grid · vermilion mark',
+      thumbBg: 'linear-gradient(155deg, #faf8f3 0%, #f2eee4 100%)',
+      thumbCard: '#fdfcf8',
+      thumbPill: '#2f4858',
+      swatches: ['#faf8f3', '#dcd7cb', '#2f4858', '#b84a39']
+    },
     {
       id: 'jungle',
       name: 'Jungle',
@@ -1088,8 +1527,8 @@ a:focus-visible {
     },
     {
       id: 'zen',
-      name: 'Zen',
-      vibe: 'Minimal sage · warm beige · calm focus',
+      name: 'Paper (Zen)',
+      vibe: 'Handmade cotton paper · ink · Notion calm',
       thumbBg: 'linear-gradient(155deg, #e6e3d8 0%, #d9dfd3 55%, #c9cec2 100%)',
       thumbCard: 'rgba(252, 250, 245, 0.85)',
       thumbPill: '#557153',
@@ -1107,7 +1546,7 @@ a:focus-visible {
   ];
 
   const VALID_IDS = new Set(THEMES.map(t => t.id));
-  let prefs = { theme: 'midnight', previousTheme: null, animations: true };
+  let prefs = { theme: 'midori', previousTheme: null, animations: true };
   let previewingTheme = null;
 
   function loadPrefs() {
@@ -1132,7 +1571,7 @@ a:focus-visible {
     const host = document.getElementById('themeAtmosphere');
     if (!host) return;
     host.innerHTML = '';
-    if (!prefs.animations || themeId === 'zen' || themeId === 'midnight') return;
+    if (!prefs.animations || ['zen', 'midori', 'muji', 'moleskine', 'swiss', 'linen', 'midnight'].includes(themeId)) return;
 
     const add = (cls, styleObj) => {
       const el = document.createElement('div');
@@ -1206,7 +1645,7 @@ a:focus-visible {
     const id = VALID_IDS.has(themeId) ? themeId : 'midnight';
     document.documentElement.setAttribute('data-app-theme', id);
     document.documentElement.setAttribute('data-theme-animations', prefs.animations ? 'on' : 'off');
-    if (id === 'winter' || id === 'zen') {
+    if (id === 'winter' || id === 'zen' || id === 'midori' || id === 'muji' || id === 'moleskine' || id === 'swiss') {
       document.documentElement.classList.remove('dark');
     } else {
       document.documentElement.classList.add('dark');
@@ -1482,7 +1921,7 @@ a:focus-visible {
       muteBtn.setAttribute('aria-pressed', String(isMuted));
     }
     if (label) {
-      const names = { jungle: 'Rainforest breeze', ocean: 'Ocean waves', space: 'Cosmic hum', autumn: 'Forest wind', winter: 'Winter air', zen: 'Calm harmonic', midnight: 'Soft rain' };
+      const names = { jungle: 'Rainforest breeze', ocean: 'Ocean waves', space: 'Cosmic hum', autumn: 'Forest wind', winter: 'Winter air', midori: 'Quiet room', zen: 'Calm harmonic', midnight: 'Soft rain' };
       const t = window.AppearanceStudio ? window.AppearanceStudio.getTheme() : currentSoundTheme;
       label.textContent = isPlaying ? `Playing: ${names[t] || 'Ambience'}` : `Optional soundscape: ${names[t] || 'Ambience'}`;
     }
@@ -1546,7 +1985,7 @@ a:focus-visible {
   <div id="themeAtmosphere" aria-hidden="true"></div>
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0c0f16]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col gap-2.5">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 shrink-0">
@@ -1572,6 +2011,7 @@ a:focus-visible {
         <button type="button" data-view="calendar" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Calendar</button>
         <button type="button" data-view="year" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">2027</button>
         <button type="button" data-view="streaks" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Streaks</button>
+        <button type="button" data-view="themes" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Themes</button>
         <button type="button" data-view="settings" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Settings</button>
       </nav>
     </div>
@@ -1587,7 +2027,6 @@ a:focus-visible {
 
         <!-- Today Progress Ring Card -->
         <div class="bento-card rounded-2xl p-5 flex flex-col justify-between min-h-[170px] relative overflow-hidden">
-          <div class="absolute -left-10 -top-10 w-40 h-40 rounded-full bg-indigo-500/15 blur-2xl pointer-events-none"></div>
           <div class="flex items-center justify-between gap-4 relative">
             <div class="space-y-1">
               <p id="snapshotGreetingEyebrow" class="text-[11px] font-medium tracking-[0.06em] text-indigo-300/90">Daily Snapshot</p>
@@ -1650,7 +2089,7 @@ a:focus-visible {
       <!-- Row 1b: Today's Focus -->
       <div class="grid grid-cols-1 gap-4">
         <!-- Today's Focus -->
-        <div class="bento-card rounded-2xl p-5 w-full flex flex-col gap-3">
+        <div data-widget-id="focus" class="bento-card rounded-2xl p-5 w-full flex flex-col gap-3">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <i data-lucide="target" class="w-4 h-4 text-amber-300"></i>
@@ -1693,7 +2132,7 @@ a:focus-visible {
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
         <!-- Water Widget -->
-        <div class="bento-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+        <div data-widget-id="water" class="bento-card rounded-2xl p-5 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <i data-lucide="droplet" class="w-4 h-4 text-sky-300"></i>
@@ -1723,7 +2162,7 @@ a:focus-visible {
         </div>
 
         <!-- Sleep Widget -->
-        <div class="bento-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+        <div data-widget-id="sleep" class="bento-card rounded-2xl p-5 flex flex-col justify-between gap-3">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <i data-lucide="moon" class="w-4 h-4 text-indigo-300"></i>
@@ -1752,7 +2191,7 @@ a:focus-visible {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
         <!-- Habits Card -->
-        <div class="bento-card rounded-2xl p-5 lg:col-span-5 flex flex-col gap-3">
+        <div data-widget-id="habits" class="bento-card rounded-2xl p-5 lg:col-span-5 flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <i data-lucide="repeat" class="w-4 h-4 text-indigo-300"></i>
@@ -1763,14 +2202,26 @@ a:focus-visible {
 
           <ul id="habitsList" class="space-y-2"></ul>
 
-          <form id="addHabitForm" class="flex gap-2 pt-1">
-            <input id="newHabitInput" type="text" placeholder="Add a habit..." class="flex-1 rounded-xl bg-slate-950/60 border border-slate-700/70 px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60" />
-            <button type="submit" class="px-3 py-1.5 rounded-xl glass-btn text-xs font-semibold text-indigo-200">Add</button>
+          <form id="addHabitForm" class="space-y-2 pt-1">
+            <div class="flex gap-2">
+              <input id="newHabitInput" type="text" placeholder="Add a habit..." class="flex-1 rounded-xl bg-slate-950/60 border border-slate-700/70 px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60" />
+              <button type="submit" class="px-3 py-1.5 rounded-xl glass-btn text-xs font-semibold text-indigo-200">Add</button>
+            </div>
+            <div id="habitSchedulePicker" class="flex items-center flex-wrap gap-1" aria-label="Habit schedule days">
+              <span class="text-[10px] text-slate-400 mr-1">Days:</span>
+              <button type="button" data-sched-day="1" aria-pressed="true" class="sched-day-btn px-2 py-0.5 rounded-md text-[10px] font-semibold border">M</button>
+              <button type="button" data-sched-day="2" aria-pressed="true" class="sched-day-btn px-2 py-0.5 rounded-md text-[10px] font-semibold border">T</button>
+              <button type="button" data-sched-day="3" aria-pressed="true" class="sched-day-btn px-2 py-0.5 rounded-md text-[10px] font-semibold border">W</button>
+              <button type="button" data-sched-day="4" aria-pressed="true" class="sched-day-btn px-2 py-0.5 rounded-md text-[10px] font-semibold border">T</button>
+              <button type="button" data-sched-day="5" aria-pressed="true" class="sched-day-btn px-2 py-0.5 rounded-md text-[10px] font-semibold border">F</button>
+              <button type="button" data-sched-day="6" aria-pressed="true" class="sched-day-btn px-2 py-0.5 rounded-md text-[10px] font-semibold border">S</button>
+              <button type="button" data-sched-day="0" aria-pressed="true" class="sched-day-btn px-2 py-0.5 rounded-md text-[10px] font-semibold border">S</button>
+            </div>
           </form>
         </div>
 
         <!-- Reading Card -->
-        <div class="bento-card rounded-2xl p-5 lg:col-span-3 flex flex-col justify-between gap-4">
+        <div data-widget-id="reading" class="bento-card rounded-2xl p-5 lg:col-span-3 flex flex-col justify-between gap-4">
           <div class="space-y-1">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
@@ -1802,7 +2253,7 @@ a:focus-visible {
         </div>
 
         <!-- Check-In (Mood & Energy) Card -->
-        <div class="bento-card rounded-2xl p-5 lg:col-span-4 flex flex-col justify-between gap-4">
+        <div data-widget-id="mood" class="bento-card rounded-2xl p-5 lg:col-span-4 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <i data-lucide="activity" class="w-4 h-4 text-emerald-300"></i>
@@ -1964,6 +2415,52 @@ a:focus-visible {
         </div>
         <div id="analyticsBars" class="grid grid-cols-7 gap-2 items-end h-40"></div>
       </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="bento-card rounded-2xl p-4 space-y-2">
+          <p class="text-xs font-semibold text-white">Water (7 days)</p>
+          <div id="trendWaterBars" class="grid grid-cols-7 gap-1 items-end h-20"></div>
+        </div>
+        <div class="bento-card rounded-2xl p-4 space-y-2">
+          <p class="text-xs font-semibold text-white">Sleep (7 days)</p>
+          <div id="trendSleepBars" class="grid grid-cols-7 gap-1 items-end h-20"></div>
+        </div>
+        <div class="bento-card rounded-2xl p-4 space-y-2">
+          <p class="text-xs font-semibold text-white">Reading (7 days)</p>
+          <div id="trendReadingBars" class="grid grid-cols-7 gap-1 items-end h-20"></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div id="monthlyComparisonCard" class="bento-card rounded-2xl p-5 space-y-3">
+          <h2 class="font-bold text-white">Monthly comparison</h2>
+          <div id="monthlyComparisonBody" class="space-y-2 text-xs text-slate-300"></div>
+        </div>
+        <div class="bento-card rounded-2xl p-5 space-y-3">
+          <h2 class="font-bold text-white">Goal progress</h2>
+          <div id="analyticsGoalsBody" class="space-y-2.5 text-xs"></div>
+        </div>
+      </div>
+      <div id="weeklyReviewCard" class="bento-card rounded-2xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-white">Weekly review</h2>
+            <p class="text-xs text-slate-400">Reflect on your real progress and set one clear focus for next week.</p>
+          </div>
+          <span id="weeklyReviewKeyBadge" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">This week</span>
+        </div>
+        <div id="weeklyReviewSummary" class="text-xs text-slate-300"></div>
+        <form id="weeklyReviewForm" class="space-y-2.5">
+          <label class="block text-xs text-slate-400">Biggest win
+            <textarea id="wrWin" rows="2" placeholder="What went well this week?" class="mt-1 w-full rounded-xl bg-slate-950/60 border border-slate-700/70 p-2.5 text-xs text-white resize-none"></textarea>
+          </label>
+          <label class="block text-xs text-slate-400">What slowed me down
+            <textarea id="wrBlock" rows="2" placeholder="Any friction or missed routines?" class="mt-1 w-full rounded-xl bg-slate-950/60 border border-slate-700/70 p-2.5 text-xs text-white resize-none"></textarea>
+          </label>
+          <label class="block text-xs text-slate-400">Focus for next week
+            <textarea id="wrNext" rows="2" placeholder="One priority to carry forward" class="mt-1 w-full rounded-xl bg-slate-950/60 border border-slate-700/70 p-2.5 text-xs text-white resize-none"></textarea>
+          </label>
+          <button type="submit" class="accent-btn px-4 py-2 rounded-xl text-xs font-bold">Save weekly review</button>
+        </form>
+      </div>
       <div class="bento-card rounded-2xl p-5">
         <h2 class="font-bold text-white mb-3">Daily history</h2>
         <div id="analyticsHistory" class="space-y-2"></div>
@@ -2028,27 +2525,13 @@ a:focus-visible {
       </div>
     </section>
 
-        <!-- SETTINGS VIEW -->
-    <section id="view-settings" class="view-panel space-y-5">
+        <!-- THEMES STUDIO VIEW -->
+    <section id="view-themes" class="view-panel space-y-5">
       <div>
-        <h1 class="text-2xl font-extrabold text-white tracking-tight">Planner Settings</h1>
-        <p class="text-sm text-slate-400 mt-1">Personalize daily targets, appearance, and backups.</p>
+        <h1 class="text-2xl font-extrabold text-white tracking-tight">Themes</h1>
+        <p class="text-sm text-slate-400 mt-1">Browse 12 handcrafted environments. Preview any theme live before applying—your planner data stays untouched.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bento-card rounded-2xl p-5 space-y-3">
-          <h2 class="font-bold text-white">Daily targets</h2>
-          <label class="block text-xs text-slate-400">Water (cups)
-            <input id="targetWater" type="number" min="1" max="30" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white" />
-          </label>
-          <label class="block text-xs text-slate-400">Movement (minutes)
-            <input id="targetMove" type="number" min="1" max="600" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white" />
-          </label>
-          <label class="block text-xs text-slate-400">Reading (pages)
-            <input id="targetPages" type="number" min="1" max="500" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white" />
-          </label>
-          <button type="button" id="saveTargets" class="accent-btn rounded-xl px-4 py-2 text-xs">Save targets</button>
-        </div>
-
         <div id="appearanceStudioCard" class="bento-card rounded-2xl p-5 space-y-4 md:col-span-2">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -2076,6 +2559,29 @@ a:focus-visible {
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS VIEW -->
+    <section id="view-settings" class="view-panel space-y-5">
+      <div>
+        <h1 class="text-2xl font-extrabold text-white tracking-tight">Planner Settings</h1>
+        <p class="text-sm text-slate-400 mt-1">Personalize daily targets, appearance, and backups.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bento-card rounded-2xl p-5 space-y-3">
+          <h2 class="font-bold text-white">Daily targets</h2>
+          <label class="block text-xs text-slate-400">Water (cups)
+            <input id="targetWater" type="number" min="1" max="30" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white" />
+          </label>
+          <label class="block text-xs text-slate-400">Movement (minutes)
+            <input id="targetMove" type="number" min="1" max="600" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white" />
+          </label>
+          <label class="block text-xs text-slate-400">Reading (pages)
+            <input id="targetPages" type="number" min="1" max="500" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white" />
+          </label>
+          <button type="button" id="saveTargets" class="accent-btn rounded-xl px-4 py-2 text-xs">Save targets</button>
+        </div>
 
         <div class="bento-card rounded-2xl p-5 space-y-4">
           <div class="space-y-2">
@@ -2102,6 +2608,14 @@ a:focus-visible {
           <div class="pt-1">
             <button type="button" id="toggleTheme" class="glass-btn rounded-xl px-4 py-2 text-xs font-medium">Toggle light / dark mode</button>
           </div>
+        </div>
+
+        <div id="settingsWidgetsCard" class="bento-card rounded-2xl p-5 space-y-3 md:col-span-2">
+          <div>
+            <h2 class="font-bold text-white">Dashboard layout</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Choose which cards appear on your Today workspace. Hidden cards keep all their saved data.</p>
+          </div>
+          <div id="widgetTogglesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
         </div>
 
         <div id="settingsExamCard" class="bento-card rounded-2xl p-5 space-y-3 md:col-span-2">
@@ -2149,7 +2663,7 @@ a:focus-visible {
   </main>
 
   <!-- Add Goal Modal -->
-  <div id="goalModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="goalModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
     <div class="bento-card rounded-2xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
         <h2 id="goalModalTitle" class="text-base font-bold text-white">Create a 2027 Goal</h2>
@@ -2182,7 +2696,7 @@ a:focus-visible {
   </div>
 
   <!-- Import Confirmation Modal -->
-  <div id="importConfirmModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="importConfirmModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
     <div class="bento-card rounded-2xl max-w-sm w-full p-6 space-y-4">
       <h2 class="text-base font-bold text-white">Replace current data?</h2>
       <p class="text-xs text-slate-300 leading-relaxed">Importing this backup will overwrite everything currently saved on this device. Export a backup first if you want a safety copy.</p>
@@ -2194,7 +2708,7 @@ a:focus-visible {
   </div>
 
   <!-- Reset Day confirmation modal -->
-  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
     <div class="bento-card rounded-2xl max-w-sm w-full p-6 space-y-4">
       <h2 class="text-base font-bold text-white">Reset today’s counters?</h2>
       <p class="text-xs text-slate-300 leading-relaxed">This clears today’s water, sleep, movement, reading, mood, energy, habits and focus completion. Past history stays intact.</p>
@@ -2206,7 +2720,7 @@ a:focus-visible {
   </div>
 
   <!-- Clear starter data confirmation modal -->
-  <div id="clearStarterModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="clearStarterModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
     <div class="bento-card rounded-2xl max-w-sm w-full p-6 space-y-4">
       <h2 class="text-base font-bold text-white">Clear starter data?</h2>
       <p class="text-xs text-slate-300 leading-relaxed">This removes the sample focus tasks and demo journal entries. Your own items, habits, goals, targets, theme and recorded history stay untouched.</p>
@@ -2218,7 +2732,7 @@ a:focus-visible {
   </div>
 
   <!-- Diary Set/Change Password modal -->
-  <div id="diaryPasswordModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="diaryPasswordModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
     <div class="bento-card rounded-2xl max-w-sm w-full p-6 space-y-4">
       <h2 id="diaryPwdModalTitle" class="text-base font-bold text-white">Protect your diary</h2>
       <p class="text-xs text-slate-300 leading-relaxed">Entries are encrypted locally with AES-GCM before saving. There is <strong class="text-amber-200">no password recovery</strong> if you forget it.</p>
@@ -2235,7 +2749,7 @@ a:focus-visible {
   </div>
 
   <!-- Diary Remove Password confirmation modal (requires current password) -->
-  <div id="diaryRemovePwdModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="diaryRemovePwdModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
     <div class="bento-card rounded-2xl max-w-sm w-full p-6 space-y-4">
       <h2 class="text-base font-bold text-white">Remove diary password?</h2>
       <p class="text-xs text-slate-300 leading-relaxed">Enter your current password to confirm removal. Your diary entries will stay intact on this device without encryption.</p>
@@ -2286,7 +2800,8 @@ a:focus-visible {
         <button type="button" data-mbn-view="calendar" class="glass-btn rounded-xl px-3 py-3 text-xs font-semibold text-left">Calendar</button>
         <button type="button" data-mbn-view="year" class="glass-btn rounded-xl px-3 py-3 text-xs font-semibold text-left">2027 Roadmap</button>
         <button type="button" data-mbn-view="streaks" class="glass-btn rounded-xl px-3 py-3 text-xs font-semibold text-left">Streaks</button>
-        <button type="button" data-mbn-view="settings" class="glass-btn rounded-xl px-3 py-3 text-xs font-semibold text-left">Settings &amp; Themes</button>
+        <button type="button" data-mbn-view="themes" class="glass-btn rounded-xl px-3 py-3 text-xs font-semibold text-left">Themes</button>
+        <button type="button" data-mbn-view="settings" class="glass-btn rounded-xl px-3 py-3 text-xs font-semibold text-left">Settings</button>
       </div>
     </div>
   </div>
@@ -2759,15 +3274,16 @@ a:focus-visible {
     }
 
     function renderHabits() {
-      const doneCount = state.habits.filter(h => h.done).length;
-      document.getElementById('habitsCountLabel').textContent = `${doneCount}/${state.habits.length} today`;
+      const scheduledToday = state.habits.filter(h => isHabitScheduledOn(h));
+      const doneCount = scheduledToday.filter(h => h.done).length;
+      document.getElementById('habitsCountLabel').textContent = `${doneCount}/${scheduledToday.length} scheduled`;
       const list = document.getElementById('habitsList');
       list.innerHTML = state.habits.map(h => {
         const dates = new Set(h.completionDates || []);
         const streak = [];
         for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); streak.push(dates.has(DAY_KEY(d)) || (i === 0 && h.done)); }
         const dots = streak.map((val, i) => `<span class="w-2 h-2 rounded-full ${val ? 'bg-indigo-300' : 'bg-slate-700/80'} ${i === 6 ? 'ring-1 ring-slate-400/50' : ''}"></span>`).join('');
-        return `<li class="flex items-center gap-2.5 rounded-xl bg-slate-900/50 border border-slate-800/80 px-3 py-2"><button type="button" data-toggle-habit="${escapeHtml(h.id)}" aria-label="${h.done ? 'Mark incomplete' : 'Complete'} ${escapeHtml(h.name)}" aria-pressed="${!!h.done}" class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${h.done ? 'bg-indigo-400 border-indigo-400 text-slate-950' : 'border-slate-500 hover:border-indigo-300'}">${h.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}</button><span class="flex-1 text-xs sm:text-sm truncate ${h.done ? 'line-through text-slate-500' : 'text-slate-100'}">${escapeHtml(h.name)}</span><span class="text-[10px] text-amber-200">${habitStreak(h)}d</span><div class="hidden sm:flex items-center gap-1">${dots}</div><button type="button" data-del-habit="${escapeHtml(h.id)}" aria-label="Delete ${escapeHtml(h.name)}" class="text-slate-600 hover:text-rose-400 p-0.5"><i data-lucide="x" class="w-3.5 h-3.5"></i></button></li>`;
+        return `<li class="flex items-center gap-2.5 rounded-xl bg-slate-900/50 border border-slate-800/80 px-3 py-2"><button type="button" data-toggle-habit="${escapeHtml(h.id)}" aria-label="${h.done ? 'Mark incomplete' : 'Complete'} ${escapeHtml(h.name)}" aria-pressed="${!!h.done}" class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${h.done ? 'bg-indigo-400 border-indigo-400 text-slate-950' : 'border-slate-500 hover:border-indigo-300'}">${h.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}</button><span class="flex-1 text-xs sm:text-sm truncate ${h.done ? 'line-through text-slate-500' : 'text-slate-100'}">${escapeHtml(h.name)}${scheduleLabel(h) ? ` <span class="ml-1 text-[9px] text-slate-400">${scheduleLabel(h)}</span>` : ""}</span><span class="text-[10px] text-amber-200">${habitStreak(h)}d</span><div class="hidden sm:flex items-center gap-1">${dots}</div><button type="button" data-del-habit="${escapeHtml(h.id)}" aria-label="Delete ${escapeHtml(h.name)}" class="text-slate-600 hover:text-rose-400 p-0.5"><i data-lucide="x" class="w-3.5 h-3.5"></i></button></li>`;
       }).join('');
       list.querySelectorAll('[data-toggle-habit]').forEach(btn => btn.addEventListener('click', () => {
         const h = state.habits.find(x => x.id === btn.dataset.toggleHabit);
@@ -3482,6 +3998,7 @@ a:focus-visible {
           : 'Log more days to unlock prior-week comparison';
         compEl.innerHTML = `<span>7-day avg completion: <strong class="text-white tabular-nums">${curPct !== null ? curPct + '%' : '—'}</strong> <span class="opacity-75">(${deltaTxt})</span></span><span>Habit consistency: <strong class="text-white tabular-nums">${hCons !== null ? hCons + '%' : '—'}</strong></span>`;
       }
+      renderAnalyticsExtras(last, records);
       document.getElementById('analyticsHistory').innerHTML = keys.slice().reverse().slice(0, 30).map(k => {
         const r = records[k];
         return `<div class="flex items-center justify-between gap-3 border-b border-slate-800 pb-2 text-xs"><span class="text-slate-300">${new Date(k + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span><span class="text-indigo-200">${completionFor(r)}% complete</span></div>`;
@@ -3515,6 +4032,7 @@ a:focus-visible {
     }
 
     function openView(view) {
+      if (!isPopNavigating && window.history && history.pushState) { try { if (!history.state || history.state.view !== view) history.pushState({ view }, '', '#' + view); } catch (_) {} }
       document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === 'view-' + view));
       document.querySelectorAll('.nav-tab').forEach(t => {
         const active = t.dataset.view === view;
@@ -3527,7 +4045,8 @@ a:focus-visible {
       });
       if (view === 'analytics') renderAnalytics();
       if (view === 'calendar') renderCalendar();
-      if (view === 'settings') { renderSettings(); syncDiaryLockUI(); if (window.AppearanceStudio) window.AppearanceStudio.renderStudio(); }
+      if (view === 'themes') { if (window.AppearanceStudio) window.AppearanceStudio.renderStudio(); }
+      if (view === 'settings') { renderSettings(); syncDiaryLockUI(); renderWidgetToggles(); }
       if (view === 'notes') renderJournal();
       if (view === 'streaks') renderStreaks();
       if (view === 'today') renderAll();
@@ -3558,6 +4077,199 @@ a:focus-visible {
       if (e.target.id === 'mobileMoreSheet') {
         e.currentTarget.classList.add('hidden');
         document.getElementById('mbnMoreBtn').setAttribute('aria-expanded', 'false');
+      }
+    });
+
+
+    // ===== v17: Dashboard Widget Preferences =====
+    const WIDGET_DEFS = [
+      { id: 'focus', label: "Today's Focus" },
+      { id: 'water', label: 'Water' },
+      { id: 'sleep', label: 'Sleep' },
+      { id: 'habits', label: 'Habits' },
+      { id: 'reading', label: 'Reading' },
+      { id: 'mood', label: 'Mood & Energy' }
+    ];
+    function getWidgetPrefs() {
+      if (!state.widgetPrefs || typeof state.widgetPrefs !== 'object') state.widgetPrefs = {};
+      return state.widgetPrefs;
+    }
+    function applyWidgetVisibility() {
+      const wp = getWidgetPrefs();
+      WIDGET_DEFS.forEach(w => {
+        const el = document.querySelector(`[data-widget-id="${w.id}"]`);
+        if (el) el.classList.toggle('hidden', wp[w.id] === false);
+      });
+    }
+    function renderWidgetToggles() {
+      const grid = document.getElementById('widgetTogglesGrid');
+      if (!grid) return;
+      const wp = getWidgetPrefs();
+      grid.innerHTML = WIDGET_DEFS.map(w => {
+        const on = wp[w.id] !== false;
+        return `<button type="button" data-toggle-widget="${w.id}" aria-pressed="${on}" class="rounded-xl px-3 py-2 text-xs font-semibold border text-left flex items-center justify-between gap-2 ${on ? 'accent-btn' : 'glass-btn opacity-70'}"><span>${w.label}</span><span>${on ? 'On' : 'Off'}</span></button>`;
+      }).join('');
+      grid.querySelectorAll('[data-toggle-widget]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.toggleWidget;
+          const prefs = getWidgetPrefs();
+          prefs[id] = prefs[id] === false ? true : false;
+          saveState();
+          applyWidgetVisibility();
+          renderWidgetToggles();
+        });
+      });
+    }
+
+    // ===== v17: Custom Habit Schedules =====
+    const DAY_NAMES_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    function isHabitScheduledOn(h, dateObj = new Date()) {
+      if (!Array.isArray(h.scheduleDays) || !h.scheduleDays.length) return true;
+      return h.scheduleDays.includes(dateObj.getDay());
+    }
+    function scheduleLabel(h) {
+      if (!Array.isArray(h.scheduleDays) || !h.scheduleDays.length || h.scheduleDays.length === 7) return '';
+      return h.scheduleDays.slice().sort().map(d => DAY_NAMES_SHORT[d].slice(0, 2)).join('·');
+    }
+    let pendingHabitDays = [1, 2, 3, 4, 5, 6, 0];
+    function syncHabitScheduleButtons() {
+      document.querySelectorAll('.sched-day-btn').forEach(btn => {
+        const d = Number(btn.dataset.schedDay);
+        const on = pendingHabitDays.includes(d);
+        btn.setAttribute('aria-pressed', String(on));
+        btn.className = 'sched-day-btn px-2 py-0.5 rounded-md text-[10px] font-semibold border ' + (on ? 'accent-btn' : 'glass-btn opacity-65');
+      });
+    }
+    document.querySelectorAll('.sched-day-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const d = Number(btn.dataset.schedDay);
+        if (pendingHabitDays.includes(d)) {
+          if (pendingHabitDays.length > 1) pendingHabitDays = pendingHabitDays.filter(x => x !== d);
+        } else {
+          pendingHabitDays.push(d);
+        }
+        syncHabitScheduleButtons();
+      });
+    });
+    syncHabitScheduleButtons();
+
+    // ===== v17: Weekly Review Key & Persistence =====
+    function currentWeekKey() {
+      const d = new Date();
+      const day = (d.getDay() + 6) % 7;
+      d.setDate(d.getDate() - day);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function renderAnalyticsExtras(last7Keys, records) {
+      const renderMini = (elId, field, unit, color) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        const vals = last7Keys.map(k => {
+          const r = records[k];
+          if (!r) return null;
+          if (field === 'sleep' && r.sleepLogged === false) return null;
+          const v = Number(r[field]);
+          return Number.isFinite(v) ? v : null;
+        });
+        const max = Math.max(1, ...vals.filter(v => v !== null));
+        el.innerHTML = vals.map((v, i) => {
+          const h = v === null ? 8 : Math.max(12, Math.round((v / max) * 100));
+          const lbl = new Date(last7Keys[i] + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'narrow' });
+          const bar = v === null
+            ? 'height:12%;border:1px dashed var(--t-card-border);background:transparent;'
+            : `height:${h}%;background:${color};`;
+          return `<div class="h-full flex flex-col items-center justify-end gap-1" title="${last7Keys[i]}: ${v === null ? 'No data' : v + ' ' + unit}"><div class="w-full rounded-t" style="${bar}"></div><span class="text-[9px] text-slate-400">${lbl}</span></div>`;
+        }).join('');
+      };
+      renderMini('trendWaterBars', 'water', 'cups', 'var(--planner-accent)');
+      renderMini('trendSleepBars', 'sleep', 'h', 'var(--t-ring-end)');
+      renderMini('trendReadingBars', 'pagesRead', 'pg', 'var(--t-bar-end)');
+
+      // Monthly comparison (real records only)
+      const now = new Date();
+      const ymThis = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const prevD = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      const ymPrev = `${prevD.getFullYear()}-${String(prevD.getMonth() + 1).padStart(2, '0')}`;
+      const monthStats = ym => {
+        const rs = Object.keys(records).filter(k => k.startsWith(ym + '-')).map(k => records[k]);
+        const avg = rs.length ? Math.round(rs.reduce((s, r) => s + completionFor(r), 0) / rs.length) : null;
+        return { count: rs.length, avg };
+      };
+      const curM = monthStats(ymThis);
+      const prvM = monthStats(ymPrev);
+      const mcBody = document.getElementById('monthlyComparisonBody');
+      if (mcBody) {
+        mcBody.innerHTML = `
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2"><span>This month (${ymThis})</span><span class="font-bold text-white tabular-nums">${curM.avg !== null ? curM.avg + '% avg' : '—'} · ${curM.count}d</span></div>
+          <div class="flex items-center justify-between"><span>Last month (${ymPrev})</span><span class="font-bold text-white tabular-nums">${prvM.avg !== null ? prvM.avg + '% avg' : 'No data'} · ${prvM.count}d</span></div>
+        `;
+      }
+
+      // Goal progress breakdown
+      const gBody = document.getElementById('analyticsGoalsBody');
+      if (gBody) {
+        if (!state.goals.length) {
+          gBody.innerHTML = '<p class="text-slate-400">No goals yet.</p>';
+        } else {
+          gBody.innerHTML = state.goals.slice(0, 6).map(g => {
+            const tot = (g.steps || []).length;
+            const dn = (g.steps || []).filter(s => s.done).length;
+            const pct = tot ? Math.round((dn / tot) * 100) : 0;
+            return `<div class="space-y-1"><div class="flex justify-between gap-2"><span class="truncate text-slate-200">${escapeHtml(g.title)}</span><span class="font-bold text-white tabular-nums shrink-0">${pct}%</span></div><div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%;background:var(--planner-accent);"></div></div></div>`;
+          }).join('');
+        }
+      }
+
+      // Guided weekly review load
+      const wk = currentWeekKey();
+      if (!state.weeklyReviews || typeof state.weeklyReviews !== 'object') state.weeklyReviews = {};
+      const saved = state.weeklyReviews[wk] || {};
+      const badge = document.getElementById('weeklyReviewKeyBadge');
+      if (badge) badge.textContent = `Week of ${wk}`;
+      const sumEl = document.getElementById('weeklyReviewSummary');
+      const rs7 = last7Keys.map(k => records[k]).filter(Boolean);
+      const pgTot = rs7.reduce((s, r) => s + (Number(r.pagesRead) || 0), 0);
+      const slpVals = rs7.filter(r => r.sleepLogged !== false && Number.isFinite(Number(r.sleep))).map(r => Number(r.sleep));
+      const slpAvg = slpVals.length ? (slpVals.reduce((a, b) => a + b, 0) / slpVals.length).toFixed(1) + 'h' : '—';
+      if (sumEl) sumEl.textContent = `Real summary: ${rs7.length}/7 days logged · ${pgTot} pages read · Avg sleep ${slpAvg}.`;
+      const wi = document.getElementById('wrWin');
+      const bi = document.getElementById('wrBlock');
+      const ni = document.getElementById('wrNext');
+      if (wi && document.activeElement !== wi) wi.value = saved.win || '';
+      if (bi && document.activeElement !== bi) bi.value = saved.block || '';
+      if (ni && document.activeElement !== ni) ni.value = saved.next || '';
+    }
+    document.getElementById('weeklyReviewForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!state.weeklyReviews || typeof state.weeklyReviews !== 'object') state.weeklyReviews = {};
+      const wk = currentWeekKey();
+      state.weeklyReviews[wk] = {
+        win: document.getElementById('wrWin').value.trim(),
+        block: document.getElementById('wrBlock').value.trim(),
+        next: document.getElementById('wrNext').value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+      saveState();
+      showToast('Weekly review saved');
+    });
+
+    // ===== v17: Android Back-Button History Support =====
+    let isPopNavigating = false;
+    window.addEventListener('popstate', e => {
+      const moreSheet = document.getElementById('mobileMoreSheet');
+      if (moreSheet && !moreSheet.classList.contains('hidden')) {
+        moreSheet.classList.add('hidden');
+        return;
+      }
+      const openModal = Array.from(document.querySelectorAll('[id$="Modal"]')).find(m => !m.classList.contains('hidden'));
+      if (openModal) {
+        openModal.classList.add('hidden');
+        return;
+      }
+      if (e.state && e.state.view) {
+        isPopNavigating = true;
+        openView(e.state.view);
+        isPopNavigating = false;
       }
     });
 
@@ -3659,7 +4371,8 @@ a:focus-visible {
       const input = document.getElementById('newHabitInput');
       const name = input.value.trim();
       if (!name) return;
-      state.habits.push({ id: 'h_' + Date.now(), name, done: false, streak: [0,0,0,0,0,0,0], completionDates: [] });
+      state.habits.push({ id: 'h_' + Date.now(), name, done: false, streak: [0,0,0,0,0,0,0], completionDates: [], scheduleDays: pendingHabitDays.slice() });
+      pendingHabitDays = [1, 2, 3, 4, 5, 6, 0]; syncHabitScheduleButtons();
       input.value = '';
       saveState(); renderHabits(); renderProgressRing();
     });
@@ -4082,6 +4795,7 @@ a:focus-visible {
       renderWater();
       renderSleep();
       renderMove();
+      applyWidgetVisibility();
       renderHabits();
       renderReading();
       renderCheckIn();

@@ -123,7 +123,7 @@
       muteBtn.setAttribute('aria-pressed', String(isMuted));
     }
     if (label) {
-      const names = { jungle: 'Rainforest breeze', ocean: 'Ocean waves', space: 'Cosmic hum', autumn: 'Forest wind', winter: 'Winter air', zen: 'Calm harmonic', midnight: 'Soft rain' };
+      const names = { jungle: 'Rainforest breeze', ocean: 'Ocean waves', space: 'Cosmic hum', autumn: 'Forest wind', winter: 'Winter air', midori: 'Quiet room', zen: 'Calm harmonic', midnight: 'Soft rain' };
       const t = window.AppearanceStudio ? window.AppearanceStudio.getTheme() : currentSoundTheme;
       label.textContent = isPlaying ? `Playing: ${names[t] || 'Ambience'}` : `Optional soundscape: ${names[t] || 'Ambience'}`;
     }
