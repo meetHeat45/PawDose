@@ -189,7 +189,7 @@
       <nav class="flex items-center gap-1 bg-slate-900/70 p-1 rounded-xl border border-slate-800 w-full overflow-x-auto" aria-label="Views">
         <button type="button" data-view="today" aria-current="page" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-indigo-500/20 text-indigo-200 border border-indigo-400/25">Today</button>
         <button type="button" data-view="goals" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Goals</button>
-        <button type="button" data-view="notes" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Notes</button>
+        <button type="button" data-view="notes" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Diary</button>
         <button type="button" data-view="analytics" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Stats</button>
         <button type="button" data-view="calendar" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Calendar</button>
         <button type="button" data-view="year" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">2027</button>
@@ -247,6 +247,48 @@
         </div>
 
 
+      </div>
+
+      <!-- Row 1b: Today's Focus -->
+      <div class="grid grid-cols-1 gap-4">
+        <!-- Today's Focus -->
+        <div class="bento-card rounded-2xl p-5 w-full flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="target" class="w-4 h-4 text-amber-300"></i>
+              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">Today's Focus</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="focusCountLabel" class="text-[11px] text-slate-400">0 of 3</span>
+              <button type="button" id="toggleFocusQuickAddBtn" title="Add checklist items" aria-label="Add multiple checklist items" aria-expanded="false" class="w-6 h-6 rounded-lg accent-btn flex items-center justify-center font-bold text-sm leading-none">+</button>
+            </div>
+          </div>
+
+          <div id="focusQuickAddPanel" class="hidden rounded-xl bg-slate-950/65 border border-slate-700/80 p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-indigo-200">Quick checklist add</span>
+              <span class="text-[10px] text-slate-400">one item per line</span>
+            </div>
+            <textarea id="brainDumpInput" rows="3" placeholder="dentist tue 4pm&#10;buy flowers&#10;gym every mon wed fri 7am" class="w-full rounded-xl bg-slate-900/80 border border-slate-700/70 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60 resize-none leading-relaxed"></textarea>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-quick-dump="call Mom sat 10am" class="quick-dump-pill px-2.5 py-1 rounded-full text-[10px] bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/80 transition-colors">call Mom sat 10am</button>
+              <button type="button" data-quick-dump="walk every day 6pm" class="quick-dump-pill px-2.5 py-1 rounded-full text-[10px] bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/80 transition-colors">walk every day 6pm</button>
+              <button type="button" data-quick-dump="revise weak topics 45m" class="quick-dump-pill px-2.5 py-1 rounded-full text-[10px] bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/80 transition-colors">revise weak topics</button>
+            </div>
+            <div class="flex items-center justify-end gap-2">
+              <button type="button" id="closeFocusQuickAddBtn" class="glass-btn px-3 py-1 rounded-full text-[11px] font-medium text-slate-300">Close</button>
+              <button type="button" id="sortBrainDumpBtn" class="accent-btn inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] shrink-0">
+                Add to checklist
+                <i data-lucide="check" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </div>
+          <ul id="focusList" class="space-y-2 flex-1"></ul>
+          <form id="addFocusForm" class="flex gap-2">
+            <input id="newFocusInput" type="text" placeholder="Add a priority..." class="flex-1 rounded-xl bg-slate-950/60 border border-slate-700/70 px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60" />
+            <button type="submit" class="px-3 py-1.5 rounded-xl glass-btn text-xs font-semibold text-indigo-200">Add</button>
+          </form>
+        </div>
       </div>
 
       <!-- Row 2: Water + Sleep -->
@@ -384,83 +426,6 @@
         </div>
       </div>
 
-      <!-- Row 4: Today's Focus + One Line a Day -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-
-        <!-- Today's Focus -->
-        <div class="bento-card rounded-2xl p-5 lg:col-span-6 flex flex-col gap-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <i data-lucide="target" class="w-4 h-4 text-amber-300"></i>
-              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">Today's Focus</h2>
-            </div>
-            <div class="flex items-center gap-2">
-              <span id="focusCountLabel" class="text-[11px] text-slate-400">0 of 3</span>
-              <button type="button" id="toggleFocusQuickAddBtn" title="Add checklist items" aria-label="Add multiple checklist items" aria-expanded="false" class="w-6 h-6 rounded-lg accent-btn flex items-center justify-center font-bold text-sm leading-none">+</button>
-            </div>
-          </div>
-
-          <div id="focusQuickAddPanel" class="hidden rounded-xl bg-slate-950/65 border border-slate-700/80 p-3 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold text-indigo-200">Quick checklist add</span>
-              <span class="text-[10px] text-slate-400">one item per line</span>
-            </div>
-            <textarea id="brainDumpInput" rows="3" placeholder="dentist tue 4pm&#10;buy flowers&#10;gym every mon wed fri 7am" class="w-full rounded-xl bg-slate-900/80 border border-slate-700/70 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60 resize-none leading-relaxed"></textarea>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" data-quick-dump="call Mom sat 10am" class="quick-dump-pill px-2.5 py-1 rounded-full text-[10px] bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/80 transition-colors">call Mom sat 10am</button>
-              <button type="button" data-quick-dump="walk every day 6pm" class="quick-dump-pill px-2.5 py-1 rounded-full text-[10px] bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/80 transition-colors">walk every day 6pm</button>
-              <button type="button" data-quick-dump="revise weak topics 45m" class="quick-dump-pill px-2.5 py-1 rounded-full text-[10px] bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/80 transition-colors">revise weak topics</button>
-            </div>
-            <div class="flex items-center justify-end gap-2">
-              <button type="button" id="closeFocusQuickAddBtn" class="glass-btn px-3 py-1 rounded-full text-[11px] font-medium text-slate-300">Close</button>
-              <button type="button" id="sortBrainDumpBtn" class="accent-btn inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] shrink-0">
-                Add to checklist
-                <i data-lucide="check" class="w-3 h-3"></i>
-              </button>
-            </div>
-          </div>
-          <ul id="focusList" class="space-y-2 flex-1"></ul>
-          <form id="addFocusForm" class="flex gap-2">
-            <input id="newFocusInput" type="text" placeholder="Add a priority..." class="flex-1 rounded-xl bg-slate-950/60 border border-slate-700/70 px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60" />
-            <button type="submit" class="px-3 py-1.5 rounded-xl glass-btn text-xs font-semibold text-indigo-200">Add</button>
-          </form>
-        </div>
-
-        <!-- One Line a Day -->
-        <div class="bento-card rounded-2xl p-5 lg:col-span-6 flex flex-col gap-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <i data-lucide="pen-line" class="w-4 h-4 text-indigo-300"></i>
-              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">One Line a Day</h2>
-            </div>
-            <span id="journalCountBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-200 border border-indigo-400/25">0 entries</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-950/50 border border-slate-800/80 px-3 py-2">
-            <button type="button" id="journalPromptText" class="text-left text-[11px] text-indigo-200/90 hover:text-indigo-100 transition-colors flex-1 leading-snug">What gave you energy today?</button>
-            <button type="button" id="shufflePromptBtn" title="New reflection prompt" aria-label="New reflection prompt" class="p-1 rounded-lg text-slate-400 hover:text-indigo-200 hover:bg-slate-800/70 transition-colors shrink-0">
-              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-
-          <div id="journalTagRow" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Journal tag">
-            <button type="button" data-jtag="Win" class="journal-tag-pill px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-indigo-400/50 transition-colors">Win</button>
-            <button type="button" data-jtag="Grateful" class="journal-tag-pill px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-indigo-400/50 transition-colors">Grateful</button>
-            <button type="button" data-jtag="Lesson" class="journal-tag-pill px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-indigo-400/50 transition-colors">Lesson</button>
-            <button type="button" data-jtag="Funny" class="journal-tag-pill px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-indigo-400/50 transition-colors">Funny</button>
-            <button type="button" data-jtag="Tough" class="journal-tag-pill px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-indigo-400/50 transition-colors">Tough</button>
-          </div>
-
-          <form id="journalForm" class="flex gap-2">
-            <input id="journalInput" type="text" placeholder="What is worth remembering about today?" class="flex-1 rounded-xl bg-slate-950/60 border border-slate-700/70 px-3.5 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60" />
-            <button type="submit" class="accent-btn px-3.5 py-2 rounded-xl text-xs shrink-0">Save</button>
-          </form>
-
-          <ul id="journalRecentList" class="space-y-2 text-xs"></ul>
-        </div>
-
-
-      </div>
     </section>
 
     <!-- 2027 ANNUAL OVERVIEW -->
@@ -492,14 +457,98 @@
 
     <!-- NOTES VIEW -->
     <section id="view-notes" class="view-panel space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div>
-          <h1 class="text-2xl font-extrabold text-white tracking-tight">Journal &amp; Notes</h1>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">All your saved One Line a Day entries and sorted thoughts.</p>
+          <h1 class="text-2xl font-extrabold text-white tracking-tight">Private Diary</h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Write full dated pages, tag moods, and lock entries locally with a password.</p>
         </div>
-        <input id="notesSearch" type="text" placeholder="Search notes..." class="sm:w-64 rounded-xl bg-slate-900/80 border border-slate-700/80 px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60" />
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="diarySetPasswordBtn" class="glass-btn px-3 py-2 rounded-xl text-xs font-semibold text-indigo-200 inline-flex items-center gap-1.5">
+            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+            <span>Set password</span>
+          </button>
+          <button type="button" id="diaryLockNowBtn" class="hidden accent-btn px-3 py-2 rounded-xl text-xs inline-flex items-center gap-1.5">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            Lock
+          </button>
+        </div>
       </div>
-      <ul id="allNotesList" class="space-y-2.5"></ul>
+
+      <!-- Locked state -->
+      <div id="diaryLockedScreen" class="hidden bento-card rounded-2xl p-6 sm:p-8 max-w-md mx-auto text-center space-y-4">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center mx-auto text-indigo-300">
+          <i data-lucide="lock" class="w-5 h-5"></i>
+        </div>
+        <div class="space-y-1">
+          <h2 class="text-lg font-bold text-white">Your diary is locked</h2>
+          <p class="text-xs text-slate-400 leading-relaxed">Enter your diary password to decrypt and read your entries on this device.</p>
+        </div>
+        <form id="diaryUnlockForm" class="space-y-3 text-left">
+          <input id="diaryUnlockInput" type="password" autocomplete="current-password" placeholder="Enter diary password" class="w-full rounded-xl bg-slate-950/70 border border-slate-700/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60" />
+          <p id="diaryUnlockError" class="hidden text-xs text-rose-300"></p>
+          <button type="submit" class="w-full accent-btn py-2.5 rounded-xl text-sm">Unlock Diary</button>
+        </form>
+      </div>
+
+      <!-- Unlocked state -->
+      <div id="diaryUnlockedContent" class="space-y-5">
+        <div class="bento-card rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-indigo-300" id="diaryComposerHeading">New Diary Entry</p>
+              <p class="text-[11px] text-slate-400" id="diaryTodayLabel"></p>
+            </div>
+            <span id="diaryWordCount" class="text-[11px] text-slate-400">0 words</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-950/50 border border-slate-800/80 px-3 py-2">
+            <button type="button" id="journalPromptText" class="text-left text-[11px] text-indigo-200/90 hover:text-indigo-100 transition-colors flex-1 leading-snug">What gave you energy today?</button>
+            <button type="button" id="shufflePromptBtn" title="New reflection prompt" aria-label="New reflection prompt" class="p-1 rounded-lg text-slate-400 hover:text-indigo-200 hover:bg-slate-800/70 transition-colors shrink-0">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <input id="diaryTitleInput" type="text" maxlength="120" placeholder="Entry title (optional)" class="w-full rounded-xl bg-slate-950/60 border border-slate-700/70 px-3.5 py-2 text-sm font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400/60" />
+
+          <div id="diaryFullTagRow" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Diary mood tag">
+            <button type="button" data-dtag="Win" class="diary-tag-pill px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-indigo-400/50 transition-colors">Win</button>
+            <button type="button" data-dtag="Grateful" class="diary-tag-pill px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-indigo-400/50 transition-colors">Grateful</button>
+            <button type="button" data-dtag="Lesson" class="diary-tag-pill px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-indigo-400/50 transition-colors">Lesson</button>
+            <button type="button" data-dtag="Funny" class="diary-tag-pill px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-indigo-400/50 transition-colors">Funny</button>
+            <button type="button" data-dtag="Tough" class="diary-tag-pill px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-indigo-400/50 transition-colors">Tough</button>
+          </div>
+
+          <textarea id="diaryBodyInput" rows="5" placeholder="Dear diary... write whatever happened today, what you felt, or what you want to remember." class="w-full rounded-xl bg-slate-950/60 border border-slate-700/70 px-3.5 py-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60 resize-y leading-relaxed"></textarea>
+
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <button type="button" id="diaryCancelEditBtn" class="hidden glass-btn px-4 py-2 rounded-xl text-xs font-medium text-slate-300">Cancel edit</button>
+            <button type="button" id="diarySaveEntryBtn" class="accent-btn px-5 py-2 rounded-xl text-xs">Save Entry</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-white">Past Pages</h2>
+            <p class="text-[11px] text-slate-400">Tap any highlighted date to read what you wrote that day.</p>
+          </div>
+          <input id="notesSearch" type="text" placeholder="Search all entries..." class="sm:w-64 rounded-xl bg-slate-900/80 border border-slate-700/80 px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60" />
+        </div>
+
+        <div id="diaryCalendarCard" class="bento-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="diaryCalPrev" aria-label="Previous month" class="glass-btn w-9 h-9 rounded-xl flex items-center justify-center">‹</button>
+            <h3 id="diaryCalMonth" class="font-bold text-white text-sm sm:text-base"></h3>
+            <button type="button" id="diaryCalNext" aria-label="Next month" class="glass-btn w-9 h-9 rounded-xl flex items-center justify-center">›</button>
+          </div>
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div id="diaryCalGrid" class="grid grid-cols-7 gap-1.5"></div>
+        </div>
+
+        <div id="diarySelectedDayLabel" class="hidden text-xs font-semibold text-indigo-300"></div>
+        <ul id="allNotesList" class="space-y-3"></ul>
+      </div>
     </section>
 
     <!-- ANALYTICS VIEW -->
@@ -619,6 +668,19 @@
         </div>
 
         <div class="bento-card rounded-2xl p-5 space-y-3 md:col-span-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-bold text-white">Diary security</h2>
+            <span id="settingsDiaryStatusBadge" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Not protected</span>
+          </div>
+          <p class="text-xs text-slate-400">Manage password encryption for your Private Diary. Entries are encrypted locally using AES-GCM; removing or changing a password keeps all your pages intact.</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="settingsDiarySetBtn" class="accent-btn rounded-xl px-4 py-2 text-xs">Set password</button>
+            <button type="button" id="settingsDiaryChangeBtn" class="hidden glass-btn rounded-xl px-4 py-2 text-xs font-semibold text-indigo-200">Change password</button>
+            <button type="button" id="settingsDiaryRemoveBtn" class="hidden glass-btn rounded-xl px-4 py-2 text-xs font-medium text-rose-300 hover:text-rose-200">Remove password</button>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-2xl p-5 space-y-3 md:col-span-2">
           <h2 class="font-bold text-white">Backup &amp; restore</h2>
           <p class="text-xs text-slate-400">Export a JSON backup before switching phones or clearing browser data. Importing replaces your current planner data.</p>
           <div class="flex flex-wrap gap-2">
@@ -701,6 +763,39 @@
         <button type="button" id="cancelClearStarterBtn" class="glass-btn px-4 py-2 rounded-xl text-xs font-medium text-slate-300">Cancel</button>
         <button type="button" id="confirmClearStarterBtn" class="accent-btn px-4 py-2 rounded-xl text-xs">Clear Samples</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Diary Set/Change Password modal -->
+  <div id="diaryPasswordModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bento-card rounded-2xl max-w-sm w-full p-6 space-y-4">
+      <h2 id="diaryPwdModalTitle" class="text-base font-bold text-white">Protect your diary</h2>
+      <p class="text-xs text-slate-300 leading-relaxed">Entries are encrypted locally with AES-GCM before saving. There is <strong class="text-amber-200">no password recovery</strong> if you forget it.</p>
+      <form id="diaryPasswordForm" class="space-y-3">
+        <input id="diaryNewPwdInput" type="password" minlength="4" required placeholder="New password (min 4 characters)" class="w-full rounded-xl bg-slate-950/70 border border-slate-700 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-400" />
+        <input id="diaryConfirmPwdInput" type="password" minlength="4" required placeholder="Confirm password" class="w-full rounded-xl bg-slate-950/70 border border-slate-700 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-400" />
+        <p id="diaryPwdModalError" class="hidden text-xs text-rose-300"></p>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="cancelDiaryPwdBtn" class="glass-btn px-4 py-2 rounded-xl text-xs font-medium text-slate-300">Cancel</button>
+          <button type="submit" class="accent-btn px-4 py-2 rounded-xl text-xs">Save Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Diary Remove Password confirmation modal (requires current password) -->
+  <div id="diaryRemovePwdModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bento-card rounded-2xl max-w-sm w-full p-6 space-y-4">
+      <h2 class="text-base font-bold text-white">Remove diary password?</h2>
+      <p class="text-xs text-slate-300 leading-relaxed">Enter your current password to confirm removal. Your diary entries will stay intact on this device without encryption.</p>
+      <form id="diaryRemovePwdForm" class="space-y-3">
+        <input id="diaryRemovePwdInput" type="password" required autocomplete="current-password" placeholder="Current diary password" class="w-full rounded-xl bg-slate-950/70 border border-slate-700 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-400" />
+        <p id="diaryRemovePwdError" class="hidden text-xs text-rose-300"></p>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="cancelRemoveDiaryPwdBtn" class="glass-btn px-4 py-2 rounded-xl text-xs font-medium text-slate-300">Cancel</button>
+          <button type="submit" class="accent-btn px-4 py-2 rounded-xl text-xs">Confirm Removal</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -823,7 +918,8 @@
         id: String(f.id ?? `focus_${i}`), text: String(f.text ?? '').slice(0, 500), done: !!f.done
       })) : clone(DEFAULT_STATE.focus);
       merged.goals = Array.isArray(source.goals) ? source.goals.filter(isPlainObject) : clone(DEFAULT_STATE.goals);
-      merged.journal = Array.isArray(source.journal) ? source.journal.filter(isPlainObject) : clone(DEFAULT_STATE.journal);
+      merged.diaryLock = isPlainObject(source.diaryLock) && source.diaryLock.cipher && source.diaryLock.salt && source.diaryLock.iv ? source.diaryLock : null;
+      merged.journal = merged.diaryLock ? [] : (Array.isArray(source.journal) ? source.journal.filter(isPlainObject) : clone(DEFAULT_STATE.journal));
       merged.streaks = Array.isArray(source.streaks) ? source.streaks.filter(isPlainObject) : clone(DEFAULT_STATE.streaks);
       merged.monthThemes = isPlainObject(source.monthThemes) ? source.monthThemes : clone(DEFAULT_STATE.monthThemes);
       merged.dailyDate = /^\d{4}-\d{2}-\d{2}$/.test(source.dailyDate || '') ? source.dailyDate : DAY_KEY();
@@ -907,7 +1003,8 @@
         rolloverDayIfNeeded();
         archiveCurrentDay();
         state.dailyDate = DAY_KEY();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const stateToSave = state.diaryLock ? { ...state, journal: [] } : state;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToSave));
         const status = document.getElementById('storageStatus');
         if (status) status.textContent = 'Saved on this device · ' + new Date().toLocaleTimeString();
         return true;
@@ -1198,7 +1295,130 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    const JOURNAL_PROMPTS = [
+    // --- Diary Password Protection (AES-GCM 256-bit via Web Crypto PBKDF2) ---
+    let diarySessionKey = null;
+    let diarySelectedFullTag = '';
+    let editingDiaryId = null;
+
+    function isDiaryLocked() {
+      return !!(state.diaryLock && !diarySessionKey);
+    }
+
+    function bufToB64(buf) {
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function b64ToBuf(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function deriveDiaryKey(password, saltBytes) {
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function encryptDiaryEntries(entries, key, saltB64) {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const encoded = new TextEncoder().encode(JSON.stringify(entries));
+      const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoded);
+      return { version: 1, salt: saltB64, iv: bufToB64(iv), cipher: bufToB64(cipher) };
+    }
+
+    async function decryptDiaryEntries(lockObj, key) {
+      const plain = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: b64ToBuf(lockObj.iv) },
+        key,
+        b64ToBuf(lockObj.cipher)
+      );
+      const parsed = JSON.parse(new TextDecoder().decode(plain));
+      return Array.isArray(parsed) ? parsed.filter(isPlainObject) : [];
+    }
+
+    function persistEncryptedDiarySoon() {
+      if (!state.diaryLock || !diarySessionKey) return Promise.resolve();
+      const snapshot = clone(state.journal);
+      return encryptDiaryEntries(snapshot, diarySessionKey, state.diaryLock.salt).then(lockObj => {
+        state.diaryLock = lockObj;
+        saveState();
+      }).catch(err => console.warn('Diary encryption failed', err));
+    }
+
+    function lockDiaryNow() {
+      if (!state.diaryLock) return;
+      diarySessionKey = null;
+      editingDiaryId = null;
+      state.journal = [];
+      renderJournal();
+    }
+
+    function syncDiaryLockUI() {
+      const hasLock = !!state.diaryLock;
+      const locked = isDiaryLocked();
+      const fullLocked = document.getElementById('diaryLockedScreen');
+      const fullUnlocked = document.getElementById('diaryUnlockedContent');
+      if (fullLocked && fullUnlocked) {
+        fullLocked.classList.toggle('hidden', !locked);
+        fullUnlocked.classList.toggle('hidden', locked);
+      }
+      // Show "Set password" in Diary ONLY once (when no password is set yet)
+      const pwdBtn = document.getElementById('diarySetPasswordBtn');
+      if (pwdBtn) pwdBtn.classList.toggle('hidden', hasLock);
+      const lockNowBtn = document.getElementById('diaryLockNowBtn');
+      if (lockNowBtn) lockNowBtn.classList.toggle('hidden', !hasLock || locked);
+
+      // Settings Diary Security card shows full status + actions
+      const badge = document.getElementById('settingsDiaryStatusBadge');
+      if (badge) {
+        badge.textContent = hasLock ? 'Protected (AES-GCM)' : 'Not protected';
+        badge.className = 'text-[10px] font-semibold px-2.5 py-0.5 rounded-full border ' + (
+          hasLock
+            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
+            : 'bg-slate-800 text-slate-300 border-slate-700'
+        );
+      }
+      document.getElementById('settingsDiarySetBtn')?.classList.toggle('hidden', hasLock);
+      document.getElementById('settingsDiaryChangeBtn')?.classList.toggle('hidden', !hasLock);
+      document.getElementById('settingsDiaryRemoveBtn')?.classList.toggle('hidden', !hasLock);
+
+      const todayLbl = document.getElementById('diaryTodayLabel');
+      if (todayLbl) todayLbl.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    }
+
+    function renderDiaryFullTags() {
+      document.querySelectorAll('.diary-tag-pill').forEach(btn => {
+        const active = btn.dataset.dtag === diarySelectedFullTag;
+        btn.classList.toggle('bg-indigo-500/25', active);
+        btn.classList.toggle('text-indigo-100', active);
+        btn.classList.toggle('border-indigo-400/60', active);
+        btn.classList.toggle('bg-slate-800/70', !active);
+        btn.classList.toggle('text-slate-300', !active);
+        btn.classList.toggle('border-slate-700/80', !active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    function updateDiaryWordCount() {
+      const body = document.getElementById('diaryBodyInput');
+      const out = document.getElementById('diaryWordCount');
+      if (!body || !out) return;
+      const words = body.value.trim() ? body.value.trim().split(/\s+/).length : 0;
+      out.textContent = `${words} ${words === 1 ? 'word' : 'words'}`;
+    }
+
+        const JOURNAL_PROMPTS = [
       'What gave you energy today?',
       'One small win worth keeping?',
       'What made you smile today?',
@@ -1229,77 +1449,162 @@
     }
 
     function renderJournal() {
-      const badge = document.getElementById('journalCountBadge');
-      if (badge) {
-        const n = state.journal.length;
-        badge.textContent = `${n} ${n === 1 ? 'entry' : 'entries'}`;
-      }
+      syncDiaryLockUI();
       renderJournalPrompt();
-      renderJournalTags();
-      const recentList = document.getElementById('journalRecentList');
-      if (!state.journal.length) {
-        recentList.innerHTML = `<li class="rounded-xl bg-slate-900/40 border border-dashed border-slate-700/70 px-3 py-3 text-center text-[11px] text-slate-400">No entries yet—capture one line about today.</li>`;
-      } else {
-        recentList.innerHTML = state.journal.slice(0, 3).map(entry => `
-          <li class="rounded-xl bg-slate-900/50 border border-slate-800/80 px-3 py-2 flex items-start justify-between gap-2.5">
-            <div class="space-y-1 min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="font-semibold text-indigo-300/90 text-[11px]">${escapeHtml(entry.date)}</span>
-                ${entry.tag ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/25">${escapeHtml(entry.tag)}</span>` : ''}
-              </div>
-              <p class="text-slate-200 leading-relaxed break-words">${escapeHtml(entry.text)}</p>
-            </div>
-            <button type="button" data-del-journal-inline="${escapeHtml(entry.id)}" aria-label="Delete journal entry" class="text-slate-600 hover:text-rose-400 p-0.5 shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
-          </li>
-        `).join('');
-        recentList.querySelectorAll('[data-del-journal-inline]').forEach(btn => btn.addEventListener('click', () => {
-          const idx = state.journal.findIndex(x => x.id === btn.dataset.delJournalInline);
-          if (idx === -1) return;
-          const removed = state.journal[idx];
-          state.journal.splice(idx, 1);
-          saveState(); renderJournal();
-          showToast('Entry deleted', () => {
-            if (state.journal.some(x => x.id === removed.id)) return;
-            state.journal.splice(Math.min(idx, state.journal.length), 0, removed);
-            saveState(); renderJournal();
-          });
-        }));
-      }
-      if (window.lucide) lucide.createIcons();
+      renderDiaryFullTags();
       renderAllNotes();
     }
 
-    function renderAllNotes() {
-      const query = (document.getElementById('notesSearch').value || '').toLowerCase();
-      const list = document.getElementById('allNotesList');
-      const filtered = state.journal.filter(e =>
-        e.text.toLowerCase().includes(query) ||
-        e.date.toLowerCase().includes(query) ||
-        (e.tag || '').toLowerCase().includes(query)
-      );
-      if (!filtered.length) {
-        list.innerHTML = `<li class="bento-card rounded-2xl p-6 text-center text-xs text-slate-400">No matching notes yet.</li>`;
-        return;
+    let diaryCalCursor = new Date();
+    diaryCalCursor.setDate(1);
+    let selectedDiaryDateKey = DAY_KEY();
+
+    function diaryEntryDateKey(entry) {
+      if (entry && /^\d{4}-\d{2}-\d{2}$/.test(entry.isoDate || '')) return entry.isoDate;
+      // Fallback matching for legacy entries like "Tue 22" / "Sun 20" in the current displayed month
+      const m = String(entry?.date || '').match(/(\d{1,2})/);
+      if (m) {
+        const dayNum = parseInt(m[1], 10);
+        const y = diaryCalCursor.getFullYear();
+        const mo = diaryCalCursor.getMonth();
+        const maxD = new Date(y, mo + 1, 0).getDate();
+        if (dayNum >= 1 && dayNum <= maxD) {
+          return `${y}-${String(mo + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+        }
       }
-      list.innerHTML = filtered.map(e => `
-        <li class="bento-card rounded-2xl p-4 flex items-start justify-between gap-3">
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">${escapeHtml(e.date)}</span>
-              ${e.tag ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/25">${escapeHtml(e.tag)}</span>` : ''}
-            </div>
-            <p class="text-sm text-slate-100 mt-1">${escapeHtml(e.text)}</p>
-          </div>
-          <button type="button" data-del-note="${escapeHtml(e.id)}" aria-label="Delete note" class="text-slate-500 hover:text-rose-400 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-        </li>
-      `).join('');
-      list.querySelectorAll('[data-del-note]').forEach(btn => {
+      return '';
+    }
+
+    function renderDiaryCalendar() {
+      const monthEl = document.getElementById('diaryCalMonth');
+      const gridEl = document.getElementById('diaryCalGrid');
+      if (!monthEl || !gridEl) return;
+      const year = diaryCalCursor.getFullYear();
+      const month = diaryCalCursor.getMonth();
+      monthEl.textContent = diaryCalCursor.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+
+      const counts = {};
+      (state.journal || []).forEach(e => {
+        const k = diaryEntryDateKey(e);
+        if (k) counts[k] = (counts[k] || 0) + 1;
+      });
+
+      const first = new Date(year, month, 1).getDay();
+      const total = new Date(year, month + 1, 0).getDate();
+      let html = '';
+      for (let i = 0; i < first; i++) html += '<span></span>';
+      for (let d = 1; d <= total; d++) {
+        const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const hasEntries = (counts[key] || 0) > 0;
+        const isSelected = key === selectedDiaryDateKey;
+        const isToday = key === DAY_KEY();
+        const cls = isSelected
+          ? 'border-indigo-400 bg-indigo-500/30 text-white font-bold shadow-sm'
+          : hasEntries
+            ? 'border-indigo-400/50 bg-indigo-500/15 text-indigo-100 font-semibold hover:border-indigo-300'
+            : isToday
+              ? 'border-slate-500/80 bg-slate-900/60 text-white font-semibold hover:border-indigo-400/60'
+              : 'border-slate-800/80 bg-slate-950/40 text-slate-400 hover:border-slate-600';
+        html += `<button type="button" data-diary-date="${key}" class="min-h-11 rounded-xl border ${cls} text-xs flex flex-col items-center justify-center gap-1 transition-all">
+          <span>${d}</span>
+          ${hasEntries ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-amber-300' : 'bg-indigo-300'}"></span>` : '<span class="w-1.5 h-1.5"></span>'}
+        </button>`;
+      }
+      gridEl.innerHTML = html;
+      gridEl.querySelectorAll('[data-diary-date]').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.journal = state.journal.filter(x => x.id !== btn.dataset.delNote);
-          saveState();
-          renderJournal();
+          selectedDiaryDateKey = btn.dataset.diaryDate;
+          const q = document.getElementById('notesSearch');
+          if (q && q.value.trim()) q.value = '';
+          renderAllNotes();
         });
       });
+    }
+
+    function renderAllNotes() {
+      const list = document.getElementById('allNotesList');
+      const dayLabel = document.getElementById('diarySelectedDayLabel');
+      const calCard = document.getElementById('diaryCalendarCard');
+      if (!list) return;
+      if (isDiaryLocked()) { list.innerHTML = ''; return; }
+
+      const query = (document.getElementById('notesSearch')?.value || '').trim().toLowerCase();
+      if (calCard) calCard.classList.toggle('hidden', !!query);
+
+      let filtered;
+      if (query) {
+        filtered = state.journal.filter(e =>
+          (e.text || '').toLowerCase().includes(query) ||
+          (e.title || '').toLowerCase().includes(query) ||
+          (e.date || '').toLowerCase().includes(query) ||
+          (e.tag || '').toLowerCase().includes(query)
+        );
+        if (dayLabel) {
+          dayLabel.textContent = `Search results (${filtered.length})`;
+          dayLabel.classList.remove('hidden');
+        }
+      } else {
+        renderDiaryCalendar();
+        filtered = state.journal.filter(e => diaryEntryDateKey(e) === selectedDiaryDateKey);
+        if (dayLabel) {
+          const pretty = new Date(selectedDiaryDateKey + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+          dayLabel.textContent = `${pretty} · ${filtered.length} ${filtered.length === 1 ? 'entry' : 'entries'}`;
+          dayLabel.classList.remove('hidden');
+        }
+      }
+
+      if (!filtered.length) {
+        list.innerHTML = `<li class="bento-card rounded-2xl p-6 text-center text-xs text-slate-400">${query ? 'No matching diary entries found.' : 'No diary entry written on this date.'}</li>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(e => `
+        <li class="bento-card rounded-2xl p-5 space-y-2.5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">${escapeHtml(e.date)}</span>
+                ${e.tag ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/25">${escapeHtml(e.tag)}</span>` : ''}
+              </div>
+              ${e.title ? `<h3 class="text-base font-bold text-white">${escapeHtml(e.title)}</h3>` : ''}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-edit-note="${escapeHtml(e.id)}" aria-label="Edit entry" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-200 hover:bg-slate-800/70 transition-colors"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-del-note="${escapeHtml(e.id)}" aria-label="Delete entry" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800/70 transition-colors"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+          <p class="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(e.text)}</p>
+        </li>
+      `).join('');
+
+      list.querySelectorAll('[data-edit-note]').forEach(btn => btn.addEventListener('click', () => {
+        const entry = state.journal.find(x => String(x.id) === btn.dataset.editNote);
+        if (!entry) return;
+        editingDiaryId = entry.id;
+        document.getElementById('diaryComposerHeading').textContent = 'Editing Diary Entry';
+        document.getElementById('diaryTitleInput').value = entry.title || '';
+        document.getElementById('diaryBodyInput').value = entry.text || '';
+        diarySelectedFullTag = entry.tag || '';
+        renderDiaryFullTags();
+        updateDiaryWordCount();
+        document.getElementById('diaryCancelEditBtn').classList.remove('hidden');
+        document.getElementById('diarySaveEntryBtn').textContent = 'Update Entry';
+        document.getElementById('diaryBodyInput').focus();
+        document.getElementById('view-notes').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }));
+
+      list.querySelectorAll('[data-del-note]').forEach(btn => btn.addEventListener('click', () => {
+        const idx = state.journal.findIndex(x => String(x.id) === btn.dataset.delNote);
+        if (idx === -1) return;
+        const removed = state.journal[idx];
+        state.journal.splice(idx, 1);
+        saveState(); persistEncryptedDiarySoon(); renderJournal();
+        showToast('Diary entry deleted', () => {
+          if (state.journal.some(x => String(x.id) === String(removed.id))) return;
+          state.journal.splice(Math.min(idx, state.journal.length), 0, removed);
+          saveState(); persistEncryptedDiarySoon(); renderJournal();
+        });
+      }));
       if (window.lucide) lucide.createIcons();
     }
 
@@ -1479,9 +1784,55 @@
           const key = b.dataset.calDate;
           const r = state.history[key];
           const label = new Date(key + 'T12:00:00').toLocaleDateString(undefined, { dateStyle: 'full' });
-          document.getElementById('calendarDayDetail').innerHTML = r
-            ? `<h3 class="font-bold text-white mb-2">${escapeHtml(label)}</h3><p>Water: ${r.water} cups · Sleep: ${r.sleep}h · Movement: ${r.moveMin} min · Reading: ${r.pagesRead} pages</p><p class="mt-2">Habits: ${(r.habits || []).filter(x => x.done).length}/${(r.habits || []).length} · Focus: ${(r.focus || []).filter(x => x.done).length}/${(r.focus || []).length}</p>`
-            : `<h3 class="font-bold text-white">${escapeHtml(label)}</h3><p class="mt-2 text-slate-400">No activity saved for this date.</p>`;
+          if (!r) {
+            document.getElementById('calendarDayDetail').innerHTML = `
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-white text-base">${escapeHtml(label)}</h3>
+                <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">Empty</span>
+              </div>
+              <p class="mt-2 text-xs text-slate-400">No activity recorded for this day.</p>`;
+          } else {
+            const hDone = (r.habits || []).filter(x => x.done).length;
+            const hTot = (r.habits || []).length;
+            const fDone = (r.focus || []).filter(x => x.done).length;
+            const fTot = (r.focus || []).length;
+            const pct = completionFor(r);
+            const t = r.targets || state.targets || { water: 8, pages: 20 };
+            const sleepTxt = r.sleepLogged === false ? '—' : `${r.sleep}h`;
+            const moodTxt = (Number.isInteger(r.mood) && r.mood >= 0 && MOODS[r.mood]) ? MOODS[r.mood] : null;
+            document.getElementById('calendarDayDetail').innerHTML = `
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-indigo-300/90">Recorded Day</p>
+                    <h3 class="font-bold text-white text-base mt-0.5">${escapeHtml(label)}</h3>
+                  </div>
+                  <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/30">${pct}%</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="rounded-xl bg-slate-950/60 border border-slate-800/90 p-3 space-y-0.5">
+                    <p class="text-[10px] font-semibold uppercase tracking-wide text-sky-300">Water</p>
+                    <p class="text-lg font-extrabold text-white">${r.water || 0}<span class="text-xs font-medium text-slate-400"> / ${t.water || 8} cups</span></p>
+                  </div>
+                  <div class="rounded-xl bg-slate-950/60 border border-slate-800/90 p-3 space-y-0.5">
+                    <p class="text-[10px] font-semibold uppercase tracking-wide text-amber-200">Sleep</p>
+                    <p class="text-lg font-extrabold text-white">${sleepTxt}</p>
+                  </div>
+                  <div class="rounded-xl bg-slate-950/60 border border-slate-800/90 p-3 space-y-0.5">
+                    <p class="text-[10px] font-semibold uppercase tracking-wide text-indigo-300">Reading</p>
+                    <p class="text-lg font-extrabold text-white">${r.pagesRead || 0}<span class="text-xs font-medium text-slate-400"> / ${t.pages || 20} pg</span></p>
+                  </div>
+                  <div class="rounded-xl bg-slate-950/60 border border-slate-800/90 p-3 space-y-0.5">
+                    <p class="text-[10px] font-semibold uppercase tracking-wide text-emerald-300">Habits</p>
+                    <p class="text-lg font-extrabold text-white">${hDone}<span class="text-xs font-medium text-slate-400"> / ${hTot}</span></p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80 text-xs">
+                  <span class="text-slate-300">Focus completed: <strong class="text-white">${fDone}/${fTot}</strong></span>
+                  ${moodTxt ? `<span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-200 border border-indigo-400/25">Mood: ${escapeHtml(moodTxt)}</span>` : ''}
+                </div>
+              </div>`;
+          }
         });
       });
     }
@@ -1547,7 +1898,8 @@
       });
       if (view === 'analytics') renderAnalytics();
       if (view === 'calendar') renderCalendar();
-      if (view === 'settings') renderSettings();
+      if (view === 'settings') { renderSettings(); syncDiaryLockUI(); }
+      if (view === 'notes') renderJournal();
       if (view === 'streaks') renderStreaks();
       if (view === 'today') renderAll();
     }
@@ -1670,7 +2022,7 @@
       renderJournalPrompt();
     });
     document.getElementById('journalPromptText')?.addEventListener('click', () => {
-      const inp = document.getElementById('journalInput');
+      const inp = document.getElementById('diaryBodyInput');
       if (inp) {
         inp.placeholder = JOURNAL_PROMPTS[journalPromptIdx];
         inp.focus();
@@ -1681,7 +2033,7 @@
       renderJournalTags();
     }));
 
-    document.getElementById('journalForm').addEventListener('submit', e => {
+    document.getElementById('journalForm')?.addEventListener('submit', e => {
       e.preventDefault();
       const input = document.getElementById('journalInput');
       const text = input.value.trim();
@@ -1692,11 +2044,191 @@
       state.journal.unshift(entry);
       input.value = '';
       selectedJournalTag = '';
-      saveState(); renderJournal();
-      showToast(entry.tag ? `Saved (${entry.tag})` : 'Line saved');
+      saveState(); persistEncryptedDiarySoon(); renderJournal();
+      showToast(entry.tag ? `Saved (${entry.tag})` : 'Diary entry saved');
     });
 
     document.getElementById('notesSearch').addEventListener('input', renderAllNotes);
+
+    document.getElementById('todayOpenDiaryBtn')?.addEventListener('click', () => openView('notes'));
+    document.getElementById('todayUnlockDiaryBtn')?.addEventListener('click', () => {
+      openView('notes');
+      setTimeout(() => document.getElementById('diaryUnlockInput')?.focus(), 50);
+    });
+
+    document.querySelectorAll('.diary-tag-pill').forEach(btn => btn.addEventListener('click', () => {
+      diarySelectedFullTag = diarySelectedFullTag === btn.dataset.dtag ? '' : btn.dataset.dtag;
+      renderDiaryFullTags();
+    }));
+    document.getElementById('diaryBodyInput')?.addEventListener('input', updateDiaryWordCount);
+
+    function resetDiaryComposer() {
+      editingDiaryId = null;
+      document.getElementById('diaryComposerHeading').textContent = 'New Diary Entry';
+      document.getElementById('diaryTitleInput').value = '';
+      document.getElementById('diaryBodyInput').value = '';
+      diarySelectedFullTag = '';
+      renderDiaryFullTags();
+      updateDiaryWordCount();
+      document.getElementById('diaryCancelEditBtn').classList.add('hidden');
+      document.getElementById('diarySaveEntryBtn').textContent = 'Save Entry';
+    }
+
+    document.getElementById('diaryCancelEditBtn')?.addEventListener('click', resetDiaryComposer);
+    document.getElementById('diarySaveEntryBtn')?.addEventListener('click', () => {
+      if (isDiaryLocked()) return;
+      const body = document.getElementById('diaryBodyInput').value.trim();
+      const title = document.getElementById('diaryTitleInput').value.trim();
+      if (!body) return showToast('Write something first');
+      if (editingDiaryId) {
+        const entry = state.journal.find(x => String(x.id) === String(editingDiaryId));
+        if (entry) {
+          entry.title = title;
+          entry.text = body;
+          if (diarySelectedFullTag) entry.tag = diarySelectedFullTag; else delete entry.tag;
+        }
+        resetDiaryComposer();
+        saveState(); persistEncryptedDiarySoon(); renderJournal();
+        showToast('Diary entry updated');
+      } else {
+        const label = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        const entry = { id: 'j_' + Date.now(), isoDate: DAY_KEY(), date: label, text: body };
+        selectedDiaryDateKey = entry.isoDate;
+        if (title) entry.title = title;
+        if (diarySelectedFullTag) entry.tag = diarySelectedFullTag;
+        state.journal.unshift(entry);
+        resetDiaryComposer();
+        saveState(); persistEncryptedDiarySoon(); renderJournal();
+        showToast('Diary page saved');
+      }
+    });
+
+    const diaryPwdModal = document.getElementById('diaryPasswordModal');
+    const diaryRemovePwdModal = document.getElementById('diaryRemovePwdModal');
+
+    document.getElementById('diarySetPasswordBtn')?.addEventListener('click', () => {
+      if (!window.crypto?.subtle) {
+        return showToast('Password lock requires HTTPS (GitHub Pages)');
+      }
+      document.getElementById('diaryPwdModalTitle').textContent = state.diaryLock ? 'Change diary password' : 'Protect your diary';
+      document.getElementById('diaryNewPwdInput').value = '';
+      document.getElementById('diaryConfirmPwdInput').value = '';
+      const err = document.getElementById('diaryPwdModalError');
+      err.classList.add('hidden'); err.textContent = '';
+      diaryPwdModal.classList.remove('hidden');
+      setTimeout(() => document.getElementById('diaryNewPwdInput')?.focus(), 50);
+    });
+
+    document.getElementById('cancelDiaryPwdBtn')?.addEventListener('click', () => diaryPwdModal.classList.add('hidden'));
+
+    document.getElementById('diaryPasswordForm')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const pwd = document.getElementById('diaryNewPwdInput').value;
+      const confirmPwd = document.getElementById('diaryConfirmPwdInput').value;
+      const err = document.getElementById('diaryPwdModalError');
+      if (pwd.length < 4) { err.textContent = 'Use at least 4 characters.'; err.classList.remove('hidden'); return; }
+      if (pwd !== confirmPwd) { err.textContent = 'Passwords do not match.'; err.classList.remove('hidden'); return; }
+      try {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const key = await deriveDiaryKey(pwd, salt);
+        const lockObj = await encryptDiaryEntries(state.journal, key, bufToB64(salt));
+        diarySessionKey = key;
+        state.diaryLock = lockObj;
+        saveState();
+        diaryPwdModal.classList.add('hidden');
+        renderJournal();
+        showToast('Diary password saved');
+      } catch (ex) {
+        console.warn('Password setup failed', ex);
+        err.textContent = 'Could not enable password lock on this browser.';
+        err.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('diaryLockNowBtn')?.addEventListener('click', () => {
+      lockDiaryNow();
+      showToast('Diary locked');
+    });
+
+    document.getElementById('diaryUnlockForm')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const pwd = document.getElementById('diaryUnlockInput').value;
+      const err = document.getElementById('diaryUnlockError');
+      if (!state.diaryLock) return;
+      try {
+        const key = await deriveDiaryKey(pwd, b64ToBuf(state.diaryLock.salt));
+        const entries = await decryptDiaryEntries(state.diaryLock, key);
+        diarySessionKey = key;
+        state.journal = entries;
+        document.getElementById('diaryUnlockInput').value = '';
+        err.classList.add('hidden'); err.textContent = '';
+        renderJournal();
+        showToast('Diary unlocked');
+      } catch (_) {
+        err.textContent = 'Incorrect password. Please try again.';
+        err.classList.remove('hidden');
+      }
+    });
+
+    const openDiaryPasswordModal = () => {
+      if (!window.crypto?.subtle) {
+        return showToast('Password lock requires HTTPS (GitHub Pages)');
+      }
+      if (isDiaryLocked()) {
+        openView('notes');
+        showToast('Unlock your diary first');
+        return;
+      }
+      document.getElementById('diaryPwdModalTitle').textContent = state.diaryLock ? 'Change diary password' : 'Protect your diary';
+      document.getElementById('diaryNewPwdInput').value = '';
+      document.getElementById('diaryConfirmPwdInput').value = '';
+      const err = document.getElementById('diaryPwdModalError');
+      err.classList.add('hidden'); err.textContent = '';
+      diaryPwdModal.classList.remove('hidden');
+      setTimeout(() => document.getElementById('diaryNewPwdInput')?.focus(), 50);
+    };
+
+    document.getElementById('settingsDiarySetBtn')?.addEventListener('click', openDiaryPasswordModal);
+    document.getElementById('settingsDiaryChangeBtn')?.addEventListener('click', openDiaryPasswordModal);
+    document.getElementById('settingsDiaryRemoveBtn')?.addEventListener('click', () => {
+      if (!window.crypto?.subtle) return showToast('Password lock requires HTTPS (GitHub Pages)');
+      document.getElementById('diaryRemovePwdInput').value = '';
+      const err = document.getElementById('diaryRemovePwdError');
+      err.classList.add('hidden'); err.textContent = '';
+      diaryRemovePwdModal.classList.remove('hidden');
+      setTimeout(() => document.getElementById('diaryRemovePwdInput')?.focus(), 50);
+    });
+
+    document.getElementById('cancelRemoveDiaryPwdBtn')?.addEventListener('click', () => diaryRemovePwdModal.classList.add('hidden'));
+    document.getElementById('diaryRemovePwdForm')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const pwd = document.getElementById('diaryRemovePwdInput').value;
+      const err = document.getElementById('diaryRemovePwdError');
+      if (!state.diaryLock) return;
+      try {
+        const key = await deriveDiaryKey(pwd, b64ToBuf(state.diaryLock.salt));
+        const entries = await decryptDiaryEntries(state.diaryLock, key);
+        state.journal = entries;
+        state.diaryLock = null;
+        diarySessionKey = null;
+        diaryRemovePwdModal.classList.add('hidden');
+        saveState();
+        renderJournal();
+        showToast('Diary password removed');
+      } catch (_) {
+        err.textContent = 'Incorrect password. Lock was not removed.';
+        err.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('diaryCalPrev')?.addEventListener('click', () => {
+      diaryCalCursor.setMonth(diaryCalCursor.getMonth() - 1);
+      renderDiaryCalendar();
+    });
+    document.getElementById('diaryCalNext')?.addEventListener('click', () => {
+      diaryCalCursor.setMonth(diaryCalCursor.getMonth() + 1);
+      renderDiaryCalendar();
+    });
 
     document.getElementById('addStreakForm')?.addEventListener('submit', e => {
       e.preventDefault();
@@ -1892,7 +2424,7 @@
     document.addEventListener('submit', scheduleRolloverRender, true);
 
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden' && hasUserEdited) saveState();
+      if (document.visibilityState === 'hidden') { if (hasUserEdited) saveState(); if (state.diaryLock && diarySessionKey) lockDiaryNow(); }
       if (document.visibilityState === 'visible' && rolloverDayIfNeeded()) { renderAll(); saveState(); }
     });
     window.addEventListener('pagehide', () => {

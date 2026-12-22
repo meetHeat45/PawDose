@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'personal-planner-2027-';
-const CACHE_NAME = `${CACHE_PREFIX}v9`;
+const CACHE_NAME = `${CACHE_PREFIX}v11`;
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   'https://cdn.tailwindcss.com/3.4.17',
