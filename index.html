@@ -12,7 +12,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     if (window.tailwind) {
       tailwind.config = {
@@ -164,8 +164,1386 @@
       header nav::-webkit-scrollbar { display: none; }
     }
   </style>
+  <style id="themeStudioStyles">
+/* =====================================================================
+   PERSONAL PLANNER 2027 — THEME & APPEARANCE STUDIO (v14)
+   6 Complete Immersive Themes + Midnight Default
+   100% Offline • Zero External Images • GPU-Friendly Animations
+   ===================================================================== */
+
+:root,
+html[data-app-theme="midnight"] {
+  --planner-accent: #8da2fb;
+  --planner-accent-deep: #6875f5;
+  --t-bg: #070a12;
+  --t-bg-image:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 85% 15%, rgba(167, 139, 250, 0.11), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(56, 189, 248, 0.08), transparent 60%);
+  --t-card-bg: linear-gradient(155deg, rgba(22, 31, 52, 0.88) 0%, rgba(14, 20, 35, 0.92) 100%);
+  --t-card-border: rgba(148, 163, 184, 0.16);
+  --t-card-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --t-header-bg: rgba(9, 13, 22, 0.86);
+  --t-nav-bg: rgba(15, 23, 42, 0.78);
+  --t-surface-subtle: rgba(2, 6, 23, 0.58);
+  --t-surface-hover: rgba(30, 41, 59, 0.82);
+  --t-btn-bg: rgba(30, 41, 59, 0.72);
+  --t-btn-border: rgba(148, 163, 184, 0.22);
+  --t-text: #f1f5f9;
+  --t-text-heading: #ffffff;
+  --t-text-muted: #94a3b8;
+  --t-text-soft: #cbd5e1;
+  --t-accent-text: #0f172a;
+  --t-ring-start: #8da2fb;
+  --t-ring-end: #fcd34d;
+  --t-bar-start: #818cf8;
+  --t-bar-end: #34d399;
+  --t-scroll-track: #0b1120;
+  --t-scroll-thumb: #334155;
+  --t-badge-bg: rgba(99, 102, 241, 0.18);
+  --t-badge-text: #c7d2fe;
+  --t-badge-border: rgba(129, 140, 248, 0.30);
+  --t-is-light: 0;
+  color-scheme: dark;
+}
+
+/* 1. JUNGLE THEME — Deep rainforest, emerald glass, filtered sunlight */
+html[data-app-theme="jungle"] {
+  --planner-accent: #34d399;
+  --planner-accent-deep: #059669;
+  --t-bg: #04130d;
+  --t-bg-image:
+    radial-gradient(ellipse 90% 55% at 18% -5%, rgba(52, 211, 153, 0.22), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 88% 10%, rgba(163, 230, 53, 0.12), transparent 55%),
+    radial-gradient(ellipse 80% 55% at 50% 105%, rgba(6, 78, 59, 0.65), transparent 65%),
+    repeating-linear-gradient(125deg, rgba(16, 185, 129, 0.03) 0px, rgba(16, 185, 129, 0.03) 2px, transparent 2px, transparent 26px);
+  --t-card-bg: linear-gradient(155deg, rgba(10, 42, 30, 0.84) 0%, rgba(6, 28, 20, 0.90) 100%);
+  --t-card-border: rgba(74, 222, 128, 0.20);
+  --t-card-shadow: 0 12px 32px -12px rgba(0, 12, 8, 0.72), inset 0 1px 0 rgba(167, 243, 208, 0.10);
+  --t-header-bg: rgba(4, 20, 14, 0.86);
+  --t-nav-bg: rgba(8, 34, 24, 0.82);
+  --t-surface-subtle: rgba(3, 18, 12, 0.65);
+  --t-surface-hover: rgba(16, 62, 44, 0.82);
+  --t-btn-bg: rgba(13, 52, 37, 0.76);
+  --t-btn-border: rgba(74, 222, 128, 0.25);
+  --t-text: #ecfdf5;
+  --t-text-heading: #f0fdf4;
+  --t-text-muted: #86efac;
+  --t-text-soft: #bbf7d0;
+  --t-accent-text: #052e16;
+  --t-ring-start: #34d399;
+  --t-ring-end: #bef264;
+  --t-bar-start: #10b981;
+  --t-bar-end: #a3e635;
+  --t-scroll-track: #04130d;
+  --t-scroll-thumb: #14532d;
+  --t-badge-bg: rgba(16, 185, 129, 0.20);
+  --t-badge-text: #a7f3d0;
+  --t-badge-border: rgba(52, 211, 153, 0.35);
+  color-scheme: dark;
+}
+
+/* 2. OCEAN THEME — Deep navy sea, aqua glass, underwater light */
+html[data-app-theme="ocean"] {
+  --planner-accent: #22d3ee;
+  --planner-accent-deep: #0284c7;
+  --t-bg: #03111f;
+  --t-bg-image:
+    radial-gradient(ellipse 95% 55% at 50% -10%, rgba(34, 211, 238, 0.22), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 10% 35%, rgba(14, 165, 233, 0.16), transparent 60%),
+    radial-gradient(ellipse 75% 50% at 90% 90%, rgba(8, 145, 178, 0.22), transparent 60%),
+    repeating-radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.04) 0px, transparent 18px, transparent 42px);
+  --t-card-bg: linear-gradient(155deg, rgba(8, 42, 68, 0.80) 0%, rgba(5, 26, 46, 0.88) 100%);
+  --t-card-border: rgba(56, 189, 248, 0.22);
+  --t-card-shadow: 0 12px 34px -12px rgba(0, 8, 22, 0.72), inset 0 1px 0 rgba(186, 230, 253, 0.12);
+  --t-header-bg: rgba(3, 18, 34, 0.86);
+  --t-nav-bg: rgba(7, 34, 56, 0.82);
+  --t-surface-subtle: rgba(2, 16, 30, 0.65);
+  --t-surface-hover: rgba(14, 58, 92, 0.82);
+  --t-btn-bg: rgba(12, 48, 76, 0.78);
+  --t-btn-border: rgba(56, 189, 248, 0.26);
+  --t-text: #e0f2fe;
+  --t-text-heading: #f0f9ff;
+  --t-text-muted: #7dd3fc;
+  --t-text-soft: #bae6fd;
+  --t-accent-text: #082f49;
+  --t-ring-start: #22d3ee;
+  --t-ring-end: #60a5fa;
+  --t-bar-start: #06b6d4;
+  --t-bar-end: #3b82f6;
+  --t-scroll-track: #03111f;
+  --t-scroll-thumb: #0c4a6e;
+  --t-badge-bg: rgba(6, 182, 212, 0.20);
+  --t-badge-text: #a5f3fc;
+  --t-badge-border: rgba(34, 211, 238, 0.35);
+  color-scheme: dark;
+}
+
+/* 3. SPACE THEME — Midnight cosmos, nebula glow, electric violet glass */
+html[data-app-theme="space"] {
+  --planner-accent: #c084fc;
+  --planner-accent-deep: #6366f1;
+  --t-bg: #04020d;
+  --t-bg-image:
+    radial-gradient(ellipse 70% 50% at 15% 15%, rgba(139, 92, 246, 0.28), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 85% 20%, rgba(56, 189, 248, 0.18), transparent 55%),
+    radial-gradient(ellipse 80% 55% at 50% 95%, rgba(217, 70, 239, 0.16), transparent 65%);
+  --t-card-bg: linear-gradient(155deg, rgba(24, 15, 52, 0.80) 0%, rgba(12, 8, 28, 0.88) 100%);
+  --t-card-border: rgba(192, 132, 252, 0.24);
+  --t-card-shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(233, 213, 255, 0.12);
+  --t-header-bg: rgba(7, 4, 18, 0.88);
+  --t-nav-bg: rgba(20, 12, 42, 0.82);
+  --t-surface-subtle: rgba(6, 3, 16, 0.68);
+  --t-surface-hover: rgba(46, 26, 86, 0.80);
+  --t-btn-bg: rgba(34, 20, 68, 0.78);
+  --t-btn-border: rgba(192, 132, 252, 0.28);
+  --t-text: #f5f3ff;
+  --t-text-heading: #ffffff;
+  --t-text-muted: #c4b5fd;
+  --t-text-soft: #ddd6fe;
+  --t-accent-text: #1e1b4b;
+  --t-ring-start: #c084fc;
+  --t-ring-end: #38bdf8;
+  --t-bar-start: #a855f7;
+  --t-bar-end: #38bdf8;
+  --t-scroll-track: #04020d;
+  --t-scroll-thumb: #4c1d95;
+  --t-badge-bg: rgba(168, 85, 247, 0.22);
+  --t-badge-text: #e9d5ff;
+  --t-badge-border: rgba(192, 132, 252, 0.36);
+  color-scheme: dark;
+}
+
+/* 4. AUTUMN THEME — Warm espresso forest, amber & burnt-orange glass */
+html[data-app-theme="autumn"] {
+  --planner-accent: #f59e0b;
+  --planner-accent-deep: #c2410c;
+  --t-bg: #160c07;
+  --t-bg-image:
+    radial-gradient(ellipse 85% 50% at 20% 0%, rgba(245, 158, 11, 0.20), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 85% 15%, rgba(234, 88, 12, 0.18), transparent 55%),
+    radial-gradient(ellipse 80% 55% at 50% 100%, rgba(120, 53, 15, 0.35), transparent 65%),
+    repeating-linear-gradient(135deg, rgba(251, 146, 60, 0.03) 0px, rgba(251, 146, 60, 0.03) 2px, transparent 2px, transparent 30px);
+  --t-card-bg: linear-gradient(155deg, rgba(46, 25, 14, 0.86) 0%, rgba(30, 16, 9, 0.92) 100%);
+  --t-card-border: rgba(251, 146, 60, 0.24);
+  --t-card-shadow: 0 12px 32px -12px rgba(10, 4, 0, 0.72), inset 0 1px 0 rgba(254, 215, 170, 0.10);
+  --t-header-bg: rgba(24, 12, 7, 0.88);
+  --t-nav-bg: rgba(42, 22, 12, 0.82);
+  --t-surface-subtle: rgba(18, 9, 5, 0.65);
+  --t-surface-hover: rgba(74, 38, 18, 0.82);
+  --t-btn-bg: rgba(62, 32, 16, 0.78);
+  --t-btn-border: rgba(251, 146, 60, 0.28);
+  --t-text: #fff7ed;
+  --t-text-heading: #ffedd5;
+  --t-text-muted: #fdba74;
+  --t-text-soft: #fed7aa;
+  --t-accent-text: #2c1002;
+  --t-ring-start: #fbbf24;
+  --t-ring-end: #f97316;
+  --t-bar-start: #f59e0b;
+  --t-bar-end: #ea580c;
+  --t-scroll-track: #160c07;
+  --t-scroll-thumb: #7c2d12;
+  --t-badge-bg: rgba(245, 158, 11, 0.20);
+  --t-badge-text: #fde68a;
+  --t-badge-border: rgba(251, 191, 36, 0.35);
+  color-scheme: dark;
+}
+
+/* 5. WINTER THEME — Cool frosted white, icy-blue & silver glass */
+html[data-app-theme="winter"] {
+  --planner-accent: #0284c7;
+  --planner-accent-deep: #0369a1;
+  --t-bg: #eef5fc;
+  --t-bg-image:
+    radial-gradient(ellipse 90% 55% at 15% 0%, rgba(186, 230, 253, 0.85), transparent 60%),
+    radial-gradient(ellipse 75% 50% at 88% 12%, rgba(224, 231, 255, 0.80), transparent 55%),
+    radial-gradient(ellipse 80% 55% at 50% 100%, rgba(203, 213, 225, 0.55), transparent 65%);
+  --t-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(241, 247, 253, 0.80) 100%);
+  --t-card-border: rgba(148, 163, 184, 0.35);
+  --t-card-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --t-header-bg: rgba(248, 251, 255, 0.88);
+  --t-nav-bg: rgba(226, 236, 248, 0.85);
+  --t-surface-subtle: rgba(241, 246, 252, 0.92);
+  --t-surface-hover: rgba(224, 238, 252, 0.95);
+  --t-btn-bg: rgba(226, 236, 248, 0.88);
+  --t-btn-border: rgba(148, 163, 184, 0.42);
+  --t-text: #0f172a;
+  --t-text-heading: #020617;
+  --t-text-muted: #475569;
+  --t-text-soft: #334155;
+  --t-accent-text: #ffffff;
+  --t-ring-start: #0284c7;
+  --t-ring-end: #38bdf8;
+  --t-bar-start: #0284c7;
+  --t-bar-end: #6366f1;
+  --t-scroll-track: #e2e8f0;
+  --t-scroll-thumb: #94a3b8;
+  --t-badge-bg: rgba(2, 132, 199, 0.12);
+  --t-badge-text: #0369a1;
+  --t-badge-border: rgba(2, 132, 199, 0.28);
+  --t-is-light: 1;
+  color-scheme: light;
+}
+
+/* 6. ZEN THEME — Calm sage, warm beige & parchment minimalism */
+html[data-app-theme="zen"] {
+  --planner-accent: #557153;
+  --planner-accent-deep: #3e563c;
+  --t-bg: #f3f1ea;
+  --t-bg-image:
+    radial-gradient(ellipse 85% 55% at 18% 0%, rgba(182, 200, 178, 0.42), transparent 60%),
+    radial-gradient(ellipse 75% 50% at 88% 12%, rgba(223, 213, 195, 0.55), transparent 58%),
+    radial-gradient(ellipse 80% 55% at 50% 100%, rgba(209, 216, 203, 0.40), transparent 65%);
+  --t-card-bg: linear-gradient(155deg, rgba(252, 250, 245, 0.94) 0%, rgba(244, 240, 231, 0.90) 100%);
+  --t-card-border: rgba(132, 145, 126, 0.28);
+  --t-card-shadow: 0 8px 22px -12px rgba(45, 55, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --t-header-bg: rgba(246, 244, 237, 0.92);
+  --t-nav-bg: rgba(232, 228, 217, 0.88);
+  --t-surface-subtle: rgba(239, 235, 226, 0.85);
+  --t-surface-hover: rgba(225, 221, 209, 0.92);
+  --t-btn-bg: rgba(232, 228, 217, 0.86);
+  --t-btn-border: rgba(132, 145, 126, 0.34);
+  --t-text: #2c352d;
+  --t-text-heading: #1d241e;
+  --t-text-muted: #626e61;
+  --t-text-soft: #435043;
+  --t-accent-text: #f8f7f2;
+  --t-ring-start: #557153;
+  --t-ring-end: #9caf88;
+  --t-bar-start: #557153;
+  --t-bar-end: #8fa382;
+  --t-scroll-track: #e6e2d8;
+  --t-scroll-thumb: #9ca896;
+  --t-badge-bg: rgba(85, 113, 83, 0.12);
+  --t-badge-text: #3e563c;
+  --t-badge-border: rgba(85, 113, 83, 0.28);
+  --t-is-light: 1;
+  color-scheme: light;
+}
+
+/* =====================================================================
+   GLOBAL THEME APPLICATION (transforms EVERY surface & control)
+   ===================================================================== */
+html[data-app-theme] body {
+  background-color: var(--t-bg) !important;
+  background-image: var(--t-bg-image) !important;
+  background-attachment: fixed;
+  color: var(--t-text) !important;
+  transition: background-color 0.35s ease, color 0.25s ease;
+}
+
+html[data-app-theme="zen"] body {
+  letter-spacing: 0.01em;
+}
+
+html[data-app-theme] header {
+  background: var(--t-header-bg) !important;
+  border-color: var(--t-card-border) !important;
+}
+
+html[data-app-theme] header nav {
+  background: var(--t-nav-bg) !important;
+  border-color: var(--t-card-border) !important;
+}
+
+html[data-app-theme] .bento-card {
+  background: var(--t-card-bg) !important;
+  border-color: var(--t-card-border) !important;
+  box-shadow: var(--t-card-shadow) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background 0.35s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+html[data-app-theme] .glass-btn {
+  background: var(--t-btn-bg) !important;
+  border-color: var(--t-btn-border) !important;
+  color: var(--t-text) !important;
+}
+
+html[data-app-theme] .glass-btn:hover {
+  background: var(--t-surface-hover) !important;
+}
+
+html[data-app-theme] .accent-btn {
+  background: linear-gradient(135deg, var(--planner-accent), var(--planner-accent-deep)) !important;
+  color: var(--t-accent-text) !important;
+}
+
+html[data-app-theme] input,
+html[data-app-theme] textarea,
+html[data-app-theme] select {
+  background-color: var(--t-surface-subtle) !important;
+  border-color: var(--t-card-border) !important;
+  color: var(--t-text-heading) !important;
+}
+
+html[data-app-theme] input::placeholder,
+html[data-app-theme] textarea::placeholder {
+  color: var(--t-text-muted) !important;
+  opacity: 0.8;
+}
+
+html[data-app-theme] #toast {
+  background: linear-gradient(135deg, var(--planner-accent), var(--planner-accent-deep)) !important;
+  color: var(--t-accent-text) !important;
+}
+
+/* Theme-aware scrollbars */
+html[data-app-theme] * {
+  scrollbar-color: var(--t-scroll-thumb) var(--t-scroll-track);
+}
+html[data-app-theme] ::-webkit-scrollbar { width: 8px; height: 8px; }
+html[data-app-theme] ::-webkit-scrollbar-track { background: var(--t-scroll-track); }
+html[data-app-theme] ::-webkit-scrollbar-thumb {
+  background: var(--t-scroll-thumb);
+  border-radius: 999px;
+}
+
+/* Active nav tab pill uses theme accent */
+html[data-app-theme] .nav-tab[aria-current="page"] {
+  background: var(--t-badge-bg) !important;
+  color: var(--t-badge-text) !important;
+  border-color: var(--t-badge-border) !important;
+}
+
+/* Progress ring gradient stops respond to theme */
+html[data-app-theme] #ringGrad stop:first-child { stop-color: var(--t-ring-start); }
+html[data-app-theme] #ringGrad stop:last-child { stop-color: var(--t-ring-end); }
+html[data-app-theme] #monthProgressBar {
+  background: linear-gradient(90deg, var(--t-bar-start), var(--t-bar-end)) !important;
+}
+
+/* Light-surface themes (Winter & Zen) readability overrides */
+html[data-app-theme="winter"] .text-white,
+html[data-app-theme="zen"] .text-white { color: var(--t-text-heading) !important; }
+html[data-app-theme="winter"] .text-slate-100,
+html[data-app-theme="zen"] .text-slate-100,
+html[data-app-theme="winter"] .text-slate-200,
+html[data-app-theme="zen"] .text-slate-200 { color: var(--t-text) !important; }
+html[data-app-theme="winter"] .text-slate-300,
+html[data-app-theme="zen"] .text-slate-300 { color: var(--t-text-soft) !important; }
+html[data-app-theme="winter"] .text-slate-400,
+html[data-app-theme="zen"] .text-slate-400,
+html[data-app-theme="winter"] .text-slate-500,
+html[data-app-theme="zen"] .text-slate-500 { color: var(--t-text-muted) !important; }
+html[data-app-theme="winter"] .text-indigo-100,
+html[data-app-theme="zen"] .text-indigo-100,
+html[data-app-theme="winter"] .text-indigo-200,
+html[data-app-theme="zen"] .text-indigo-200,
+html[data-app-theme="winter"] .text-indigo-300,
+html[data-app-theme="zen"] .text-indigo-300,
+html[data-app-theme="winter"] .text-amber-200,
+html[data-app-theme="zen"] .text-amber-200,
+html[data-app-theme="winter"] .text-amber-300,
+html[data-app-theme="zen"] .text-amber-300 { color: var(--planner-accent-deep) !important; }
+html[data-app-theme="winter"] .bg-slate-950\/50,
+html[data-app-theme="winter"] .bg-slate-950\/55,
+html[data-app-theme="winter"] .bg-slate-950\/60,
+html[data-app-theme="winter"] .bg-slate-950\/65,
+html[data-app-theme="winter"] .bg-slate-950\/70,
+html[data-app-theme="winter"] .bg-slate-950\/40,
+html[data-app-theme="winter"] .bg-slate-900\/50,
+html[data-app-theme="winter"] .bg-slate-900\/60,
+html[data-app-theme="winter"] .bg-slate-900\/80,
+html[data-app-theme="zen"] .bg-slate-950\/50,
+html[data-app-theme="zen"] .bg-slate-950\/55,
+html[data-app-theme="zen"] .bg-slate-950\/60,
+html[data-app-theme="zen"] .bg-slate-950\/65,
+html[data-app-theme="zen"] .bg-slate-950\/70,
+html[data-app-theme="zen"] .bg-slate-950\/40,
+html[data-app-theme="zen"] .bg-slate-900\/50,
+html[data-app-theme="zen"] .bg-slate-900\/60,
+html[data-app-theme="zen"] .bg-slate-900\/80 {
+  background-color: var(--t-surface-subtle) !important;
+}
+html[data-app-theme="winter"] .bg-slate-800,
+html[data-app-theme="winter"] .bg-slate-800\/70,
+html[data-app-theme="winter"] .bg-slate-800\/80,
+html[data-app-theme="zen"] .bg-slate-800,
+html[data-app-theme="zen"] .bg-slate-800\/70,
+html[data-app-theme="zen"] .bg-slate-800\/80 {
+  background-color: var(--t-surface-hover) !important;
+}
+html[data-app-theme="winter"] .border-slate-800,
+html[data-app-theme="winter"] .border-slate-800\/80,
+html[data-app-theme="winter"] .border-slate-800\/90,
+html[data-app-theme="winter"] .border-slate-700,
+html[data-app-theme="winter"] .border-slate-700\/70,
+html[data-app-theme="winter"] .border-slate-700\/80,
+html[data-app-theme="zen"] .border-slate-800,
+html[data-app-theme="zen"] .border-slate-800\/80,
+html[data-app-theme="zen"] .border-slate-800\/90,
+html[data-app-theme="zen"] .border-slate-700,
+html[data-app-theme="zen"] .border-slate-700\/70,
+html[data-app-theme="zen"] .border-slate-700\/80 {
+  border-color: var(--t-card-border) !important;
+}
+
+/* Keep main UI above decorative atmosphere layer without breaking fixed modals/toasts */
+main, footer {
+  position: relative;
+}
+header { z-index: 40; }
+main { z-index: 10; }
+#toast { z-index: 60; }
+#themePreviewBar { z-index: 55; }
+html[data-app-theme] #themePreviewBar {
+  background: var(--t-card-bg);
+  border-color: var(--planner-accent);
+  color: var(--t-text-heading);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Nested surface & border tinting for ALL immersive themes */
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/40,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/50,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/55,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/60,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/65,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/70,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-900\/50,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-900\/60,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-900\/70,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-900\/80 {
+  background-color: var(--t-surface-subtle) !important;
+}
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-800,
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-800\/80,
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-800\/90,
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-700,
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-700\/70,
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-700\/80 {
+  border-color: var(--t-card-border) !important;
+}
+
+/* =====================================================================
+   LIGHTWEIGHT ATMOSPHERE LAYER & SUBTLE ANIMATIONS
+   ===================================================================== */
+#themeAtmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.atmo-item {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Jungle: sunlit dust motes + soft canopy beam */
+.atmo-jungle-beam {
+  top: -20%;
+  left: -10%;
+  width: 65vw;
+  height: 120vh;
+  background: linear-gradient(120deg, rgba(167, 243, 208, 0.08), rgba(163, 230, 53, 0.03), transparent 70%);
+  transform: rotate(-8deg);
+  animation: jungleBeam 14s ease-in-out infinite alternate;
+}
+.atmo-jungle-mote {
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(190, 242, 100, 0.65), transparent 70%);
+  animation: floatUp linear infinite;
+}
+
+/* Ocean: gentle caustics + rising bubbles */
+.atmo-ocean-light {
+  top: -10%;
+  left: -15%;
+  width: 130vw;
+  height: 55vh;
+  background: radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.14), transparent 70%);
+  animation: oceanSway 11s ease-in-out infinite alternate;
+}
+.atmo-ocean-bubble {
+  border-radius: 999px;
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  background: rgba(186, 230, 253, 0.08);
+  animation: bubbleRise linear infinite;
+}
+
+/* Space: twinkling stars + slow nebula drift */
+.atmo-space-nebula {
+  top: 5%;
+  right: -15%;
+  width: 60vw;
+  height: 60vw;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.16), rgba(56, 189, 248, 0.06) 45%, transparent 72%);
+  animation: nebulaDrift 20s ease-in-out infinite alternate;
+}
+.atmo-space-star {
+  border-radius: 999px;
+  background: #f8fafc;
+  box-shadow: 0 0 6px rgba(226, 232, 240, 0.8);
+  animation: twinkle ease-in-out infinite;
+}
+
+/* Autumn: occasional falling amber/copper leaves */
+.atmo-autumn-leaf {
+  width: 12px;
+  height: 8px;
+  border-radius: 0 100% 0 100%;
+  opacity: 0.72;
+  animation: leafFall linear infinite;
+}
+
+/* Winter: gentle snowfall */
+.atmo-winter-flake {
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(186, 230, 253, 0.4));
+  box-shadow: 0 0 4px rgba(148, 163, 184, 0.35);
+  animation: snowFall linear infinite;
+}
+
+/* Keyframes */
+@keyframes jungleBeam {
+  from { opacity: 0.45; transform: rotate(-10deg) translateX(-2%); }
+  to { opacity: 0.85; transform: rotate(-4deg) translateX(4%); }
+}
+@keyframes floatUp {
+  0% { transform: translateY(105vh) translateX(0); opacity: 0; }
+  15% { opacity: 0.75; }
+  85% { opacity: 0.65; }
+  100% { transform: translateY(-10vh) translateX(24px); opacity: 0; }
+}
+@keyframes oceanSway {
+  from { transform: translateX(-4%) scaleY(1); opacity: 0.55; }
+  to { transform: translateX(4%) scaleY(1.12); opacity: 0.9; }
+}
+@keyframes bubbleRise {
+  0% { transform: translateY(105vh) translateX(0); opacity: 0; }
+  20% { opacity: 0.7; }
+  100% { transform: translateY(-10vh) translateX(-18px); opacity: 0; }
+}
+@keyframes nebulaDrift {
+  from { transform: translate(0, 0) scale(1); opacity: 0.65; }
+  to { transform: translate(-8vw, 6vh) scale(1.15); opacity: 0.95; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 0.95; transform: scale(1.25); }
+}
+@keyframes leafFall {
+  0% { transform: translateY(-8vh) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.78; }
+  50% { transform: translateY(50vh) translateX(30px) rotate(140deg); }
+  90% { opacity: 0.7; }
+  100% { transform: translateY(108vh) translateX(-15px) rotate(300deg); opacity: 0; }
+}
+@keyframes snowFall {
+  0% { transform: translateY(-6vh) translateX(0); opacity: 0; }
+  12% { opacity: 0.85; }
+  55% { transform: translateY(52vh) translateX(18px); }
+  100% { transform: translateY(106vh) translateX(-12px); opacity: 0.2; }
+}
+
+/* Disable all atmosphere animations cleanly when user toggles off or prefers reduced motion */
+html[data-theme-animations="off"] #themeAtmosphere .atmo-item {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #themeAtmosphere .atmo-item {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+/* =====================================================================
+   APPEARANCE STUDIO PREVIEW CARDS
+   ===================================================================== */
+.studio-theme-card {
+  border: 1.5px solid var(--t-card-border);
+  background: var(--t-surface-subtle);
+  transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.studio-theme-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--planner-accent);
+}
+.studio-theme-card.is-active {
+  border-color: var(--planner-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--planner-accent) 30%, transparent);
+}
+.studio-thumb {
+  height: 76px;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 8px;
+}
+.studio-thumb-pill {
+  height: 10px;
+  border-radius: 999px;
+  width: 60%;
+  opacity: 0.9;
+}
+.studio-thumb-card {
+  height: 22px;
+  border-radius: 7px;
+  width: 100%;
+  margin-top: 5px;
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+  </style>
+  <style id="editorialDesignSystem">
+/* =====================================================================
+   PERSONAL PLANNER 2027 — EDITORIAL DESIGN SYSTEM (v16)
+   Handcrafted surface hierarchy, tabular numerals, editorial diary type,
+   mobile-first bottom nav, micro-interactions & reduced-motion safety.
+   ===================================================================== */
+
+:root {
+  --font-ui: 'DM Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: 'Fraunces', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --radius-card: 18px;
+  --radius-control: 12px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base typography & crisp numerals */
+body {
+  font-family: var(--font-ui) !important;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Tabular numerals for all metrics, timers, calendar & stats */
+#todayPctText,
+#dayTimeLeftText,
+#snapshotExamValue,
+#analyticsSummary,
+#analyticsBars,
+#analyticsHistory,
+#calendarGrid,
+#diaryCalGrid,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial serif headings & personal diary feel */
+#todayHeading,
+#view-goals h1,
+#view-notes h1,
+#view-analytics h1,
+#view-calendar h1,
+#view-year h1,
+#view-streaks h1,
+#view-settings h1 {
+  font-family: var(--font-editorial) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.022em !important;
+  line-height: 1.15 !important;
+}
+
+/* Give diary composer & saved entries an intimate journal reading measure */
+#diaryBodyInput {
+  font-family: var(--font-editorial) !important;
+  font-size: 1rem !important;
+  line-height: 1.72 !important;
+  letter-spacing: 0.005em;
+}
+#diaryTitleInput {
+  font-family: var(--font-editorial) !important;
+  font-weight: 600 !important;
+  font-size: 1.08rem !important;
+}
+#notesList,
+#diarySelectedDayList {
+  line-height: 1.65;
+}
+
+/* Refine surface discipline: crisp hairlines, natural depth, less generic glow */
+html[data-app-theme] .bento-card {
+  border-radius: var(--radius-card) !important;
+  border-width: 1px !important;
+  transition: transform 0.2s var(--ease-spring), border-color 0.25s ease, box-shadow 0.25s ease, background 0.35s ease !important;
+}
+
+/* Remove loud unrequested blur glow inside Daily Snapshot on refined themes */
+#view-today .blur-2xl {
+  opacity: 0.35;
+}
+
+/* Micro-interactions: smooth ring & bar transitions + tactile press feedback */
+#todayRingCircle {
+  transition: stroke-dashoffset 0.55s var(--ease-spring), stroke 0.3s ease;
+}
+#monthProgressBar {
+  transition: width 0.55s var(--ease-spring);
+}
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+.view-panel.active {
+  animation: panelRise 0.24s var(--ease-spring);
+}
+@keyframes panelRise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Desktop balanced whitespace & readable cards */
+@media (min-width: 1024px) {
+  main {
+    padding-top: 2rem !important;
+    padding-bottom: 3rem !important;
+  }
+}
+
+/* Mobile-first Android bottom navigation (< 768px) */
+#mobileBottomNav {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+  }
+  /* Hide horizontal top pill strip on phone screens to give clean editorial header */
+  header nav[aria-label="Views"] {
+    display: none !important;
+  }
+  #mobileBottomNav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: var(--t-header-bg, rgba(9, 13, 22, 0.94));
+    border-top: 1px solid var(--t-card-border, rgba(148, 163, 184, 0.18));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .mbn-btn {
+    min-height: 48px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--t-text-muted, #94a3b8);
+    transition: background-color 0.18s ease, color 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mbn-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.9;
+  }
+  .mbn-btn[aria-current="page"] {
+    color: var(--t-badge-text, #c7d2fe);
+    background: var(--t-badge-bg, rgba(99, 102, 241, 0.18));
+  }
+  /* Keep preview bar & toast comfortably above mobile bottom nav */
+  #themePreviewBar {
+    bottom: calc(78px + env(safe-area-inset-bottom)) !important;
+  }
+  #toast {
+    bottom: calc(80px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* Mobile "More" drawer sheet */
+#mobileMoreSheet {
+  position: fixed;
+  inset: 0;
+  z-index: 52;
+  background: rgba(2, 6, 23, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+#mobileMoreSheet.hidden {
+  display: none !important;
+}
+#mobileMorePanel {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 22px;
+  padding: 16px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  background: var(--t-card-bg);
+  border: 1px solid var(--t-card-border);
+  box-shadow: 0 -10px 40px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* Prevent horizontal overflow across 320px–1440px */
+html, body, main, section {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Consistent focus rings for keyboard navigation */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--planner-accent, #8da2fb) !important;
+  outline-offset: 2px !important;
+}
+
+/* Ambient soundscape controls row */
+.sound-control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--t-surface-subtle);
+  border: 1px solid var(--t-card-border);
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .view-panel.active,
+  #todayRingCircle,
+  #monthProgressBar,
+  button:active {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+  </style>
+  <script id="themeStudioScript">
+/* =====================================================================
+   PERSONAL PLANNER 2027 — APPEARANCE STUDIO CONTROLLER (v14)
+   Stores preferences separately under planner_2027_appearance_v1
+   Never modifies or clears planner_2027_v1 user data.
+   ===================================================================== */
+
+(function () {
+  const APPEARANCE_KEY = 'planner_2027_appearance_v1';
+
+  const THEMES = [
+    {
+      id: 'jungle',
+      name: 'Jungle',
+      vibe: 'Rainforest · emerald glass · sunlit canopy',
+      thumbBg: 'linear-gradient(155deg, #052e16 0%, #064e3b 55%, #04130d 100%)',
+      thumbCard: 'rgba(16, 185, 129, 0.25)',
+      thumbPill: '#34d399',
+      swatches: ['#04130d', '#065f46', '#34d399', '#bef264']
+    },
+    {
+      id: 'ocean',
+      name: 'Ocean',
+      vibe: 'Deep navy · aqua glass · underwater glow',
+      thumbBg: 'linear-gradient(155deg, #082f49 0%, #0369a1 55%, #03111f 100%)',
+      thumbCard: 'rgba(56, 189, 248, 0.26)',
+      thumbPill: '#22d3ee',
+      swatches: ['#03111f', '#075985', '#22d3ee', '#7dd3fc']
+    },
+    {
+      id: 'space',
+      name: 'Space',
+      vibe: 'Nebula · midnight violet · twinkling stars',
+      thumbBg: 'linear-gradient(155deg, #2e1065 0%, #0f172a 55%, #04020d 100%)',
+      thumbCard: 'rgba(192, 132, 252, 0.26)',
+      thumbPill: '#c084fc',
+      swatches: ['#04020d', '#4c1d95', '#c084fc', '#38bdf8']
+    },
+    {
+      id: 'autumn',
+      name: 'Autumn',
+      vibe: 'Warm forest · copper · falling leaves',
+      thumbBg: 'linear-gradient(155deg, #7c2d12 0%, #451a03 55%, #160c07 100%)',
+      thumbCard: 'rgba(251, 146, 60, 0.26)',
+      thumbPill: '#f59e0b',
+      swatches: ['#160c07', '#9a3412', '#f59e0b', '#fed7aa']
+    },
+    {
+      id: 'winter',
+      name: 'Winter',
+      vibe: 'Frosted glass · icy blue · gentle snow',
+      thumbBg: 'linear-gradient(155deg, #e0f2fe 0%, #f1f5f9 55%, #cbd5e1 100%)',
+      thumbCard: 'rgba(255, 255, 255, 0.78)',
+      thumbPill: '#0284c7',
+      swatches: ['#f8fafc', '#bae6fd', '#0284c7', '#334155']
+    },
+    {
+      id: 'zen',
+      name: 'Zen',
+      vibe: 'Minimal sage · warm beige · calm focus',
+      thumbBg: 'linear-gradient(155deg, #e6e3d8 0%, #d9dfd3 55%, #c9cec2 100%)',
+      thumbCard: 'rgba(252, 250, 245, 0.85)',
+      thumbPill: '#557153',
+      swatches: ['#f3f1ea', '#c7d0c1', '#557153', '#2c352d']
+    },
+    {
+      id: 'midnight',
+      name: 'Midnight',
+      vibe: 'Original dark obsidian & custom accents',
+      thumbBg: 'linear-gradient(155deg, #1e1b4b 0%, #0f172a 55%, #070a12 100%)',
+      thumbCard: 'rgba(141, 162, 251, 0.22)',
+      thumbPill: '#8da2fb',
+      swatches: ['#070a12', '#1e293b', '#8da2fb', '#fcd34d']
+    }
+  ];
+
+  const VALID_IDS = new Set(THEMES.map(t => t.id));
+  let prefs = { theme: 'midnight', previousTheme: null, animations: true };
+  let previewingTheme = null;
+
+  function loadPrefs() {
+    try {
+      const raw = localStorage.getItem(APPEARANCE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && VALID_IDS.has(parsed.theme)) prefs.theme = parsed.theme;
+        if (parsed && VALID_IDS.has(parsed.previousTheme)) prefs.previousTheme = parsed.previousTheme;
+        if (parsed && typeof parsed.animations === 'boolean') prefs.animations = parsed.animations;
+      }
+    } catch (_) {}
+  }
+
+  function savePrefs() {
+    try {
+      localStorage.setItem(APPEARANCE_KEY, JSON.stringify(prefs));
+    } catch (_) {}
+  }
+
+  function renderAtmosphere(themeId) {
+    const host = document.getElementById('themeAtmosphere');
+    if (!host) return;
+    host.innerHTML = '';
+    if (!prefs.animations || themeId === 'zen' || themeId === 'midnight') return;
+
+    const add = (cls, styleObj) => {
+      const el = document.createElement('div');
+      el.className = `atmo-item ${cls}`;
+      Object.assign(el.style, styleObj);
+      host.appendChild(el);
+    };
+
+    if (themeId === 'jungle') {
+      add('atmo-jungle-beam', {});
+      for (let i = 0; i < 10; i++) {
+        const sz = 4 + (i % 4) * 2;
+        add('atmo-jungle-mote', {
+          left: `${8 + (i * 9) % 86}%`,
+          width: `${sz}px`,
+          height: `${sz}px`,
+          animationDuration: `${14 + (i % 5) * 3}s`,
+          animationDelay: `-${i * 1.9}s`
+        });
+      }
+    } else if (themeId === 'ocean') {
+      add('atmo-ocean-light', {});
+      for (let i = 0; i < 10; i++) {
+        const sz = 5 + (i % 4) * 3;
+        add('atmo-ocean-bubble', {
+          left: `${6 + (i * 9.5) % 88}%`,
+          width: `${sz}px`,
+          height: `${sz}px`,
+          animationDuration: `${13 + (i % 5) * 2.5}s`,
+          animationDelay: `-${i * 1.7}s`
+        });
+      }
+    } else if (themeId === 'space') {
+      add('atmo-space-nebula', {});
+      for (let i = 0; i < 16; i++) {
+        const sz = 1.5 + (i % 3);
+        add('atmo-space-star', {
+          left: `${(i * 17.3 + 5) % 94}%`,
+          top: `${(i * 23.7 + 4) % 90}%`,
+          width: `${sz}px`,
+          height: `${sz}px`,
+          animationDuration: `${2.8 + (i % 4) * 1.2}s`,
+          animationDelay: `-${i * 0.6}s`
+        });
+      }
+    } else if (themeId === 'autumn') {
+      const colors = ['#f59e0b', '#ea580c', '#dc2626', '#d97706', '#b45309'];
+      for (let i = 0; i < 9; i++) {
+        add('atmo-autumn-leaf', {
+          left: `${6 + (i * 10.5) % 88}%`,
+          backgroundColor: colors[i % colors.length],
+          animationDuration: `${12 + (i % 4) * 3}s`,
+          animationDelay: `-${i * 1.8}s`
+        });
+      }
+    } else if (themeId === 'winter') {
+      for (let i = 0; i < 16; i++) {
+        const sz = 3 + (i % 4) * 1.5;
+        add('atmo-winter-flake', {
+          left: `${(i * 13.7 + 2) % 96}%`,
+          width: `${sz}px`,
+          height: `${sz}px`,
+          animationDuration: `${10 + (i % 5) * 2.4}s`,
+          animationDelay: `-${i * 1.1}s`
+        });
+      }
+    }
+  }
+
+  function applyThemeDom(themeId) {
+    const id = VALID_IDS.has(themeId) ? themeId : 'midnight';
+    document.documentElement.setAttribute('data-app-theme', id);
+    document.documentElement.setAttribute('data-theme-animations', prefs.animations ? 'on' : 'off');
+    if (id === 'winter' || id === 'zen') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+    // Clear manual inline accent overrides when using an immersive theme
+    if (id !== 'midnight') {
+      document.documentElement.style.removeProperty('--planner-accent');
+      document.documentElement.style.removeProperty('--planner-accent-deep');
+    }
+    renderAtmosphere(id);
+  }
+
+  function syncPreviewBar() {
+    const bar = document.getElementById('themePreviewBar');
+    const lbl = document.getElementById('themePreviewLabel');
+    if (!bar) return;
+    if (previewingTheme) {
+      const meta = THEMES.find(t => t.id === previewingTheme);
+      if (lbl) lbl.textContent = `Previewing ${meta ? meta.name : previewingTheme} theme`;
+      bar.classList.remove('hidden');
+    } else {
+      bar.classList.add('hidden');
+    }
+  }
+
+  function renderStudio() {
+    const grid = document.getElementById('appearanceStudioGrid');
+    const animBtn = document.getElementById('toggleAnimationsBtn');
+    const prevBtn = document.getElementById('revertPrevThemeBtn');
+    if (animBtn) {
+      animBtn.textContent = prefs.animations ? 'Animations: On' : 'Animations: Off';
+      animBtn.setAttribute('aria-pressed', String(prefs.animations));
+    }
+    if (prevBtn) {
+      const canRevert = prefs.previousTheme && prefs.previousTheme !== prefs.theme;
+      prevBtn.classList.toggle('hidden', !canRevert);
+      if (canRevert) {
+        const pm = THEMES.find(t => t.id === prefs.previousTheme);
+        prevBtn.textContent = `Back to ${pm ? pm.name : prefs.previousTheme}`;
+      }
+    }
+    if (!grid) return;
+
+    grid.innerHTML = THEMES.map(t => {
+      const isApplied = prefs.theme === t.id && !previewingTheme;
+      const isPreview = previewingTheme === t.id;
+      const dots = t.swatches.map(c => `<span class="w-3 h-3 rounded-full border border-white/25" style="background:${c}"></span>`).join('');
+      return `
+        <div class="studio-theme-card rounded-2xl p-3 flex flex-col gap-2.5 ${isApplied || isPreview ? 'is-active' : ''}">
+          <div class="studio-thumb" style="background:${t.thumbBg}">
+            <div class="studio-thumb-pill" style="background:${t.thumbPill}"></div>
+            <div class="studio-thumb-card" style="background:${t.thumbCard}"></div>
+          </div>
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-white leading-tight">${t.name}</p>
+              <p class="text-[10px] text-slate-400 mt-0.5 leading-snug">${t.vibe}</p>
+            </div>
+            ${isApplied ? '<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0">Active</span>' : ''}
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <div class="flex items-center gap-1">${dots}</div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-preview-theme="${t.id}" class="glass-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold">Preview</button>
+              <button type="button" data-apply-theme="${t.id}" class="accent-btn px-2.5 py-1 rounded-lg text-[10px] font-bold">${isApplied ? 'Applied' : 'Apply'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-preview-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.previewTheme;
+        if (!VALID_IDS.has(id)) return;
+        previewingTheme = id;
+        applyThemeDom(id);
+        syncPreviewBar();
+        renderStudio();
+      });
+    });
+
+    grid.querySelectorAll('[data-apply-theme]').forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.applyTheme));
+    });
+  }
+
+  function applyTheme(id) {
+    if (!VALID_IDS.has(id)) return;
+    if (prefs.theme !== id) prefs.previousTheme = prefs.theme;
+    prefs.theme = id;
+    previewingTheme = null;
+    savePrefs();
+    applyThemeDom(id);
+    syncPreviewBar();
+    renderStudio();
+    if (window.AmbientSound) window.AmbientSound.onThemeChange(id);
+    if (typeof window.showToast === 'function') {
+      const meta = THEMES.find(t => t.id === id);
+      window.showToast(`${meta ? meta.name : id} theme applied`);
+    }
+  }
+
+  function cancelPreview() {
+    previewingTheme = null;
+    applyThemeDom(prefs.theme);
+    syncPreviewBar();
+    renderStudio();
+  }
+
+  function init() {
+    loadPrefs();
+    applyThemeDom(prefs.theme);
+    renderStudio();
+
+    document.getElementById('toggleAnimationsBtn')?.addEventListener('click', () => {
+      prefs.animations = !prefs.animations;
+      savePrefs();
+      applyThemeDom(previewingTheme || prefs.theme);
+      renderStudio();
+    });
+
+    document.getElementById('revertPrevThemeBtn')?.addEventListener('click', () => {
+      if (prefs.previousTheme && VALID_IDS.has(prefs.previousTheme)) {
+        applyTheme(prefs.previousTheme);
+      }
+    });
+
+    document.getElementById('previewApplyBtn')?.addEventListener('click', () => {
+      if (previewingTheme) applyTheme(previewingTheme);
+    });
+
+    document.getElementById('previewCancelBtn')?.addEventListener('click', cancelPreview);
+  }
+
+  window.AppearanceStudio = { init, renderStudio, applyTheme, cancelPreview, getTheme: () => prefs.theme, THEMES };
+
+  // Apply saved theme immediately before first paint to avoid flicker
+  loadPrefs();
+  applyThemeDom(prefs.theme);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+  </script>
+  <script id="ambientSoundEngine">
+/* =====================================================================
+   PERSONAL PLANNER 2027 — OPTIONAL AMBIENT SOUNDSCAPE ENGINE (v16)
+   100% Offline • Pure Web Audio API • Zero External Audio Files
+   Never autoplays; always user-initiated with play/pause, volume & mute.
+   ===================================================================== */
+
+(function () {
+  let ctx = null;
+  let masterGain = null;
+  let activeNodes = [];
+  let isPlaying = false;
+  let isMuted = false;
+  let volume = 0.25;
+  let currentSoundTheme = 'jungle';
+
+  function ensureContext() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+      masterGain = ctx.createGain();
+      masterGain.gain.value = isMuted ? 0 : volume;
+      masterGain.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    return ctx;
+  }
+
+  function stopNodes() {
+    activeNodes.forEach(node => {
+      try { if (typeof node.stop === 'function') node.stop(); } catch (_) {}
+      try { node.disconnect(); } catch (_) {}
+    });
+    activeNodes = [];
+  }
+
+  function createNoiseBuffer(audioCtx, type) {
+    const bufferSize = audioCtx.sampleRate * 3;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    let lastOut = 0.0;
+    for (let i = 0; i < bufferSize; i++) {
+      const white = Math.random() * 2 - 1;
+      if (type === 'brown') {
+        data[i] = (lastOut + 0.02 * white) / 1.02;
+        lastOut = data[i];
+        data[i] *= 3.0;
+      } else {
+        data[i] = (lastOut + 0.08 * white) / 1.08;
+        lastOut = data[i];
+        data[i] *= 1.8;
+      }
+    }
+    return buffer;
+  }
+
+  function buildSoundscape(themeId) {
+    const audioCtx = ensureContext();
+    if (!audioCtx || !masterGain) return;
+    stopNodes();
+
+    const mode = themeId || (window.AppearanceStudio ? window.AppearanceStudio.getTheme() : 'jungle');
+    currentSoundTheme = mode;
+
+    if (mode === 'space' || mode === 'zen') {
+      // Soft harmonic drone
+      const freqs = mode === 'space' ? [65.41, 98.0, 130.81] : [174.61, 261.63];
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = f;
+        gain.gain.value = idx === 0 ? 0.14 : 0.06;
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start();
+        activeNodes.push(osc, gain);
+      });
+    } else {
+      // Filtered natural noise (rain/breeze/waves/winter air)
+      const src = audioCtx.createBufferSource();
+      src.buffer = createNoiseBuffer(audioCtx, mode === 'ocean' ? 'brown' : 'pink');
+      src.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = mode === 'jungle' ? 950 : mode === 'ocean' ? 420 : mode === 'autumn' ? 680 : 520;
+
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      lfo.type = 'sine';
+      lfo.frequency.value = mode === 'ocean' ? 0.12 : mode === 'winter' ? 0.09 : 0.18;
+      lfoGain.gain.value = mode === 'ocean' ? 240 : 140;
+      lfo.connect(lfoGain);
+      lfoGain.connect(filter.frequency);
+
+      const g = audioCtx.createGain();
+      g.gain.value = 0.55;
+
+      src.connect(filter);
+      filter.connect(g);
+      g.connect(masterGain);
+
+      src.start();
+      lfo.start();
+      activeNodes.push(src, filter, lfo, lfoGain, g);
+    }
+  }
+
+  function syncUI() {
+    const playBtn = document.getElementById('soundPlayBtn');
+    const muteBtn = document.getElementById('soundMuteBtn');
+    const label = document.getElementById('soundStatusLabel');
+    const slider = document.getElementById('soundVolumeSlider');
+    if (playBtn) {
+      playBtn.textContent = isPlaying ? 'Pause' : 'Play ambience';
+      playBtn.setAttribute('aria-pressed', String(isPlaying));
+    }
+    if (muteBtn) {
+      muteBtn.textContent = isMuted ? 'Unmute' : 'Mute';
+      muteBtn.setAttribute('aria-pressed', String(isMuted));
+    }
+    if (label) {
+      const names = { jungle: 'Rainforest breeze', ocean: 'Ocean waves', space: 'Cosmic hum', autumn: 'Forest wind', winter: 'Winter air', zen: 'Calm harmonic', midnight: 'Soft rain' };
+      const t = window.AppearanceStudio ? window.AppearanceStudio.getTheme() : currentSoundTheme;
+      label.textContent = isPlaying ? `Playing: ${names[t] || 'Ambience'}` : `Optional soundscape: ${names[t] || 'Ambience'}`;
+    }
+    if (slider) {
+      slider.value = String(Math.round(volume * 100));
+    }
+  }
+
+  function togglePlay() {
+    if (isPlaying) {
+      stopNodes();
+      isPlaying = false;
+    } else {
+      buildSoundscape();
+      isPlaying = true;
+    }
+    syncUI();
+  }
+
+  function toggleMute() {
+    isMuted = !isMuted;
+    if (masterGain && ctx) {
+      masterGain.gain.setTargetAtTime(isMuted ? 0 : volume, ctx.currentTime, 0.08);
+    }
+    syncUI();
+  }
+
+  function setVolume(pct) {
+    volume = Math.max(0, Math.min(1, Number(pct) / 100));
+    if (masterGain && ctx && !isMuted) {
+      masterGain.gain.setTargetAtTime(volume, ctx.currentTime, 0.08);
+    }
+    syncUI();
+  }
+
+  function onThemeChange(themeId) {
+    currentSoundTheme = themeId;
+    if (isPlaying) buildSoundscape(themeId);
+    syncUI();
+  }
+
+  function init() {
+    document.getElementById('soundPlayBtn')?.addEventListener('click', togglePlay);
+    document.getElementById('soundMuteBtn')?.addEventListener('click', toggleMute);
+    document.getElementById('soundVolumeSlider')?.addEventListener('input', e => setVolume(e.target.value));
+    syncUI();
+  }
+
+  window.AmbientSound = { init, togglePlay, toggleMute, setVolume, onThemeChange, syncUI, isPlaying: () => isPlaying };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+  </script>
 </head>
 <body class="min-h-screen flex flex-col">
+  <div id="themeAtmosphere" aria-hidden="true"></div>
 
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md">
@@ -212,7 +1590,7 @@
           <div class="absolute -left-10 -top-10 w-40 h-40 rounded-full bg-indigo-500/15 blur-2xl pointer-events-none"></div>
           <div class="flex items-center justify-between gap-4 relative">
             <div class="space-y-1">
-              <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-300/90">Daily Snapshot</p>
+              <p id="snapshotGreetingEyebrow" class="text-[11px] font-medium tracking-[0.06em] text-indigo-300/90">Daily Snapshot</p>
               <h1 id="todayHeading" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Wednesday</h1>
               <p id="todaySubDate" class="text-xs text-slate-400">December 23, 2026</p>
             </div>
@@ -235,7 +1613,27 @@
             </div>
           </div>
 
-          <div class="mt-4 space-y-1.5 relative">
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 relative">
+            <div class="rounded-xl bg-slate-950/55 border border-slate-800/80 px-3 py-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[10px] font-semibold uppercase tracking-wide text-indigo-300/90">Time Left Today</p>
+                <p id="dayTimeLeftText" class="text-sm sm:text-base font-extrabold text-white mt-0.5">—</p>
+              </div>
+              <i data-lucide="clock" class="w-4 h-4 text-indigo-300 shrink-0"></i>
+            </div>
+
+            <button type="button" id="snapshotExamBtn" class="text-left rounded-xl bg-slate-950/55 border border-slate-800/80 hover:border-amber-300/40 px-3 py-2.5 flex items-center justify-between gap-2 transition-colors">
+              <div class="min-w-0">
+                <p id="snapshotExamLabel" class="text-[10px] font-semibold uppercase tracking-wide text-amber-200 truncate">Exam Countdown</p>
+                <p id="snapshotExamValue" class="text-sm sm:text-base font-extrabold text-white mt-0.5 truncate">+ Set exam date</p>
+              </div>
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-200 shrink-0"></i>
+            </button>
+          </div>
+
+          <p id="dayMotivationText" class="mt-2.5 text-xs text-indigo-100/90 leading-relaxed relative"></p>
+
+          <div class="mt-3 space-y-1.5 relative">
             <div class="flex items-center justify-between text-[11px] text-slate-400">
               <span id="yearProgressLabel">Countdown to 2027</span>
               <span id="monthLabel" class="font-medium text-slate-300">December 2026</span>
@@ -558,9 +1956,10 @@
         <p class="text-sm text-slate-400 mt-1">A rolling view of your recorded daily progress.</p>
       </div>
       <div id="analyticsSummary" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      <div id="analyticsComparison" class="bento-card rounded-2xl p-4 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2"></div>
       <div class="bento-card rounded-2xl p-5 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-white">Last 7 recorded days</h2>
+          <h2 class="font-bold text-white">Last 7 calendar days</h2>
           <span class="text-xs text-slate-400">Daily completion</span>
         </div>
         <div id="analyticsBars" class="grid grid-cols-7 gap-2 items-end h-40"></div>
@@ -650,21 +2049,73 @@
           <button type="button" id="saveTargets" class="accent-btn rounded-xl px-4 py-2 text-xs">Save targets</button>
         </div>
 
+        <div id="appearanceStudioCard" class="bento-card rounded-2xl p-5 space-y-4 md:col-span-2">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="font-bold text-white text-base">Appearance Studio</h2>
+              <p class="text-xs text-slate-400 mt-0.5">Transform the entire planner into a different environment. Switching themes never changes your saved data.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="revertPrevThemeBtn" class="hidden glass-btn rounded-xl px-3 py-1.5 text-[11px] font-semibold">Back to previous</button>
+              <button type="button" id="toggleAnimationsBtn" aria-pressed="true" class="glass-btn rounded-xl px-3 py-1.5 text-[11px] font-semibold">Animations: On</button>
+            </div>
+          </div>
+          <div id="appearanceStudioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          <div class="sound-control-bar mt-2" role="region" aria-label="Optional ambient soundscape">
+            <div class="flex-1 min-w-[160px]">
+              <p id="soundStatusLabel" class="text-xs font-semibold text-white">Optional soundscape: Ambience</p>
+              <p class="text-[10px] text-slate-400">Offline synthesized audio · never autoplays</p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" id="soundPlayBtn" aria-pressed="false" class="accent-btn px-3 py-1.5 rounded-lg text-[11px] font-bold">Play ambience</button>
+              <button type="button" id="soundMuteBtn" aria-pressed="false" class="glass-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold">Mute</button>
+              <label class="flex items-center gap-1.5 text-[10px] text-slate-400">
+                <span class="sr-only">Volume</span>
+                <input id="soundVolumeSlider" type="range" min="0" max="100" value="25" class="w-20 accent-indigo-400" aria-label="Ambience volume" />
+              </label>
+            </div>
+          </div>
+        </div>
+
         <div class="bento-card rounded-2xl p-5 space-y-4">
           <div class="space-y-2">
-            <h2 class="font-bold text-white">Appearance</h2>
-            <p class="text-xs text-slate-400">Choose an accent colour.</p>
+            <h2 class="font-bold text-white">Midnight Accent</h2>
+            <p class="text-xs text-slate-400">Choose a custom accent colour when using the Midnight theme.</p>
             <div class="flex flex-wrap gap-2" id="themeChoices">
-              <button type="button" data-theme="#8da2fb" aria-label="Periwinkle" class="accent-swatch w-9 h-9 rounded-full border-2 border-white/70" style="background:#8da2fb"></button>
-              <button type="button" data-theme="#34d399" aria-label="Emerald" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#34d399"></button>
-              <button type="button" data-theme="#f472b6" aria-label="Pink" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#f472b6"></button>
-              <button type="button" data-theme="#fbbf24" aria-label="Amber" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#fbbf24"></button>
-              <button type="button" data-theme="#38bdf8" aria-label="Sky" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#38bdf8"></button>
+              <button type="button" data-theme="#8da2fb" title="Periwinkle" aria-label="Periwinkle" class="accent-swatch w-9 h-9 rounded-full border-2 border-white/70" style="background:#8da2fb"></button>
+              <button type="button" data-theme="#34d399" title="Emerald" aria-label="Emerald" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#34d399"></button>
+              <button type="button" data-theme="#f472b6" title="Pink" aria-label="Pink" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#f472b6"></button>
+              <button type="button" data-theme="#fbbf24" title="Amber" aria-label="Amber" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#fbbf24"></button>
+              <button type="button" data-theme="#38bdf8" title="Sky" aria-label="Sky" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#38bdf8"></button>
+              <button type="button" data-theme="#a78bfa" title="Violet" aria-label="Violet" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#a78bfa"></button>
+              <button type="button" data-theme="#fb7185" title="Coral" aria-label="Coral" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#fb7185"></button>
+              <button type="button" data-theme="#2dd4bf" title="Teal" aria-label="Teal" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#2dd4bf"></button>
+              <button type="button" data-theme="#a3e635" title="Lime" aria-label="Lime" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#a3e635"></button>
+              <button type="button" data-theme="#fb923c" title="Orange" aria-label="Orange" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#fb923c"></button>
+              <button type="button" data-theme="#6ee7b7" title="Mint" aria-label="Mint" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#6ee7b7"></button>
+              <button type="button" data-theme="#6366f1" title="Indigo" aria-label="Indigo" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#6366f1"></button>
+              <label title="Custom colour" aria-label="Pick custom colour" class="w-9 h-9 rounded-full border-2 border-dashed border-slate-500 flex items-center justify-center cursor-pointer overflow-hidden text-xs font-bold text-slate-300 hover:border-white">
+                <input id="customAccentPicker" type="color" value="#8da2fb" class="w-10 h-10 cursor-pointer border-0 bg-transparent p-0" />
+              </label>
             </div>
           </div>
           <div class="pt-1">
             <button type="button" id="toggleTheme" class="glass-btn rounded-xl px-4 py-2 text-xs font-medium">Toggle light / dark mode</button>
           </div>
+        </div>
+
+        <div id="settingsExamCard" class="bento-card rounded-2xl p-5 space-y-3 md:col-span-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-bold text-white">Exam countdown</h2>
+            <span id="settingsExamPreview" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Not set</span>
+          </div>
+          <p class="text-xs text-slate-400">Set your upcoming exam name and date to show a live countdown inside Daily Snapshot.</p>
+          <form id="examSettingsForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input id="examNameInput" type="text" maxlength="60" placeholder="Exam name (e.g. Finals, NEET PG)" class="sm:col-span-6 rounded-xl bg-slate-950/60 border border-slate-700/70 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-300/60" />
+            <input id="examDateInput" type="date" class="sm:col-span-4 rounded-xl bg-slate-950/60 border border-slate-700/70 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-300/60" />
+            <button type="submit" class="sm:col-span-2 accent-btn rounded-xl px-3 py-2 text-xs">Save</button>
+          </form>
+          <button type="button" id="clearExamBtn" class="hidden text-[11px] font-medium text-rose-300 hover:text-rose-200">Clear exam countdown</button>
         </div>
 
         <div class="bento-card rounded-2xl p-5 space-y-3 md:col-span-2">
@@ -701,7 +2152,7 @@
   <div id="goalModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bento-card rounded-2xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-base font-bold text-white">Create a 2027 Goal</h2>
+        <h2 id="goalModalTitle" class="text-base font-bold text-white">Create a 2027 Goal</h2>
         <button type="button" id="closeGoalModalBtn" aria-label="Close modal" class="p-1 rounded-lg text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <form id="goalForm" class="space-y-3">
@@ -724,7 +2175,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" id="cancelGoalBtn" class="glass-btn px-4 py-2 rounded-xl text-xs font-medium text-slate-300">Cancel</button>
-          <button type="submit" class="accent-btn px-4 py-2 rounded-xl text-xs">Save Goal</button>
+          <button type="submit" id="goalSubmitBtn" class="accent-btn px-4 py-2 rounded-xl text-xs">Save Goal</button>
         </div>
       </form>
     </div>
@@ -800,6 +2251,58 @@
   </div>
 
   <!-- Toast -->
+  <!-- Android / Mobile Bottom Navigation -->
+  <nav id="mobileBottomNav" aria-label="Mobile navigation">
+    <button type="button" class="mbn-btn" data-mbn-view="today" aria-current="page" aria-label="Today">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      <span>Today</span>
+    </button>
+    <button type="button" class="mbn-btn" data-mbn-view="goals" aria-current="false" aria-label="Goals">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+      <span>Goals</span>
+    </button>
+    <button type="button" class="mbn-btn" data-mbn-view="notes" aria-current="false" aria-label="Diary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Diary</span>
+    </button>
+    <button type="button" class="mbn-btn" data-mbn-view="analytics" aria-current="false" aria-label="Stats">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+      <span>Stats</span>
+    </button>
+    <button type="button" class="mbn-btn" id="mbnMoreBtn" aria-expanded="false" aria-label="More views">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Mobile More Drawer -->
+  <div id="mobileMoreSheet" class="hidden" role="dialog" aria-modal="true" aria-label="More views">
+    <div id="mobileMorePanel" class="space-y-3">
+      <div class="flex items-center justify-between">
+        <p class="text-sm font-bold text-white">More sections</p>
+        <button type="button" id="mobileMoreClose" class="glass-btn px-2.5 py-1 rounded-lg text-xs">Close</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-mbn-view="calendar" class="glass-btn rounded-xl px-3 py-3 text-xs font-semibold text-left">Calendar</button>
+        <button type="button" data-mbn-view="year" class="glass-btn rounded-xl px-3 py-3 text-xs font-semibold text-left">2027 Roadmap</button>
+        <button type="button" data-mbn-view="streaks" class="glass-btn rounded-xl px-3 py-3 text-xs font-semibold text-left">Streaks</button>
+        <button type="button" data-mbn-view="settings" class="glass-btn rounded-xl px-3 py-3 text-xs font-semibold text-left">Settings &amp; Themes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Theme Preview Bar -->
+  <div id="themePreviewBar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] max-w-md rounded-2xl px-4 py-3 flex items-center justify-between gap-3 border shadow-2xl">
+    <div class="min-w-0">
+      <p id="themePreviewLabel" class="text-xs font-bold truncate">Previewing theme</p>
+      <p class="text-[10px] opacity-75">Your planner data is untouched.</p>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" id="previewCancelBtn" class="glass-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold">Cancel</button>
+      <button type="button" id="previewApplyBtn" class="accent-btn px-3 py-1.5 rounded-lg text-[11px] font-bold">Apply</button>
+    </div>
+  </div>
+
   <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-indigo-500 text-slate-950 text-xs font-bold shadow-lg toast-pop"></div>
 
   <script>
@@ -838,8 +2341,8 @@
         { id: 'f3', text: 'Wrap up evening plan before sleep', done: false }
       ],
       journal: [
-        { id: 'j1', date: 'Tue 22', text: 'Good day. Got the hard thing done before lunch.' },
-        { id: 'j2', date: 'Sun 20', text: 'Slept badly, still moved. That counts.' }
+        { id: 'j1', isoDate: DAY_KEY(), date: new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }), text: 'Good day. Got the hard thing done before lunch.' },
+        { id: 'j2', isoDate: (() => { const d = new Date(); d.setDate(d.getDate() - 2); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })(), date: (() => { const d = new Date(); d.setDate(d.getDate() - 2); return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); })(), text: 'Slept badly, still moved. That counts.' }
       ],
       streaks: [
         { id: 's1', label: 'Daily Planning', days: 4 },
@@ -931,6 +2434,10 @@
       merged.energy = Number.isInteger(Number(merged.energy)) ? Number(merged.energy) : -1;
       merged.sleepHistory = Array.isArray(source.sleepHistory) ? source.sleepHistory.slice(-7).map(Number).filter(Number.isFinite) : [];
       merged.theme = /^#[0-9a-f]{6}$/i.test(source.theme || '') ? source.theme : '#8da2fb';
+      merged.exam = isPlainObject(source.exam) ? {
+        name: String(source.exam.name ?? '').slice(0, 60),
+        date: /^\d{4}-\d{2}-\d{2}$/.test(source.exam.date || '') ? source.exam.date : ''
+      } : { name: '', date: '' };
       merged.lightMode = !!source.lightMode;
       return merged;
     }
@@ -1055,6 +2562,10 @@
       const monthPct = Math.round((now.getDate() / daysInMonth) * 100);
 
       document.getElementById('headerDate').textContent = shortDate;
+      const _hr = new Date().getHours();
+      const _greet = _hr < 5 ? 'Quiet night' : _hr < 12 ? 'Good morning' : _hr < 17 ? 'Good afternoon' : _hr < 21 ? 'Good evening' : 'Winding down';
+      const _ge = document.getElementById('snapshotGreetingEyebrow');
+      if (_ge) _ge.textContent = `${_greet} · Daily Snapshot`;
       document.getElementById('todayHeading').textContent = dayName;
       document.getElementById('todaySubDate').textContent = fullDate;
       document.getElementById('monthLabel').textContent = monthYear;
@@ -1095,6 +2606,75 @@
       const circ = 2 * Math.PI * 42;
       document.getElementById('todayRingCircle').style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(2);
       document.getElementById('todayPctText').textContent = pct + '%';
+      renderDayCountdownAndExam();
+    }
+
+    function renderDayCountdownAndExam() {
+      const now = new Date();
+      const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+      const msLeft = Math.max(0, endOfDay - now);
+      const totalMins = Math.floor(msLeft / 60000);
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      const timeEl = document.getElementById('dayTimeLeftText');
+      if (timeEl) timeEl.textContent = `${hrs}h ${mins}m left`;
+
+      const pct = computeTodayPercent();
+      const motEl = document.getElementById('dayMotivationText');
+      if (motEl) {
+        let msg = '';
+        if (pct >= 80) {
+          msg = `Strong momentum—${hrs}h ${mins}m left to finish everything on a high note.`;
+        } else if (hrs >= 14) {
+          msg = `Fresh stretch ahead (${hrs}h left). Knock out one meaningful task early—you can cover serious ground today.`;
+        } else if (hrs >= 8) {
+          msg = `Still ${hrs}h ${mins}m on the clock—one focused block right now can turn your whole day around.`;
+        } else if (hrs >= 3) {
+          msg = `${hrs}h ${mins}m left today. Plenty of time for one solid push before you wind down.`;
+        } else {
+          msg = `Only ${hrs}h ${mins}m left—grab one quick win or wrap up proud of what you moved today.`;
+        }
+        motEl.textContent = msg;
+      }
+
+      // Exam countdown
+      const exam = state.exam || { name: '', date: '' };
+      const labelEl = document.getElementById('snapshotExamLabel');
+      const valEl = document.getElementById('snapshotExamValue');
+      const previewEl = document.getElementById('settingsExamPreview');
+      const clearBtn = document.getElementById('clearExamBtn');
+      const nameInput = document.getElementById('examNameInput');
+      const dateInput = document.getElementById('examDateInput');
+
+      if (exam.date && /^\d{4}-\d{2}-\d{2}$/.test(exam.date)) {
+        const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const [ey, em, ed] = exam.date.split('-').map(Number);
+        const examMid = new Date(ey, em - 1, ed);
+        const diffDays = Math.round((examMid - todayMid) / 86400000);
+        const examTitle = exam.name || 'Exam';
+        if (labelEl) labelEl.textContent = examTitle;
+        if (diffDays > 1) {
+          if (valEl) valEl.textContent = `${diffDays} days left`;
+          if (previewEl) previewEl.textContent = `${examTitle} · ${diffDays}d left`;
+        } else if (diffDays === 1) {
+          if (valEl) valEl.textContent = 'Tomorrow!';
+          if (previewEl) previewEl.textContent = `${examTitle} · Tomorrow`;
+        } else if (diffDays === 0) {
+          if (valEl) valEl.textContent = 'Exam day — go!';
+          if (previewEl) previewEl.textContent = `${examTitle} · Today`;
+        } else {
+          if (valEl) valEl.textContent = `Done (${Math.abs(diffDays)}d ago)`;
+          if (previewEl) previewEl.textContent = `${examTitle} · Finished`;
+        }
+        if (clearBtn) clearBtn.classList.remove('hidden');
+      } else {
+        if (labelEl) labelEl.textContent = 'Exam Countdown';
+        if (valEl) valEl.textContent = '+ Set exam date';
+        if (previewEl) previewEl.textContent = 'Not set';
+        if (clearBtn) clearBtn.classList.add('hidden');
+      }
+      if (nameInput && document.activeElement !== nameInput) nameInput.value = exam.name || '';
+      if (dateInput && document.activeElement !== dateInput) dateInput.value = exam.date || '';
     }
 
     function renderWater() {
@@ -1721,7 +3301,10 @@
                 <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-300">${escapeHtml(g.category)}</span>
                 <h3 class="text-base font-bold text-white mt-0.5">${escapeHtml(g.title)}</h3>
               </div>
-              <button type="button" data-del-goal="${escapeHtml(g.id)}" aria-label="Delete goal" class="text-slate-500 hover:text-rose-400 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-edit-goal="${escapeHtml(g.id)}" aria-label="Edit goal" class="text-slate-400 hover:text-indigo-300 p-1"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                <button type="button" data-del-goal="${escapeHtml(g.id)}" aria-label="Delete goal" class="text-slate-500 hover:text-rose-400 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
             </div>
             <div class="space-y-1">
               <div class="flex justify-between text-[11px] text-slate-400"><span>Progress</span><span class="text-indigo-200 font-semibold">${pct}%</span></div>
@@ -1750,6 +3333,19 @@
           if (g && g.steps[Number(si)]) g.steps[Number(si)].done = !g.steps[Number(si)].done;
           saveState();
           renderGoals();
+        });
+      });
+      grid.querySelectorAll('[data-edit-goal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const g = state.goals.find(x => x.id === btn.dataset.editGoal);
+          if (!g) return;
+          editingGoalId = g.id;
+          document.getElementById('goalModalTitle').textContent = 'Edit Goal';
+          document.getElementById('goalSubmitBtn').textContent = 'Save Changes';
+          document.getElementById('goalTitle').value = g.title || '';
+          document.getElementById('goalCategory').value = g.category || 'Study';
+          document.getElementById('goalSteps').value = (g.steps || []).map(s => s.text).join('\n');
+          document.getElementById('goalModal').classList.remove('hidden');
         });
       });
       grid.querySelectorAll('[data-del-goal]').forEach(btn => {
@@ -1841,20 +3437,51 @@
       const records = { ...(state.history || {}) };
       records[DAY_KEY()] = dailySnapshot();
       const keys = Object.keys(records).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
-      const last = keys.slice(-7);
-      const rs = last.map(k => records[k]);
+      const last = Array.from({ length: 7 }, (_, i) => {
+        const d = new Date();
+        d.setHours(12, 0, 0, 0);
+        d.setDate(d.getDate() - (6 - i));
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      });
+      const rs = last.map(k => records[k]).filter(Boolean);
       const avg = field => {
         const values = rs.filter(r => field !== 'sleep' || r.sleepLogged !== false).map(r => Number(r?.[field])).filter(Number.isFinite);
         return values.length ? (values.reduce((a, b) => a + b, 0) / values.length).toFixed(1) : '—';
       };
       document.getElementById('analyticsSummary').innerHTML = [
         ['Days tracked', keys.length], ['Avg. water', avg('water') + ' cups'],
-        ['Avg. sleep', avg('sleep') + ' h'], ['Avg. movement', avg('moveMin') + ' min']
+        ['Avg. sleep', avg('sleep') + ' h'], ['Avg. reading', avg('pagesRead') + ' pg']
       ].map(([label, val]) => `<div class="bento-card rounded-2xl p-4"><p class="text-xs text-slate-400">${label}</p><p class="text-2xl font-extrabold text-white mt-1">${val}</p></div>`).join('');
-      document.getElementById('analyticsBars').innerHTML = Array.from({ length: 7 }, (_, i) => {
-        const key = last[i]; const r = key ? records[key] : null; const pct = r ? completionFor(r) : 0;
-        return `<div class="h-full flex flex-col items-center justify-end gap-2"><span class="text-[10px] text-slate-400">${r ? pct + '%' : '—'}</span><div class="w-full max-w-9 rounded-t-lg bg-indigo-400/80" style="height:${r ? Math.max(4, pct) : 2}%"></div><span class="text-[10px] text-slate-500">${key ? new Date(key + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short' }) : '—'}</span></div>`;
+      document.getElementById('analyticsBars').innerHTML = last.map(key => {
+        const r = records[key] || null;
+        const pct = r ? completionFor(r) : 0;
+        const dayLbl = new Date(key + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short' });
+        const barStyle = r
+          ? `height:${Math.max(6, pct)}%`
+          : `height:12%;border:1px dashed var(--t-border-strong, rgba(148,163,184,0.45));background:transparent;`;
+        return `<div class="h-full flex flex-col items-center justify-end gap-2" title="${r ? key + ': ' + pct + '%' : key + ': No data'}"><span class="text-[10px] text-slate-400">${r ? pct + '%' : '—'}</span><div class="w-full max-w-9 rounded-t-lg ${r ? 'bg-indigo-400/80' : ''}" style="${barStyle}"></div><span class="text-[10px] ${r ? 'text-slate-400' : 'text-slate-500 opacity-70'}">${dayLbl}</span></div>`;
       }).join('');
+      const prev7 = Array.from({ length: 7 }, (_, i) => {
+        const d = new Date();
+        d.setHours(12, 0, 0, 0);
+        d.setDate(d.getDate() - (13 - i));
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }).map(k => records[k]).filter(Boolean);
+      const avgPct = arr => arr.length ? Math.round(arr.reduce((s, r) => s + completionFor(r), 0) / arr.length) : null;
+      const curPct = avgPct(rs);
+      const prvPct = avgPct(prev7);
+      const hPairs = rs.map(r => {
+        const h = r.habits || [];
+        return h.length ? (h.filter(x => x.done).length / h.length) * 100 : null;
+      }).filter(v => v !== null);
+      const hCons = hPairs.length ? Math.round(hPairs.reduce((a, b) => a + b, 0) / hPairs.length) : null;
+      const compEl = document.getElementById('analyticsComparison');
+      if (compEl) {
+        const deltaTxt = (curPct !== null && prvPct !== null)
+          ? `${curPct - prvPct >= 0 ? '+' : ''}${curPct - prvPct}% vs prior 7 days`
+          : 'Log more days to unlock prior-week comparison';
+        compEl.innerHTML = `<span>7-day avg completion: <strong class="text-white tabular-nums">${curPct !== null ? curPct + '%' : '—'}</strong> <span class="opacity-75">(${deltaTxt})</span></span><span>Habit consistency: <strong class="text-white tabular-nums">${hCons !== null ? hCons + '%' : '—'}</strong></span>`;
+      }
       document.getElementById('analyticsHistory').innerHTML = keys.slice().reverse().slice(0, 30).map(k => {
         const r = records[k];
         return `<div class="flex items-center justify-between gap-3 border-b border-slate-800 pb-2 text-xs"><span class="text-slate-300">${new Date(k + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span><span class="text-indigo-200">${completionFor(r)}% complete</span></div>`;
@@ -1876,6 +3503,8 @@
       state.theme = color;
       document.documentElement.style.setProperty('--planner-accent', color);
       document.documentElement.style.setProperty('--planner-accent-deep', color + 'bb');
+      const picker = document.getElementById('customAccentPicker');
+      if (picker && /^#[0-9a-f]{6}$/i.test(color)) picker.value = color;
       if (shouldSave) saveState();
       renderSettings();
     }
@@ -1898,11 +3527,39 @@
       });
       if (view === 'analytics') renderAnalytics();
       if (view === 'calendar') renderCalendar();
-      if (view === 'settings') { renderSettings(); syncDiaryLockUI(); }
+      if (view === 'settings') { renderSettings(); syncDiaryLockUI(); if (window.AppearanceStudio) window.AppearanceStudio.renderStudio(); }
       if (view === 'notes') renderJournal();
       if (view === 'streaks') renderStreaks();
       if (view === 'today') renderAll();
+      document.querySelectorAll('#mobileBottomNav [data-mbn-view]').forEach(btn => {
+        btn.setAttribute('aria-current', btn.dataset.mbnView === view ? 'page' : 'false');
+      });
+      const moreSheet = document.getElementById('mobileMoreSheet');
+      if (moreSheet) moreSheet.classList.add('hidden');
+      const moreBtn = document.getElementById('mbnMoreBtn');
+      if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
     }
+
+    // Mobile bottom nav & More drawer
+    document.querySelectorAll('[data-mbn-view]').forEach(btn => {
+      btn.addEventListener('click', () => openView(btn.dataset.mbnView));
+    });
+    document.getElementById('mbnMoreBtn')?.addEventListener('click', () => {
+      const sheet = document.getElementById('mobileMoreSheet');
+      const open = sheet.classList.contains('hidden');
+      sheet.classList.toggle('hidden', !open);
+      document.getElementById('mbnMoreBtn').setAttribute('aria-expanded', String(open));
+    });
+    document.getElementById('mobileMoreClose')?.addEventListener('click', () => {
+      document.getElementById('mobileMoreSheet').classList.add('hidden');
+      document.getElementById('mbnMoreBtn').setAttribute('aria-expanded', 'false');
+    });
+    document.getElementById('mobileMoreSheet')?.addEventListener('click', e => {
+      if (e.target.id === 'mobileMoreSheet') {
+        e.currentTarget.classList.add('hidden');
+        document.getElementById('mbnMoreBtn').setAttribute('aria-expanded', 'false');
+      }
+    });
 
     // Bind events
     document.querySelectorAll('[data-view]').forEach(btn => {
@@ -2275,22 +3932,52 @@
       showToast(state.lightMode ? 'Light mode enabled' : 'Dark mode enabled');
     });
 
-    // Goal Modal
+    // Goal Modal (Create & Edit)
+    let editingGoalId = null;
     const goalModal = document.getElementById('goalModal');
-    document.getElementById('openGoalModalBtn').addEventListener('click', () => goalModal.classList.remove('hidden'));
-    document.getElementById('closeGoalModalBtn').addEventListener('click', () => goalModal.classList.add('hidden'));
-    document.getElementById('cancelGoalBtn').addEventListener('click', () => goalModal.classList.add('hidden'));
+    const closeGoalModal = () => {
+      editingGoalId = null;
+      goalModal.classList.add('hidden');
+      document.getElementById('goalForm').reset();
+      document.getElementById('goalModalTitle').textContent = 'Create a 2027 Goal';
+      document.getElementById('goalSubmitBtn').textContent = 'Save Goal';
+    };
+    document.getElementById('openGoalModalBtn').addEventListener('click', () => {
+      editingGoalId = null;
+      document.getElementById('goalForm').reset();
+      document.getElementById('goalModalTitle').textContent = 'Create a 2027 Goal';
+      document.getElementById('goalSubmitBtn').textContent = 'Save Goal';
+      goalModal.classList.remove('hidden');
+    });
+    document.getElementById('closeGoalModalBtn').addEventListener('click', closeGoalModal);
+    document.getElementById('cancelGoalBtn').addEventListener('click', closeGoalModal);
     document.getElementById('goalForm').addEventListener('submit', e => {
       e.preventDefault();
       const title = document.getElementById('goalTitle').value.trim();
       const category = document.getElementById('goalCategory').value;
-      const steps = document.getElementById('goalSteps').value.split('\n').map(s => s.trim()).filter(Boolean).map(text => ({ text, done: false }));
+      const lines = document.getElementById('goalSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
       if (!title) return;
-      state.goals.unshift({ id: 'g_' + Date.now(), title, category, steps: steps.length ? steps : [{ text: 'First milestone', done: false }] });
-      e.target.reset();
-      goalModal.classList.add('hidden');
-      saveState(); renderGoals();
-      showToast('Goal added');
+      if (editingGoalId) {
+        const g = state.goals.find(x => x.id === editingGoalId);
+        if (g) {
+          const prevDone = new Map((g.steps || []).map(s => [s.text.trim().toLowerCase(), !!s.done]));
+          g.title = title;
+          g.category = category;
+          g.steps = (lines.length ? lines : ['First milestone']).map(text => ({
+            text,
+            done: prevDone.get(text.trim().toLowerCase()) || false
+          }));
+        }
+        closeGoalModal();
+        saveState(); renderGoals();
+        showToast('Goal updated');
+      } else {
+        const steps = (lines.length ? lines : ['First milestone']).map(text => ({ text, done: false }));
+        state.goals.unshift({ id: 'g_' + Date.now(), title, category, steps });
+        closeGoalModal();
+        saveState(); renderGoals();
+        showToast('Goal added');
+      }
     });
 
     // Export / Import Backup with in-page modal
@@ -2430,7 +4117,36 @@
     window.addEventListener('pagehide', () => {
       if (hasUserEdited) saveState();
     });
-    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    document.getElementById('snapshotExamBtn')?.addEventListener('click', () => {
+      openView('settings');
+      setTimeout(() => document.getElementById('examNameInput')?.focus(), 80);
+    });
+
+    document.getElementById('examSettingsForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = (document.getElementById('examNameInput').value || '').trim().slice(0, 60);
+      const date = (document.getElementById('examDateInput').value || '').trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        return showToast('Pick a valid exam date');
+      }
+      state.exam = { name: name || 'Exam', date };
+      saveState();
+      renderDayCountdownAndExam();
+      showToast('Exam countdown saved');
+    });
+
+    document.getElementById('clearExamBtn')?.addEventListener('click', () => {
+      state.exam = { name: '', date: '' };
+      saveState();
+      renderDayCountdownAndExam();
+      showToast('Exam countdown cleared');
+    });
+
+    setInterval(renderDayCountdownAndExam, 60000);
+        document.getElementById('customAccentPicker')?.addEventListener('input', e => {
+      applyAccent(e.target.value, true);
+    });
+        if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
   </script>

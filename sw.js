@@ -1,7 +1,7 @@
 const CACHE_PREFIX = 'personal-planner-2027-';
-const CACHE_NAME = `${CACHE_PREFIX}v11`;
+const CACHE_NAME = `${CACHE_PREFIX}v16`;
 const APP_SHELL = [
-  './', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+  './', './index.html', './themes.css', './design-system.css', './themes.js', './sound.js', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   'https://cdn.tailwindcss.com/3.4.17',
   'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js',
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'

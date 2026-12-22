@@ -1,0 +1,231 @@
+/* =====================================================================
+   PERSONAL PLANNER 2027 — EDITORIAL DESIGN SYSTEM (v16)
+   Handcrafted surface hierarchy, tabular numerals, editorial diary type,
+   mobile-first bottom nav, micro-interactions & reduced-motion safety.
+   ===================================================================== */
+
+:root {
+  --font-ui: 'DM Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: 'Fraunces', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --radius-card: 18px;
+  --radius-control: 12px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base typography & crisp numerals */
+body {
+  font-family: var(--font-ui) !important;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Tabular numerals for all metrics, timers, calendar & stats */
+#todayPctText,
+#dayTimeLeftText,
+#snapshotExamValue,
+#analyticsSummary,
+#analyticsBars,
+#analyticsHistory,
+#calendarGrid,
+#diaryCalGrid,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial serif headings & personal diary feel */
+#todayHeading,
+#view-goals h1,
+#view-notes h1,
+#view-analytics h1,
+#view-calendar h1,
+#view-year h1,
+#view-streaks h1,
+#view-settings h1 {
+  font-family: var(--font-editorial) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.022em !important;
+  line-height: 1.15 !important;
+}
+
+/* Give diary composer & saved entries an intimate journal reading measure */
+#diaryBodyInput {
+  font-family: var(--font-editorial) !important;
+  font-size: 1rem !important;
+  line-height: 1.72 !important;
+  letter-spacing: 0.005em;
+}
+#diaryTitleInput {
+  font-family: var(--font-editorial) !important;
+  font-weight: 600 !important;
+  font-size: 1.08rem !important;
+}
+#notesList,
+#diarySelectedDayList {
+  line-height: 1.65;
+}
+
+/* Refine surface discipline: crisp hairlines, natural depth, less generic glow */
+html[data-app-theme] .bento-card {
+  border-radius: var(--radius-card) !important;
+  border-width: 1px !important;
+  transition: transform 0.2s var(--ease-spring), border-color 0.25s ease, box-shadow 0.25s ease, background 0.35s ease !important;
+}
+
+/* Remove loud unrequested blur glow inside Daily Snapshot on refined themes */
+#view-today .blur-2xl {
+  opacity: 0.35;
+}
+
+/* Micro-interactions: smooth ring & bar transitions + tactile press feedback */
+#todayRingCircle {
+  transition: stroke-dashoffset 0.55s var(--ease-spring), stroke 0.3s ease;
+}
+#monthProgressBar {
+  transition: width 0.55s var(--ease-spring);
+}
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+.view-panel.active {
+  animation: panelRise 0.24s var(--ease-spring);
+}
+@keyframes panelRise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Desktop balanced whitespace & readable cards */
+@media (min-width: 1024px) {
+  main {
+    padding-top: 2rem !important;
+    padding-bottom: 3rem !important;
+  }
+}
+
+/* Mobile-first Android bottom navigation (< 768px) */
+#mobileBottomNav {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+  }
+  /* Hide horizontal top pill strip on phone screens to give clean editorial header */
+  header nav[aria-label="Views"] {
+    display: none !important;
+  }
+  #mobileBottomNav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: var(--t-header-bg, rgba(9, 13, 22, 0.94));
+    border-top: 1px solid var(--t-card-border, rgba(148, 163, 184, 0.18));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .mbn-btn {
+    min-height: 48px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--t-text-muted, #94a3b8);
+    transition: background-color 0.18s ease, color 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mbn-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.9;
+  }
+  .mbn-btn[aria-current="page"] {
+    color: var(--t-badge-text, #c7d2fe);
+    background: var(--t-badge-bg, rgba(99, 102, 241, 0.18));
+  }
+  /* Keep preview bar & toast comfortably above mobile bottom nav */
+  #themePreviewBar {
+    bottom: calc(78px + env(safe-area-inset-bottom)) !important;
+  }
+  #toast {
+    bottom: calc(80px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* Mobile "More" drawer sheet */
+#mobileMoreSheet {
+  position: fixed;
+  inset: 0;
+  z-index: 52;
+  background: rgba(2, 6, 23, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+#mobileMoreSheet.hidden {
+  display: none !important;
+}
+#mobileMorePanel {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 22px;
+  padding: 16px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  background: var(--t-card-bg);
+  border: 1px solid var(--t-card-border);
+  box-shadow: 0 -10px 40px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* Prevent horizontal overflow across 320px–1440px */
+html, body, main, section {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Consistent focus rings for keyboard navigation */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--planner-accent, #8da2fb) !important;
+  outline-offset: 2px !important;
+}
+
+/* Ambient soundscape controls row */
+.sound-control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--t-surface-subtle);
+  border: 1px solid var(--t-card-border);
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .view-panel.active,
+  #todayRingCircle,
+  #monthProgressBar,
+  button:active {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,629 @@
+/* =====================================================================
+   PERSONAL PLANNER 2027 — THEME & APPEARANCE STUDIO (v14)
+   6 Complete Immersive Themes + Midnight Default
+   100% Offline • Zero External Images • GPU-Friendly Animations
+   ===================================================================== */
+
+:root,
+html[data-app-theme="midnight"] {
+  --planner-accent: #8da2fb;
+  --planner-accent-deep: #6875f5;
+  --t-bg: #070a12;
+  --t-bg-image:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 85% 15%, rgba(167, 139, 250, 0.11), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(56, 189, 248, 0.08), transparent 60%);
+  --t-card-bg: linear-gradient(155deg, rgba(22, 31, 52, 0.88) 0%, rgba(14, 20, 35, 0.92) 100%);
+  --t-card-border: rgba(148, 163, 184, 0.16);
+  --t-card-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --t-header-bg: rgba(9, 13, 22, 0.86);
+  --t-nav-bg: rgba(15, 23, 42, 0.78);
+  --t-surface-subtle: rgba(2, 6, 23, 0.58);
+  --t-surface-hover: rgba(30, 41, 59, 0.82);
+  --t-btn-bg: rgba(30, 41, 59, 0.72);
+  --t-btn-border: rgba(148, 163, 184, 0.22);
+  --t-text: #f1f5f9;
+  --t-text-heading: #ffffff;
+  --t-text-muted: #94a3b8;
+  --t-text-soft: #cbd5e1;
+  --t-accent-text: #0f172a;
+  --t-ring-start: #8da2fb;
+  --t-ring-end: #fcd34d;
+  --t-bar-start: #818cf8;
+  --t-bar-end: #34d399;
+  --t-scroll-track: #0b1120;
+  --t-scroll-thumb: #334155;
+  --t-badge-bg: rgba(99, 102, 241, 0.18);
+  --t-badge-text: #c7d2fe;
+  --t-badge-border: rgba(129, 140, 248, 0.30);
+  --t-is-light: 0;
+  color-scheme: dark;
+}
+
+/* 1. JUNGLE THEME — Deep rainforest, emerald glass, filtered sunlight */
+html[data-app-theme="jungle"] {
+  --planner-accent: #34d399;
+  --planner-accent-deep: #059669;
+  --t-bg: #04130d;
+  --t-bg-image:
+    radial-gradient(ellipse 90% 55% at 18% -5%, rgba(52, 211, 153, 0.22), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 88% 10%, rgba(163, 230, 53, 0.12), transparent 55%),
+    radial-gradient(ellipse 80% 55% at 50% 105%, rgba(6, 78, 59, 0.65), transparent 65%),
+    repeating-linear-gradient(125deg, rgba(16, 185, 129, 0.03) 0px, rgba(16, 185, 129, 0.03) 2px, transparent 2px, transparent 26px);
+  --t-card-bg: linear-gradient(155deg, rgba(10, 42, 30, 0.84) 0%, rgba(6, 28, 20, 0.90) 100%);
+  --t-card-border: rgba(74, 222, 128, 0.20);
+  --t-card-shadow: 0 12px 32px -12px rgba(0, 12, 8, 0.72), inset 0 1px 0 rgba(167, 243, 208, 0.10);
+  --t-header-bg: rgba(4, 20, 14, 0.86);
+  --t-nav-bg: rgba(8, 34, 24, 0.82);
+  --t-surface-subtle: rgba(3, 18, 12, 0.65);
+  --t-surface-hover: rgba(16, 62, 44, 0.82);
+  --t-btn-bg: rgba(13, 52, 37, 0.76);
+  --t-btn-border: rgba(74, 222, 128, 0.25);
+  --t-text: #ecfdf5;
+  --t-text-heading: #f0fdf4;
+  --t-text-muted: #86efac;
+  --t-text-soft: #bbf7d0;
+  --t-accent-text: #052e16;
+  --t-ring-start: #34d399;
+  --t-ring-end: #bef264;
+  --t-bar-start: #10b981;
+  --t-bar-end: #a3e635;
+  --t-scroll-track: #04130d;
+  --t-scroll-thumb: #14532d;
+  --t-badge-bg: rgba(16, 185, 129, 0.20);
+  --t-badge-text: #a7f3d0;
+  --t-badge-border: rgba(52, 211, 153, 0.35);
+  color-scheme: dark;
+}
+
+/* 2. OCEAN THEME — Deep navy sea, aqua glass, underwater light */
+html[data-app-theme="ocean"] {
+  --planner-accent: #22d3ee;
+  --planner-accent-deep: #0284c7;
+  --t-bg: #03111f;
+  --t-bg-image:
+    radial-gradient(ellipse 95% 55% at 50% -10%, rgba(34, 211, 238, 0.22), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 10% 35%, rgba(14, 165, 233, 0.16), transparent 60%),
+    radial-gradient(ellipse 75% 50% at 90% 90%, rgba(8, 145, 178, 0.22), transparent 60%),
+    repeating-radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.04) 0px, transparent 18px, transparent 42px);
+  --t-card-bg: linear-gradient(155deg, rgba(8, 42, 68, 0.80) 0%, rgba(5, 26, 46, 0.88) 100%);
+  --t-card-border: rgba(56, 189, 248, 0.22);
+  --t-card-shadow: 0 12px 34px -12px rgba(0, 8, 22, 0.72), inset 0 1px 0 rgba(186, 230, 253, 0.12);
+  --t-header-bg: rgba(3, 18, 34, 0.86);
+  --t-nav-bg: rgba(7, 34, 56, 0.82);
+  --t-surface-subtle: rgba(2, 16, 30, 0.65);
+  --t-surface-hover: rgba(14, 58, 92, 0.82);
+  --t-btn-bg: rgba(12, 48, 76, 0.78);
+  --t-btn-border: rgba(56, 189, 248, 0.26);
+  --t-text: #e0f2fe;
+  --t-text-heading: #f0f9ff;
+  --t-text-muted: #7dd3fc;
+  --t-text-soft: #bae6fd;
+  --t-accent-text: #082f49;
+  --t-ring-start: #22d3ee;
+  --t-ring-end: #60a5fa;
+  --t-bar-start: #06b6d4;
+  --t-bar-end: #3b82f6;
+  --t-scroll-track: #03111f;
+  --t-scroll-thumb: #0c4a6e;
+  --t-badge-bg: rgba(6, 182, 212, 0.20);
+  --t-badge-text: #a5f3fc;
+  --t-badge-border: rgba(34, 211, 238, 0.35);
+  color-scheme: dark;
+}
+
+/* 3. SPACE THEME — Midnight cosmos, nebula glow, electric violet glass */
+html[data-app-theme="space"] {
+  --planner-accent: #c084fc;
+  --planner-accent-deep: #6366f1;
+  --t-bg: #04020d;
+  --t-bg-image:
+    radial-gradient(ellipse 70% 50% at 15% 15%, rgba(139, 92, 246, 0.28), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 85% 20%, rgba(56, 189, 248, 0.18), transparent 55%),
+    radial-gradient(ellipse 80% 55% at 50% 95%, rgba(217, 70, 239, 0.16), transparent 65%);
+  --t-card-bg: linear-gradient(155deg, rgba(24, 15, 52, 0.80) 0%, rgba(12, 8, 28, 0.88) 100%);
+  --t-card-border: rgba(192, 132, 252, 0.24);
+  --t-card-shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(233, 213, 255, 0.12);
+  --t-header-bg: rgba(7, 4, 18, 0.88);
+  --t-nav-bg: rgba(20, 12, 42, 0.82);
+  --t-surface-subtle: rgba(6, 3, 16, 0.68);
+  --t-surface-hover: rgba(46, 26, 86, 0.80);
+  --t-btn-bg: rgba(34, 20, 68, 0.78);
+  --t-btn-border: rgba(192, 132, 252, 0.28);
+  --t-text: #f5f3ff;
+  --t-text-heading: #ffffff;
+  --t-text-muted: #c4b5fd;
+  --t-text-soft: #ddd6fe;
+  --t-accent-text: #1e1b4b;
+  --t-ring-start: #c084fc;
+  --t-ring-end: #38bdf8;
+  --t-bar-start: #a855f7;
+  --t-bar-end: #38bdf8;
+  --t-scroll-track: #04020d;
+  --t-scroll-thumb: #4c1d95;
+  --t-badge-bg: rgba(168, 85, 247, 0.22);
+  --t-badge-text: #e9d5ff;
+  --t-badge-border: rgba(192, 132, 252, 0.36);
+  color-scheme: dark;
+}
+
+/* 4. AUTUMN THEME — Warm espresso forest, amber & burnt-orange glass */
+html[data-app-theme="autumn"] {
+  --planner-accent: #f59e0b;
+  --planner-accent-deep: #c2410c;
+  --t-bg: #160c07;
+  --t-bg-image:
+    radial-gradient(ellipse 85% 50% at 20% 0%, rgba(245, 158, 11, 0.20), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 85% 15%, rgba(234, 88, 12, 0.18), transparent 55%),
+    radial-gradient(ellipse 80% 55% at 50% 100%, rgba(120, 53, 15, 0.35), transparent 65%),
+    repeating-linear-gradient(135deg, rgba(251, 146, 60, 0.03) 0px, rgba(251, 146, 60, 0.03) 2px, transparent 2px, transparent 30px);
+  --t-card-bg: linear-gradient(155deg, rgba(46, 25, 14, 0.86) 0%, rgba(30, 16, 9, 0.92) 100%);
+  --t-card-border: rgba(251, 146, 60, 0.24);
+  --t-card-shadow: 0 12px 32px -12px rgba(10, 4, 0, 0.72), inset 0 1px 0 rgba(254, 215, 170, 0.10);
+  --t-header-bg: rgba(24, 12, 7, 0.88);
+  --t-nav-bg: rgba(42, 22, 12, 0.82);
+  --t-surface-subtle: rgba(18, 9, 5, 0.65);
+  --t-surface-hover: rgba(74, 38, 18, 0.82);
+  --t-btn-bg: rgba(62, 32, 16, 0.78);
+  --t-btn-border: rgba(251, 146, 60, 0.28);
+  --t-text: #fff7ed;
+  --t-text-heading: #ffedd5;
+  --t-text-muted: #fdba74;
+  --t-text-soft: #fed7aa;
+  --t-accent-text: #2c1002;
+  --t-ring-start: #fbbf24;
+  --t-ring-end: #f97316;
+  --t-bar-start: #f59e0b;
+  --t-bar-end: #ea580c;
+  --t-scroll-track: #160c07;
+  --t-scroll-thumb: #7c2d12;
+  --t-badge-bg: rgba(245, 158, 11, 0.20);
+  --t-badge-text: #fde68a;
+  --t-badge-border: rgba(251, 191, 36, 0.35);
+  color-scheme: dark;
+}
+
+/* 5. WINTER THEME — Cool frosted white, icy-blue & silver glass */
+html[data-app-theme="winter"] {
+  --planner-accent: #0284c7;
+  --planner-accent-deep: #0369a1;
+  --t-bg: #eef5fc;
+  --t-bg-image:
+    radial-gradient(ellipse 90% 55% at 15% 0%, rgba(186, 230, 253, 0.85), transparent 60%),
+    radial-gradient(ellipse 75% 50% at 88% 12%, rgba(224, 231, 255, 0.80), transparent 55%),
+    radial-gradient(ellipse 80% 55% at 50% 100%, rgba(203, 213, 225, 0.55), transparent 65%);
+  --t-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(241, 247, 253, 0.80) 100%);
+  --t-card-border: rgba(148, 163, 184, 0.35);
+  --t-card-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --t-header-bg: rgba(248, 251, 255, 0.88);
+  --t-nav-bg: rgba(226, 236, 248, 0.85);
+  --t-surface-subtle: rgba(241, 246, 252, 0.92);
+  --t-surface-hover: rgba(224, 238, 252, 0.95);
+  --t-btn-bg: rgba(226, 236, 248, 0.88);
+  --t-btn-border: rgba(148, 163, 184, 0.42);
+  --t-text: #0f172a;
+  --t-text-heading: #020617;
+  --t-text-muted: #475569;
+  --t-text-soft: #334155;
+  --t-accent-text: #ffffff;
+  --t-ring-start: #0284c7;
+  --t-ring-end: #38bdf8;
+  --t-bar-start: #0284c7;
+  --t-bar-end: #6366f1;
+  --t-scroll-track: #e2e8f0;
+  --t-scroll-thumb: #94a3b8;
+  --t-badge-bg: rgba(2, 132, 199, 0.12);
+  --t-badge-text: #0369a1;
+  --t-badge-border: rgba(2, 132, 199, 0.28);
+  --t-is-light: 1;
+  color-scheme: light;
+}
+
+/* 6. ZEN THEME — Calm sage, warm beige & parchment minimalism */
+html[data-app-theme="zen"] {
+  --planner-accent: #557153;
+  --planner-accent-deep: #3e563c;
+  --t-bg: #f3f1ea;
+  --t-bg-image:
+    radial-gradient(ellipse 85% 55% at 18% 0%, rgba(182, 200, 178, 0.42), transparent 60%),
+    radial-gradient(ellipse 75% 50% at 88% 12%, rgba(223, 213, 195, 0.55), transparent 58%),
+    radial-gradient(ellipse 80% 55% at 50% 100%, rgba(209, 216, 203, 0.40), transparent 65%);
+  --t-card-bg: linear-gradient(155deg, rgba(252, 250, 245, 0.94) 0%, rgba(244, 240, 231, 0.90) 100%);
+  --t-card-border: rgba(132, 145, 126, 0.28);
+  --t-card-shadow: 0 8px 22px -12px rgba(45, 55, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --t-header-bg: rgba(246, 244, 237, 0.92);
+  --t-nav-bg: rgba(232, 228, 217, 0.88);
+  --t-surface-subtle: rgba(239, 235, 226, 0.85);
+  --t-surface-hover: rgba(225, 221, 209, 0.92);
+  --t-btn-bg: rgba(232, 228, 217, 0.86);
+  --t-btn-border: rgba(132, 145, 126, 0.34);
+  --t-text: #2c352d;
+  --t-text-heading: #1d241e;
+  --t-text-muted: #626e61;
+  --t-text-soft: #435043;
+  --t-accent-text: #f8f7f2;
+  --t-ring-start: #557153;
+  --t-ring-end: #9caf88;
+  --t-bar-start: #557153;
+  --t-bar-end: #8fa382;
+  --t-scroll-track: #e6e2d8;
+  --t-scroll-thumb: #9ca896;
+  --t-badge-bg: rgba(85, 113, 83, 0.12);
+  --t-badge-text: #3e563c;
+  --t-badge-border: rgba(85, 113, 83, 0.28);
+  --t-is-light: 1;
+  color-scheme: light;
+}
+
+/* =====================================================================
+   GLOBAL THEME APPLICATION (transforms EVERY surface & control)
+   ===================================================================== */
+html[data-app-theme] body {
+  background-color: var(--t-bg) !important;
+  background-image: var(--t-bg-image) !important;
+  background-attachment: fixed;
+  color: var(--t-text) !important;
+  transition: background-color 0.35s ease, color 0.25s ease;
+}
+
+html[data-app-theme="zen"] body {
+  letter-spacing: 0.01em;
+}
+
+html[data-app-theme] header {
+  background: var(--t-header-bg) !important;
+  border-color: var(--t-card-border) !important;
+}
+
+html[data-app-theme] header nav {
+  background: var(--t-nav-bg) !important;
+  border-color: var(--t-card-border) !important;
+}
+
+html[data-app-theme] .bento-card {
+  background: var(--t-card-bg) !important;
+  border-color: var(--t-card-border) !important;
+  box-shadow: var(--t-card-shadow) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background 0.35s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+html[data-app-theme] .glass-btn {
+  background: var(--t-btn-bg) !important;
+  border-color: var(--t-btn-border) !important;
+  color: var(--t-text) !important;
+}
+
+html[data-app-theme] .glass-btn:hover {
+  background: var(--t-surface-hover) !important;
+}
+
+html[data-app-theme] .accent-btn {
+  background: linear-gradient(135deg, var(--planner-accent), var(--planner-accent-deep)) !important;
+  color: var(--t-accent-text) !important;
+}
+
+html[data-app-theme] input,
+html[data-app-theme] textarea,
+html[data-app-theme] select {
+  background-color: var(--t-surface-subtle) !important;
+  border-color: var(--t-card-border) !important;
+  color: var(--t-text-heading) !important;
+}
+
+html[data-app-theme] input::placeholder,
+html[data-app-theme] textarea::placeholder {
+  color: var(--t-text-muted) !important;
+  opacity: 0.8;
+}
+
+html[data-app-theme] #toast {
+  background: linear-gradient(135deg, var(--planner-accent), var(--planner-accent-deep)) !important;
+  color: var(--t-accent-text) !important;
+}
+
+/* Theme-aware scrollbars */
+html[data-app-theme] * {
+  scrollbar-color: var(--t-scroll-thumb) var(--t-scroll-track);
+}
+html[data-app-theme] ::-webkit-scrollbar { width: 8px; height: 8px; }
+html[data-app-theme] ::-webkit-scrollbar-track { background: var(--t-scroll-track); }
+html[data-app-theme] ::-webkit-scrollbar-thumb {
+  background: var(--t-scroll-thumb);
+  border-radius: 999px;
+}
+
+/* Active nav tab pill uses theme accent */
+html[data-app-theme] .nav-tab[aria-current="page"] {
+  background: var(--t-badge-bg) !important;
+  color: var(--t-badge-text) !important;
+  border-color: var(--t-badge-border) !important;
+}
+
+/* Progress ring gradient stops respond to theme */
+html[data-app-theme] #ringGrad stop:first-child { stop-color: var(--t-ring-start); }
+html[data-app-theme] #ringGrad stop:last-child { stop-color: var(--t-ring-end); }
+html[data-app-theme] #monthProgressBar {
+  background: linear-gradient(90deg, var(--t-bar-start), var(--t-bar-end)) !important;
+}
+
+/* Light-surface themes (Winter & Zen) readability overrides */
+html[data-app-theme="winter"] .text-white,
+html[data-app-theme="zen"] .text-white { color: var(--t-text-heading) !important; }
+html[data-app-theme="winter"] .text-slate-100,
+html[data-app-theme="zen"] .text-slate-100,
+html[data-app-theme="winter"] .text-slate-200,
+html[data-app-theme="zen"] .text-slate-200 { color: var(--t-text) !important; }
+html[data-app-theme="winter"] .text-slate-300,
+html[data-app-theme="zen"] .text-slate-300 { color: var(--t-text-soft) !important; }
+html[data-app-theme="winter"] .text-slate-400,
+html[data-app-theme="zen"] .text-slate-400,
+html[data-app-theme="winter"] .text-slate-500,
+html[data-app-theme="zen"] .text-slate-500 { color: var(--t-text-muted) !important; }
+html[data-app-theme="winter"] .text-indigo-100,
+html[data-app-theme="zen"] .text-indigo-100,
+html[data-app-theme="winter"] .text-indigo-200,
+html[data-app-theme="zen"] .text-indigo-200,
+html[data-app-theme="winter"] .text-indigo-300,
+html[data-app-theme="zen"] .text-indigo-300,
+html[data-app-theme="winter"] .text-amber-200,
+html[data-app-theme="zen"] .text-amber-200,
+html[data-app-theme="winter"] .text-amber-300,
+html[data-app-theme="zen"] .text-amber-300 { color: var(--planner-accent-deep) !important; }
+html[data-app-theme="winter"] .bg-slate-950\/50,
+html[data-app-theme="winter"] .bg-slate-950\/55,
+html[data-app-theme="winter"] .bg-slate-950\/60,
+html[data-app-theme="winter"] .bg-slate-950\/65,
+html[data-app-theme="winter"] .bg-slate-950\/70,
+html[data-app-theme="winter"] .bg-slate-950\/40,
+html[data-app-theme="winter"] .bg-slate-900\/50,
+html[data-app-theme="winter"] .bg-slate-900\/60,
+html[data-app-theme="winter"] .bg-slate-900\/80,
+html[data-app-theme="zen"] .bg-slate-950\/50,
+html[data-app-theme="zen"] .bg-slate-950\/55,
+html[data-app-theme="zen"] .bg-slate-950\/60,
+html[data-app-theme="zen"] .bg-slate-950\/65,
+html[data-app-theme="zen"] .bg-slate-950\/70,
+html[data-app-theme="zen"] .bg-slate-950\/40,
+html[data-app-theme="zen"] .bg-slate-900\/50,
+html[data-app-theme="zen"] .bg-slate-900\/60,
+html[data-app-theme="zen"] .bg-slate-900\/80 {
+  background-color: var(--t-surface-subtle) !important;
+}
+html[data-app-theme="winter"] .bg-slate-800,
+html[data-app-theme="winter"] .bg-slate-800\/70,
+html[data-app-theme="winter"] .bg-slate-800\/80,
+html[data-app-theme="zen"] .bg-slate-800,
+html[data-app-theme="zen"] .bg-slate-800\/70,
+html[data-app-theme="zen"] .bg-slate-800\/80 {
+  background-color: var(--t-surface-hover) !important;
+}
+html[data-app-theme="winter"] .border-slate-800,
+html[data-app-theme="winter"] .border-slate-800\/80,
+html[data-app-theme="winter"] .border-slate-800\/90,
+html[data-app-theme="winter"] .border-slate-700,
+html[data-app-theme="winter"] .border-slate-700\/70,
+html[data-app-theme="winter"] .border-slate-700\/80,
+html[data-app-theme="zen"] .border-slate-800,
+html[data-app-theme="zen"] .border-slate-800\/80,
+html[data-app-theme="zen"] .border-slate-800\/90,
+html[data-app-theme="zen"] .border-slate-700,
+html[data-app-theme="zen"] .border-slate-700\/70,
+html[data-app-theme="zen"] .border-slate-700\/80 {
+  border-color: var(--t-card-border) !important;
+}
+
+/* Keep main UI above decorative atmosphere layer without breaking fixed modals/toasts */
+main, footer {
+  position: relative;
+}
+header { z-index: 40; }
+main { z-index: 10; }
+#toast { z-index: 60; }
+#themePreviewBar { z-index: 55; }
+html[data-app-theme] #themePreviewBar {
+  background: var(--t-card-bg);
+  border-color: var(--planner-accent);
+  color: var(--t-text-heading);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Nested surface & border tinting for ALL immersive themes */
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/40,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/50,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/55,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/60,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/65,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-950\/70,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-900\/50,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-900\/60,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-900\/70,
+html[data-app-theme]:not([data-app-theme="midnight"]) .bg-slate-900\/80 {
+  background-color: var(--t-surface-subtle) !important;
+}
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-800,
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-800\/80,
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-800\/90,
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-700,
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-700\/70,
+html[data-app-theme]:not([data-app-theme="midnight"]) .border-slate-700\/80 {
+  border-color: var(--t-card-border) !important;
+}
+
+/* =====================================================================
+   LIGHTWEIGHT ATMOSPHERE LAYER & SUBTLE ANIMATIONS
+   ===================================================================== */
+#themeAtmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.atmo-item {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Jungle: sunlit dust motes + soft canopy beam */
+.atmo-jungle-beam {
+  top: -20%;
+  left: -10%;
+  width: 65vw;
+  height: 120vh;
+  background: linear-gradient(120deg, rgba(167, 243, 208, 0.08), rgba(163, 230, 53, 0.03), transparent 70%);
+  transform: rotate(-8deg);
+  animation: jungleBeam 14s ease-in-out infinite alternate;
+}
+.atmo-jungle-mote {
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(190, 242, 100, 0.65), transparent 70%);
+  animation: floatUp linear infinite;
+}
+
+/* Ocean: gentle caustics + rising bubbles */
+.atmo-ocean-light {
+  top: -10%;
+  left: -15%;
+  width: 130vw;
+  height: 55vh;
+  background: radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.14), transparent 70%);
+  animation: oceanSway 11s ease-in-out infinite alternate;
+}
+.atmo-ocean-bubble {
+  border-radius: 999px;
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  background: rgba(186, 230, 253, 0.08);
+  animation: bubbleRise linear infinite;
+}
+
+/* Space: twinkling stars + slow nebula drift */
+.atmo-space-nebula {
+  top: 5%;
+  right: -15%;
+  width: 60vw;
+  height: 60vw;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.16), rgba(56, 189, 248, 0.06) 45%, transparent 72%);
+  animation: nebulaDrift 20s ease-in-out infinite alternate;
+}
+.atmo-space-star {
+  border-radius: 999px;
+  background: #f8fafc;
+  box-shadow: 0 0 6px rgba(226, 232, 240, 0.8);
+  animation: twinkle ease-in-out infinite;
+}
+
+/* Autumn: occasional falling amber/copper leaves */
+.atmo-autumn-leaf {
+  width: 12px;
+  height: 8px;
+  border-radius: 0 100% 0 100%;
+  opacity: 0.72;
+  animation: leafFall linear infinite;
+}
+
+/* Winter: gentle snowfall */
+.atmo-winter-flake {
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(186, 230, 253, 0.4));
+  box-shadow: 0 0 4px rgba(148, 163, 184, 0.35);
+  animation: snowFall linear infinite;
+}
+
+/* Keyframes */
+@keyframes jungleBeam {
+  from { opacity: 0.45; transform: rotate(-10deg) translateX(-2%); }
+  to { opacity: 0.85; transform: rotate(-4deg) translateX(4%); }
+}
+@keyframes floatUp {
+  0% { transform: translateY(105vh) translateX(0); opacity: 0; }
+  15% { opacity: 0.75; }
+  85% { opacity: 0.65; }
+  100% { transform: translateY(-10vh) translateX(24px); opacity: 0; }
+}
+@keyframes oceanSway {
+  from { transform: translateX(-4%) scaleY(1); opacity: 0.55; }
+  to { transform: translateX(4%) scaleY(1.12); opacity: 0.9; }
+}
+@keyframes bubbleRise {
+  0% { transform: translateY(105vh) translateX(0); opacity: 0; }
+  20% { opacity: 0.7; }
+  100% { transform: translateY(-10vh) translateX(-18px); opacity: 0; }
+}
+@keyframes nebulaDrift {
+  from { transform: translate(0, 0) scale(1); opacity: 0.65; }
+  to { transform: translate(-8vw, 6vh) scale(1.15); opacity: 0.95; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 0.95; transform: scale(1.25); }
+}
+@keyframes leafFall {
+  0% { transform: translateY(-8vh) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.78; }
+  50% { transform: translateY(50vh) translateX(30px) rotate(140deg); }
+  90% { opacity: 0.7; }
+  100% { transform: translateY(108vh) translateX(-15px) rotate(300deg); opacity: 0; }
+}
+@keyframes snowFall {
+  0% { transform: translateY(-6vh) translateX(0); opacity: 0; }
+  12% { opacity: 0.85; }
+  55% { transform: translateY(52vh) translateX(18px); }
+  100% { transform: translateY(106vh) translateX(-12px); opacity: 0.2; }
+}
+
+/* Disable all atmosphere animations cleanly when user toggles off or prefers reduced motion */
+html[data-theme-animations="off"] #themeAtmosphere .atmo-item {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #themeAtmosphere .atmo-item {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+/* =====================================================================
+   APPEARANCE STUDIO PREVIEW CARDS
+   ===================================================================== */
+.studio-theme-card {
+  border: 1.5px solid var(--t-card-border);
+  background: var(--t-surface-subtle);
+  transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.studio-theme-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--planner-accent);
+}
+.studio-theme-card.is-active {
+  border-color: var(--planner-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--planner-accent) 30%, transparent);
+}
+.studio-thumb {
+  height: 76px;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 8px;
+}
+.studio-thumb-pill {
+  height: 10px;
+  border-radius: 999px;
+  width: 60%;
+  opacity: 0.9;
+}
+.studio-thumb-card {
+  height: 22px;
+  border-radius: 7px;
+  width: 100%;
+  margin-top: 5px;
+  border: 1px solid rgba(255,255,255,0.18);
+}
