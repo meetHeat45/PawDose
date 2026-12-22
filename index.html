@@ -1,98 +1,1714 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PawDose</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Personal Planner</title>
+  <meta name="theme-color" content="#090d16" />
+  <meta name="description" content="A personal planner for daily habits, goals, notes, and progress — saved privately on your device." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            obsidian: '#090d16',
+            panel: '#111827',
+            card: '#131b2c',
+            accent: '#8da2fb',
+            ambersoft: '#fcd34d',
+          }
+        }
+      }
+    };
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --planner-accent: #8da2fb;
+      --planner-accent-deep: #6875f5;
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(79, 108, 224, 0.22), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 90% 15%, rgba(124, 58, 237, 0.14), transparent 60%),
+        #090d16;
+      color: #e5e7eb;
+      padding-bottom: env(safe-area-inset-bottom);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .bento-card {
+      background: linear-gradient(180deg, rgba(24, 33, 52, 0.86) 0%, rgba(15, 22, 36, 0.92) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
+    }
+    .bento-card:hover {
+      border-color: rgba(141, 162, 251, 0.28);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.15s ease;
+    }
+    .glass-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .accent-btn {
+      background: linear-gradient(135deg, var(--planner-accent) 0%, var(--planner-accent-deep) 100%);
+      color: #0b1020;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .accent-btn:hover { filter: brightness(1.08); }
+    .toast-pop { animation: toastIn 0.22s ease-out; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--planner-accent);
+      outline-offset: 2px;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 99px; }
 
-  <link rel="stylesheet" href="style.css">
+    /* Light Mode Overrides */
+    html.light-mode { color-scheme: light; }
+    html.light-mode body {
+      background:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(99, 102, 241, 0.12), transparent 60%),
+        #f1f5f9;
+      color: #0f172a;
+    }
+    html.light-mode header {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border-color: #e2e8f0 !important;
+    }
+    html.light-mode header nav {
+      background: #e2e8f0 !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.light-mode .bento-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.14);
+    }
+    html.light-mode .bento-card:hover { border-color: #94a3b8; }
+    html.light-mode .text-white { color: #0f172a !important; }
+    html.light-mode .text-slate-100,
+    html.light-mode .text-slate-200 { color: #1e293b !important; }
+    html.light-mode .text-slate-300 { color: #334155 !important; }
+    html.light-mode .text-slate-400 { color: #64748b !important; }
+    html.light-mode .text-indigo-100,
+    html.light-mode .text-indigo-200,
+    html.light-mode .text-indigo-300 { color: #4338ca !important; }
+    html.light-mode .text-amber-200,
+    html.light-mode .text-amber-300 { color: #b45309 !important; }
+    html.light-mode .bg-slate-950\/60,
+    html.light-mode .bg-slate-950\/50,
+    html.light-mode .bg-slate-950\/40,
+    html.light-mode .bg-slate-950\/70,
+    html.light-mode .bg-slate-950 {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html.light-mode .bg-slate-900\/50,
+    html.light-mode .bg-slate-900\/70,
+    html.light-mode .bg-slate-900\/80 {
+      background: #f1f5f9 !important;
+      border-color: #e2e8f0 !important;
+    }
+    html.light-mode .bg-slate-800,
+    html.light-mode .bg-slate-800\/80,
+    html.light-mode .bg-slate-800\/90 { background: #e2e8f0 !important; }
+    html.light-mode .border-slate-800,
+    html.light-mode .border-slate-800\/80,
+    html.light-mode .border-slate-700,
+    html.light-mode .border-slate-700\/70,
+    html.light-mode .border-slate-700\/80 { border-color: #cbd5e1 !important; }
+    html.light-mode .glass-btn {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    html.light-mode .glass-btn:hover { background: #e2e8f0; }
 
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    @media (max-width: 640px) {
+      header nav { overflow-x: auto; max-width: 58vw; scrollbar-width: none; }
+      header nav::-webkit-scrollbar { display: none; }
+    }
+  </style>
 </head>
+<body class="min-h-screen flex flex-col">
 
-<body>
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-7 h-7 rounded-lg bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </div>
+        <span class="font-bold text-sm sm:text-base tracking-tight text-white">Planner <span class="text-indigo-300 font-semibold">2027</span></span>
+      </div>
 
-<header>
-    <div class="logo">🐶 PawDose</div>
+      <nav class="flex items-center gap-1 bg-slate-900/70 p-1 rounded-xl border border-slate-800" aria-label="Views">
+        <button type="button" data-view="today" aria-current="page" class="nav-tab px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-indigo-500/20 text-indigo-200 border border-indigo-400/25">Today</button>
+        <button type="button" data-view="year" aria-current="false" class="nav-tab px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">2027</button>
+        <button type="button" data-view="goals" aria-current="false" class="nav-tab px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Goals</button>
+        <button type="button" data-view="notes" aria-current="false" class="nav-tab px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Notes</button>
+        <button type="button" data-view="analytics" aria-current="false" class="nav-tab px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Stats</button>
+        <button type="button" data-view="calendar" aria-current="false" class="nav-tab px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Calendar</button>
+        <button type="button" data-view="settings" aria-current="false" class="nav-tab px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Settings</button>
+      </nav>
 
-    <nav>
-        <a href="#">Home</a>
-        <a href="#">Features</a>
-        <a href="#">About</a>
-        <a href="#">Contact</a>
-    </nav>
-</header>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="headerDate" class="hidden sm:inline text-xs font-medium text-slate-400">Wed, Dec 23</span>
+        <button type="button" id="resetDayBtn" title="Reset today's counters" aria-label="Reset today's counters" class="p-1.5 rounded-lg glass-btn text-slate-300 hover:text-white">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<section class="hero">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
 
-<h1>
-Never Miss<br>
-Your Pet's Medication Again.
-</h1>
+    <!-- TODAY BENTO DASHBOARD -->
+    <section id="view-today" class="view-panel active space-y-4">
 
-<p>
-Track medications, receive smart reminders,
-and keep every caregiver perfectly synchronized.
-</p>
+      <!-- Row 1: Today Ring + Clear Your Head -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
-<a href="pages/login.html">
-    <button>Get Started</button>
-</a>
+        <!-- Today Progress Ring Card -->
+        <div class="bento-card rounded-2xl p-5 lg:col-span-5 flex flex-col justify-between min-h-[170px] relative overflow-hidden">
+          <div class="absolute -left-10 -top-10 w-40 h-40 rounded-full bg-indigo-500/15 blur-2xl pointer-events-none"></div>
+          <div class="flex items-center justify-between gap-4 relative">
+            <div class="space-y-1">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-300/90">Daily Snapshot</p>
+              <h1 id="todayHeading" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Wednesday</h1>
+              <p id="todaySubDate" class="text-xs text-slate-400">December 23, 2026</p>
+            </div>
 
-</section>
-  <section class="features">
+            <div class="relative w-24 h-24 shrink-0">
+              <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="8"></circle>
+                <circle id="todayRingCircle" cx="50" cy="50" r="42" fill="none" stroke="url(#ringGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="211"></circle>
+                <defs>
+                  <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#8da2fb" />
+                    <stop offset="100%" stop-color="#fcd34d" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="todayPctText" class="text-xl font-extrabold text-amber-200 leading-none">0%</span>
+                <span class="text-[10px] text-slate-400 mt-0.5">today</span>
+              </div>
+            </div>
+          </div>
 
-<h2>Why PawDose?</h2>
+          <div class="mt-4 space-y-1.5 relative">
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span id="yearProgressLabel">Countdown to 2027</span>
+              <span id="monthLabel" class="font-medium text-slate-300">December 2026</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-800/90 overflow-hidden">
+              <div id="monthProgressBar" class="h-full rounded-full bg-gradient-to-r from-indigo-400 to-violet-400" style="width: 74%"></div>
+            </div>
+          </div>
+        </div>
 
-<div class="feature-grid">
+        <!-- Clear Your Head Card -->
+        <div class="bento-card rounded-2xl p-5 lg:col-span-7 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-indigo-300"></i>
+              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">Clear Your Head</h2>
+            </div>
+            <span class="text-[11px] text-slate-400">one thought per line</span>
+          </div>
 
-<div class="card">
-<h3>💊 Smart Medication Tracking</h3>
-<p>Schedule medications with custom timings and never miss a dose.</p>
-</div>
+          <textarea id="brainDumpInput" rows="3" placeholder="dentist tue 4pm&#10;gym every mon wed fri 7am&#10;buy flowers" class="w-full rounded-xl bg-slate-950/60 border border-slate-700/70 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60 resize-none leading-relaxed"></textarea>
 
-<div class="card">
-<h3>🔔 Instant Reminders</h3>
-<p>Receive timely alerts until the medication is marked as given.</p>
-</div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-quick-dump="call Mom sat 10am" class="quick-dump-pill px-2.5 py-1 rounded-full text-[11px] bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/80 transition-colors">call Mom sat 10am</button>
+              <button type="button" data-quick-dump="walk every day 6pm" class="quick-dump-pill px-2.5 py-1 rounded-full text-[11px] bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/80 transition-colors">walk every day 6pm</button>
+              <button type="button" data-quick-dump="revise weak topics 45m" class="quick-dump-pill px-2.5 py-1 rounded-full text-[11px] bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/80 transition-colors">revise weak topics</button>
+            </div>
+            <button type="button" id="sortBrainDumpBtn" class="accent-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs shrink-0">
+              Sort It
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
 
-<div class="card">
-<h3>👨‍👩‍👧 Family Sync</h3>
-<p>Everyone caring for your pet stays updated in real time.</p>
-</div>
+      <!-- Row 2: Water + Sleep + Move -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
-<div class="card">
-<h3>📈 Health History</h3>
-<p>View medication history, treatments, and upcoming schedules.</p>
-</div>
+        <!-- Water Widget -->
+        <div class="bento-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="droplet" class="w-4 h-4 text-sky-300"></i>
+              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">Water</h2>
+            </div>
+            <span id="waterGoalHeader" class="text-[11px] text-slate-400">goal 8 cups</span>
+          </div>
 
-</div>
+          <div class="flex items-center gap-5">
+            <div class="relative w-14 h-24 rounded-xl border-2 border-slate-600/70 bg-slate-950/60 overflow-hidden shrink-0 flex items-end">
+              <div class="absolute top-2 left-2 w-1 h-12 rounded-full bg-white/15"></div>
+              <div id="waterFill" class="w-full bg-gradient-to-t from-sky-400 via-indigo-300 to-indigo-200 transition-all duration-300" style="height: 25%"></div>
+            </div>
 
-  </section>
-  <section class="stats">
+            <div class="flex-1 space-y-2.5">
+              <div class="flex items-baseline gap-1">
+                <span id="waterCount" class="text-4xl font-extrabold text-white tracking-tight">2</span>
+                <span id="waterGoalDenominator" class="text-lg text-slate-400 font-medium">/8</span>
+              </div>
+              <div id="waterDots" class="flex items-center gap-1.5 flex-wrap"></div>
+              <div class="flex items-center gap-2 pt-0.5">
+                <button type="button" id="waterMinusBtn" aria-label="Remove cup" class="w-8 h-8 rounded-full glass-btn flex items-center justify-center text-slate-200 font-bold">−</button>
+                <button type="button" id="waterPlusBtn" aria-label="Add cup" class="w-8 h-8 rounded-full accent-btn flex items-center justify-center font-bold">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
 
-<h2>Trusted by Pet Parents</h2>
+        <!-- Sleep Widget -->
+        <div class="bento-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="moon" class="w-4 h-4 text-indigo-300"></i>
+              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">Sleep</h2>
+            </div>
+            <span id="sleepAvgLabel" class="text-[11px] text-slate-400">7-night avg 6.9h</span>
+          </div>
 
-<div class="stats-grid">
+          <div class="flex items-center justify-between">
+            <div class="flex items-baseline gap-0.5">
+              <span id="sleepHours" class="text-4xl font-extrabold text-amber-200 tracking-tight">6.5</span>
+              <span id="sleepUnit" class="text-base text-slate-400 font-medium">h</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="sleepMinusBtn" aria-label="Decrease sleep" class="w-8 h-8 rounded-full glass-btn flex items-center justify-center text-slate-200 font-bold">−</button>
+              <button type="button" id="sleepPlusBtn" aria-label="Increase sleep" class="w-8 h-8 rounded-full accent-btn flex items-center justify-center font-bold">+</button>
+            </div>
+          </div>
 
-<div class="stat">
-<h1>10K+</h1>
-<p>Medication Reminders</p>
-</div>
+          <div id="sleepBars" class="grid grid-cols-7 gap-1.5 items-end h-12 pt-1"></div>
+        </div>
 
-<div class="stat">
-<h1>500+</h1>
-<p>Happy Pets</p>
-</div>
+        <!-- Move / Active Minutes Widget -->
+        <div class="bento-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="flame" class="w-4 h-4 text-amber-300"></i>
+              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">Move</h2>
+            </div>
+            <span id="moveGoalHeader" class="text-[11px] text-slate-400">goal 30 min</span>
+          </div>
 
-<div class="stat">
-<h1>99.9%</h1>
-<p>Reminder Accuracy</p>
-</div>
+          <div class="flex items-center gap-4">
+            <div class="relative w-20 h-20 shrink-0">
+              <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="9"></circle>
+                <circle id="moveRingCircle" cx="50" cy="50" r="42" fill="none" stroke="#8da2fb" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="moveMinutes" class="text-xl font-extrabold text-white leading-none">0</span>
+                <span class="text-[10px] text-slate-400 mt-0.5">min</span>
+              </div>
+            </div>
 
-</div>
+            <div class="flex-1 space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-move-delta="10" class="move-btn accent-btn py-1.5 rounded-full text-xs">+10</button>
+                <button type="button" data-move-delta="5" class="move-btn accent-btn py-1.5 rounded-full text-xs">+5</button>
+                <button type="button" data-move-delta="-10" class="move-btn glass-btn py-1.5 rounded-full text-xs text-slate-300">−10</button>
+                <button type="button" data-move-delta="-5" class="move-btn glass-btn py-1.5 rounded-full text-xs text-slate-300">−5</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-  </section>
+      <!-- Row 3: Habits + Reading + Check-In -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
+        <!-- Habits Card -->
+        <div class="bento-card rounded-2xl p-5 lg:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="repeat" class="w-4 h-4 text-indigo-300"></i>
+              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">Habits</h2>
+            </div>
+            <span id="habitsCountLabel" class="text-[11px] text-slate-400">0/4 today</span>
+          </div>
+
+          <ul id="habitsList" class="space-y-2"></ul>
+
+          <form id="addHabitForm" class="flex gap-2 pt-1">
+            <input id="newHabitInput" type="text" placeholder="Add a habit..." class="flex-1 rounded-xl bg-slate-950/60 border border-slate-700/70 px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60" />
+            <button type="submit" class="px-3 py-1.5 rounded-xl glass-btn text-xs font-semibold text-indigo-200">Add</button>
+          </form>
+        </div>
+
+        <!-- Reading Card -->
+        <div class="bento-card rounded-2xl p-5 lg:col-span-3 flex flex-col justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="book-open" class="w-4 h-4 text-indigo-300"></i>
+                <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">Reading</h2>
+              </div>
+              <span class="text-[11px] text-slate-400">today</span>
+            </div>
+            <input id="bookTitleInput" type="text" aria-label="Book title" class="w-full bg-transparent text-sm font-semibold text-indigo-200 focus:outline-none border-b border-transparent focus:border-indigo-400/50 py-0.5" />
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-baseline gap-1.5">
+              <span id="pagesRead" class="text-4xl font-extrabold text-white tracking-tight">5</span>
+              <span id="pagesGoalLabel" class="text-sm text-slate-400">/ 20 pages</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+              <div id="readingBar" class="h-full rounded-full bg-indigo-400 transition-all duration-300" style="width: 25%"></div>
+            </div>
+            <p id="readingMeta" class="text-[11px] text-slate-400">15 to go · 29 this week</p>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-read-delta="-5" class="read-btn glass-btn py-1.5 rounded-full text-xs text-slate-300">−5</button>
+            <button type="button" data-read-delta="-1" class="read-btn glass-btn py-1.5 rounded-full text-xs text-slate-300">−1</button>
+            <button type="button" data-read-delta="1" class="read-btn accent-btn py-1.5 rounded-full text-xs">+1</button>
+            <button type="button" data-read-delta="5" class="read-btn accent-btn py-1.5 rounded-full text-xs">+5</button>
+          </div>
+        </div>
+
+        <!-- Check-In (Mood & Energy) Card -->
+        <div class="bento-card rounded-2xl p-5 lg:col-span-4 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="activity" class="w-4 h-4 text-emerald-300"></i>
+              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">Check-In</h2>
+            </div>
+            <span id="checkInSaved" class="text-[11px] text-slate-400">tap to log</span>
+          </div>
+
+          <div class="space-y-3.5">
+            <div class="space-y-1.5">
+              <p class="text-[11px] font-medium text-slate-400">Mood</p>
+              <div id="moodSelector" class="grid grid-cols-5 gap-1.5"></div>
+            </div>
+            <div class="space-y-1.5">
+              <p class="text-[11px] font-medium text-slate-400">Energy</p>
+              <div id="energySelector" class="grid grid-cols-5 gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Top Focus Tasks + One Line a Day + Streaks -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+        <!-- Today's Focus -->
+        <div class="bento-card rounded-2xl p-5 lg:col-span-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="target" class="w-4 h-4 text-amber-300"></i>
+              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">Today's Focus</h2>
+            </div>
+            <span id="focusCountLabel" class="text-[11px] text-slate-400">0 of 3</span>
+          </div>
+          <ul id="focusList" class="space-y-2 flex-1"></ul>
+          <form id="addFocusForm" class="flex gap-2">
+            <input id="newFocusInput" type="text" placeholder="Add a priority..." class="flex-1 rounded-xl bg-slate-950/60 border border-slate-700/70 px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60" />
+            <button type="submit" class="px-3 py-1.5 rounded-xl glass-btn text-xs font-semibold text-indigo-200">Add</button>
+          </form>
+        </div>
+
+        <!-- One Line a Day -->
+        <div class="bento-card rounded-2xl p-5 lg:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="pen-line" class="w-4 h-4 text-indigo-300"></i>
+              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">One Line a Day</h2>
+            </div>
+            <span class="text-[11px] text-slate-400">journal</span>
+          </div>
+
+          <form id="journalForm" class="flex gap-2">
+            <input id="journalInput" type="text" placeholder="What is worth remembering about today?" class="flex-1 rounded-xl bg-slate-950/60 border border-slate-700/70 px-3.5 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60" />
+            <button type="submit" class="accent-btn px-3.5 py-2 rounded-xl text-xs shrink-0">Save</button>
+          </form>
+
+          <ul id="journalRecentList" class="space-y-2 text-xs"></ul>
+        </div>
+
+        <!-- Streaks -->
+        <div class="bento-card rounded-2xl p-5 lg:col-span-3 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="zap" class="w-4 h-4 text-amber-300"></i>
+              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">Streaks</h2>
+            </div>
+            <span class="text-[11px] text-slate-400">days</span>
+          </div>
+          <ul id="streaksList" class="space-y-2.5 flex-1"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2027 ANNUAL OVERVIEW -->
+    <section id="view-year" class="view-panel space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h1 class="text-2xl font-extrabold text-white tracking-tight">2027 Roadmap</h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Set one clear theme or milestone for each month of 2027.</p>
+        </div>
+        <span id="yearGoalsDone" class="text-xs font-semibold text-indigo-300">0 / 12 months planned</span>
+      </div>
+      <div id="monthsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5"></div>
+    </section>
+
+    <!-- GOALS VIEW -->
+    <section id="view-goals" class="view-panel space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-extrabold text-white tracking-tight">Life &amp; Study Goals</h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Break big 2027 goals into trackable milestones.</p>
+        </div>
+        <button type="button" id="openGoalModalBtn" class="accent-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs shrink-0">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          New Goal
+        </button>
+      </div>
+      <div id="goalsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- NOTES VIEW -->
+    <section id="view-notes" class="view-panel space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-extrabold text-white tracking-tight">Journal &amp; Notes</h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">All your saved One Line a Day entries and sorted thoughts.</p>
+        </div>
+        <input id="notesSearch" type="text" placeholder="Search notes..." class="sm:w-64 rounded-xl bg-slate-900/80 border border-slate-700/80 px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60" />
+      </div>
+      <ul id="allNotesList" class="space-y-2.5"></ul>
+    </section>
+
+    <!-- ANALYTICS VIEW -->
+    <section id="view-analytics" class="view-panel space-y-5">
+      <div>
+        <h1 class="text-2xl font-extrabold text-white tracking-tight">Your Analytics</h1>
+        <p class="text-sm text-slate-400 mt-1">A rolling view of your recorded daily progress.</p>
+      </div>
+      <div id="analyticsSummary" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      <div class="bento-card rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-white">Last 7 recorded days</h2>
+          <span class="text-xs text-slate-400">Daily completion</span>
+        </div>
+        <div id="analyticsBars" class="grid grid-cols-7 gap-2 items-end h-40"></div>
+      </div>
+      <div class="bento-card rounded-2xl p-5">
+        <h2 class="font-bold text-white mb-3">Daily history</h2>
+        <div id="analyticsHistory" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- CALENDAR VIEW -->
+    <section id="view-calendar" class="view-panel space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-extrabold text-white tracking-tight">Calendar</h1>
+          <p class="text-sm text-slate-400 mt-1">Browse your recorded days.</p>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" id="calPrev" class="glass-btn rounded-lg px-3 py-2 text-sm" aria-label="Previous month">‹</button>
+          <button type="button" id="calNext" class="glass-btn rounded-lg px-3 py-2 text-sm" aria-label="Next month">›</button>
+        </div>
+      </div>
+      <div class="bento-card rounded-2xl p-4 sm:p-5">
+        <h2 id="calendarMonth" class="font-bold text-white text-center mb-4"></h2>
+        <div class="grid grid-cols-7 gap-1 text-center text-xs text-slate-500 mb-2">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
+      </div>
+      <div id="calendarDayDetail" class="bento-card rounded-2xl p-5 text-sm text-slate-300">Select a date to see its recorded activity.</div>
+    </section>
+
+    <!-- SETTINGS VIEW -->
+    <section id="view-settings" class="view-panel space-y-5">
+      <div>
+        <h1 class="text-2xl font-extrabold text-white tracking-tight">Planner Settings</h1>
+        <p class="text-sm text-slate-400 mt-1">Personalize daily targets, appearance, and backups.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bento-card rounded-2xl p-5 space-y-3">
+          <h2 class="font-bold text-white">Daily targets</h2>
+          <label class="block text-xs text-slate-400">Water (cups)
+            <input id="targetWater" type="number" min="1" max="30" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white" />
+          </label>
+          <label class="block text-xs text-slate-400">Movement (minutes)
+            <input id="targetMove" type="number" min="1" max="600" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white" />
+          </label>
+          <label class="block text-xs text-slate-400">Reading (pages)
+            <input id="targetPages" type="number" min="1" max="500" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white" />
+          </label>
+          <button type="button" id="saveTargets" class="accent-btn rounded-xl px-4 py-2 text-xs">Save targets</button>
+        </div>
+
+        <div class="bento-card rounded-2xl p-5 space-y-4">
+          <div class="space-y-2">
+            <h2 class="font-bold text-white">Appearance</h2>
+            <p class="text-xs text-slate-400">Choose an accent colour.</p>
+            <div class="flex flex-wrap gap-2" id="themeChoices">
+              <button type="button" data-theme="#8da2fb" aria-label="Periwinkle" class="accent-swatch w-9 h-9 rounded-full border-2 border-white/70" style="background:#8da2fb"></button>
+              <button type="button" data-theme="#34d399" aria-label="Emerald" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#34d399"></button>
+              <button type="button" data-theme="#f472b6" aria-label="Pink" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#f472b6"></button>
+              <button type="button" data-theme="#fbbf24" aria-label="Amber" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#fbbf24"></button>
+              <button type="button" data-theme="#38bdf8" aria-label="Sky" class="accent-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#38bdf8"></button>
+            </div>
+          </div>
+          <div class="pt-1">
+            <button type="button" id="toggleTheme" class="glass-btn rounded-xl px-4 py-2 text-xs font-medium">Toggle light / dark mode</button>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-2xl p-5 space-y-3 md:col-span-2">
+          <h2 class="font-bold text-white">Backup &amp; restore</h2>
+          <p class="text-xs text-slate-400">Export a JSON backup before switching phones or clearing browser data. Importing replaces your current planner data.</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="exportBackup" class="accent-btn rounded-xl px-4 py-2 text-xs">Export backup (.json)</button>
+            <label class="glass-btn rounded-xl px-4 py-2 text-xs font-medium cursor-pointer inline-flex items-center">
+              Import backup
+              <input id="importBackup" type="file" accept="application/json,.json" class="hidden" />
+            </label>
+            <button type="button" id="clearStarterBtn" class="glass-btn rounded-xl px-4 py-2 text-xs font-medium text-amber-200 hover:text-amber-100">Clear starter data</button>
+          </div>
+          <p id="storageStatus" class="text-xs text-slate-500" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Goal Modal -->
+  <div id="goalModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bento-card rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-white">Create a 2027 Goal</h2>
+        <button type="button" id="closeGoalModalBtn" aria-label="Close modal" class="p-1 rounded-lg text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="goalForm" class="space-y-3">
+        <div>
+          <label for="goalTitle" class="block text-xs text-slate-300 mb-1">Goal Title</label>
+          <input id="goalTitle" type="text" required placeholder="e.g. Finish core exam revision" class="w-full rounded-xl bg-slate-950/70 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-400" />
+        </div>
+        <div>
+          <label for="goalCategory" class="block text-xs text-slate-300 mb-1">Area</label>
+          <select id="goalCategory" class="w-full rounded-xl bg-slate-950/70 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-400">
+            <option value="Study">Study &amp; Career</option>
+            <option value="Health">Health &amp; Fitness</option>
+            <option value="Personal">Personal</option>
+            <option value="Finance">Finance</option>
+          </select>
+        </div>
+        <div>
+          <label for="goalSteps" class="block text-xs text-slate-300 mb-1">Milestones (one per line)</label>
+          <textarea id="goalSteps" rows="3" placeholder="Complete module 1&#10;Take 3 mock tests&#10;Review weak areas" class="w-full rounded-xl bg-slate-950/70 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-400 resize-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelGoalBtn" class="glass-btn px-4 py-2 rounded-xl text-xs font-medium text-slate-300">Cancel</button>
+          <button type="submit" class="accent-btn px-4 py-2 rounded-xl text-xs">Save Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Import Confirmation Modal -->
+  <div id="importConfirmModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bento-card rounded-2xl max-w-sm w-full p-6 space-y-4">
+      <h2 class="text-base font-bold text-white">Replace current data?</h2>
+      <p class="text-xs text-slate-300 leading-relaxed">Importing this backup will overwrite everything currently saved on this device. Export a backup first if you want a safety copy.</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="cancelImportBtn" class="glass-btn px-4 py-2 rounded-xl text-xs font-medium text-slate-300">Cancel</button>
+        <button type="button" id="confirmImportBtn" class="accent-btn px-4 py-2 rounded-xl text-xs">Replace Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Day confirmation modal -->
+  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bento-card rounded-2xl max-w-sm w-full p-6 space-y-4">
+      <h2 class="text-base font-bold text-white">Reset today’s counters?</h2>
+      <p class="text-xs text-slate-300 leading-relaxed">This clears today’s water, sleep, movement, reading, mood, energy, habits and focus completion. Past history stays intact.</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="cancelResetBtn" class="glass-btn px-4 py-2 rounded-xl text-xs font-medium text-slate-300">Cancel</button>
+        <button type="button" id="confirmResetBtn" class="accent-btn px-4 py-2 rounded-xl text-xs">Reset Today</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear starter data confirmation modal -->
+  <div id="clearStarterModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bento-card rounded-2xl max-w-sm w-full p-6 space-y-4">
+      <h2 class="text-base font-bold text-white">Clear starter data?</h2>
+      <p class="text-xs text-slate-300 leading-relaxed">This removes the sample focus tasks and demo journal entries. Your own items, habits, goals, targets, theme and recorded history stay untouched.</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="cancelClearStarterBtn" class="glass-btn px-4 py-2 rounded-xl text-xs font-medium text-slate-300">Cancel</button>
+        <button type="button" id="confirmClearStarterBtn" class="accent-btn px-4 py-2 rounded-xl text-xs">Clear Samples</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-indigo-500 text-slate-950 text-xs font-bold shadow-lg toast-pop"></div>
+
+  <script>
+    const STORAGE_KEY = 'planner_2027_v1';
+    const MOODS = ['Rough', 'Low', 'Okay', 'Good', 'Great'];
+    const ENERGIES = ['Empty', 'Low', 'Steady', 'High', 'Peak'];
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const DAY_KEY = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    const clone = value => JSON.parse(JSON.stringify(value));
+
+    const DEFAULT_STATE = {
+      water: 2,
+      sleep: 6.5,
+      sleepLogged: true,
+      sleepHistory: [7.0, 7.5, 6.0, 7.5, 6.5, 7.0, 6.5],
+      moveMin: 0,
+      bookTitle: 'Atomic Habits',
+      pagesRead: 5,
+      pagesWeeklyBase: 24,
+      mood: 3,
+      energy: 2,
+      theme: '#8da2fb',
+      lightMode: false,
+      dailyDate: DAY_KEY(),
+      targets: { water: 8, move: 30, pages: 20 },
+      history: {},
+      habits: [
+        { id: 'h1', name: 'Move for 30 minutes', done: false, streak: [1, 1, 0, 1, 1, 1, 0] },
+        { id: 'h2', name: 'Read before bed', done: false, streak: [1, 1, 1, 0, 1, 1, 0] },
+        { id: 'h3', name: 'Phone down by 10', done: false, streak: [0, 1, 1, 1, 0, 0, 0] },
+        { id: 'h4', name: 'Plan tomorrow', done: false, streak: [1, 0, 1, 1, 1, 0, 0] }
+      ],
+      focus: [
+        { id: 'f1', text: 'Finish today’s priority study block', done: false },
+        { id: 'f2', text: 'Get 30 minutes outside or moving', done: false },
+        { id: 'f3', text: 'Wrap up evening plan before sleep', done: false }
+      ],
+      journal: [
+        { id: 'j1', date: 'Tue 22', text: 'Good day. Got the hard thing done before lunch.' },
+        { id: 'j2', date: 'Sun 20', text: 'Slept badly, still moved. That counts.' }
+      ],
+      streaks: [
+        { id: 's1', label: 'Daily Planning', days: 4 },
+        { id: 's2', label: 'Reading Streak', days: 6 },
+        { id: 's3', label: 'No Late Scrolling', days: 2 }
+      ],
+      monthThemes: {
+        0: 'Reset routines & lock in sleep schedule',
+        1: 'Stay consistent on deep work blocks',
+        2: 'Q1 review & spring cleanup'
+      },
+      goals: [
+        {
+          id: 'g1',
+          title: 'Build a steady daily routine',
+          category: 'Health',
+          steps: [
+            { text: 'Hit daily water goal 5 days/week', done: true },
+            { text: 'Keep 7-night sleep avg above 7h', done: false },
+            { text: 'Move 30 minutes daily for 2 weeks', done: false }
+          ]
+        },
+        {
+          id: 'g2',
+          title: 'Stay ahead on 2027 studies',
+          category: 'Study',
+          steps: [
+            { text: 'Map out key exam dates in 2027 tab', done: false },
+            { text: 'Hit reading goal every evening', done: true },
+            { text: 'Do weekly Sunday reviews', done: false }
+          ]
+        }
+      ]
+    };
+
+    let state = loadState();
+    let pendingImportState = null;
+    let hasUserEdited = false;
+
+    function isPlainObject(value) {
+      return !!value && typeof value === 'object' && !Array.isArray(value);
+    }
+
+    function normalizeState(input) {
+      const source = isPlainObject(input) ? input : {};
+      const merged = { ...clone(DEFAULT_STATE), ...source };
+      merged.history = isPlainObject(source.history) ? Object.fromEntries(Object.entries(source.history).filter(([k, v]) => /^\d{4}-\d{2}-\d{2}$/.test(k) && isPlainObject(v))) : {};
+      merged.targets = {
+        water: 8, move: 30, pages: 20,
+        ...(isPlainObject(source.targets) ? source.targets : {})
+      };
+      merged.targets.water = Math.min(30, Math.max(1, Number(merged.targets.water) || 8));
+      merged.targets.move = Math.min(600, Math.max(1, Number(merged.targets.move) || 30));
+      merged.targets.pages = Math.min(500, Math.max(1, Number(merged.targets.pages) || 20));
+      merged.habits = Array.isArray(source.habits) ? source.habits.filter(isPlainObject).map((h, i) => {
+        const dates = Array.isArray(h.completionDates) ? h.completionDates.filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)) : [];
+        // Migrate the legacy single-day `done` flag to its original saved date.
+        if (h.done && /^\d{4}-\d{2}-\d{2}$/.test(source.dailyDate || '')) dates.push(source.dailyDate);
+        return {
+          id: String(h.id ?? `habit_${i}`), name: String(h.name ?? 'Untitled habit').slice(0, 120),
+          done: !!h.done, streak: Array.isArray(h.streak) ? h.streak.slice(-7) : [],
+          completionDates: [...new Set(dates)].sort()
+        };
+      }) : clone(DEFAULT_STATE.habits);
+      // Recover historical habit completions from existing daily snapshots where possible.
+      for (const [date, record] of Object.entries(merged.history)) {
+        if (!Array.isArray(record.habits)) continue;
+        record.habits.forEach(item => {
+          if (!item?.done) return;
+          const habit = merged.habits.find(h => h.id === String(item.id));
+          if (habit && !habit.completionDates.includes(date)) habit.completionDates.push(date);
+        });
+      }
+      merged.habits.forEach(h => h.completionDates.sort());
+      merged.focus = Array.isArray(source.focus) ? source.focus.filter(isPlainObject).map((f, i) => ({
+        id: String(f.id ?? `focus_${i}`), text: String(f.text ?? '').slice(0, 500), done: !!f.done
+      })) : clone(DEFAULT_STATE.focus);
+      merged.goals = Array.isArray(source.goals) ? source.goals.filter(isPlainObject) : clone(DEFAULT_STATE.goals);
+      merged.journal = Array.isArray(source.journal) ? source.journal.filter(isPlainObject) : clone(DEFAULT_STATE.journal);
+      merged.streaks = Array.isArray(source.streaks) ? source.streaks.filter(isPlainObject) : clone(DEFAULT_STATE.streaks);
+      merged.monthThemes = isPlainObject(source.monthThemes) ? source.monthThemes : clone(DEFAULT_STATE.monthThemes);
+      merged.dailyDate = /^\d{4}-\d{2}-\d{2}$/.test(source.dailyDate || '') ? source.dailyDate : DAY_KEY();
+      merged.water = Math.max(0, Math.min(1000, Number(merged.water) || 0));
+      merged.sleep = Math.max(0, Math.min(24, Number(merged.sleep) || 0));
+      merged.moveMin = Math.max(0, Math.min(1440, Number(merged.moveMin) || 0));
+      merged.pagesRead = Math.max(0, Math.min(10000, Number(merged.pagesRead) || 0));
+      merged.mood = Number.isInteger(Number(merged.mood)) ? Number(merged.mood) : -1;
+      merged.energy = Number.isInteger(Number(merged.energy)) ? Number(merged.energy) : -1;
+      merged.sleepHistory = Array.isArray(source.sleepHistory) ? source.sleepHistory.slice(-7).map(Number).filter(Number.isFinite) : [];
+      merged.theme = /^#[0-9a-f]{6}$/i.test(source.theme || '') ? source.theme : '#8da2fb';
+      merged.lightMode = !!source.lightMode;
+      return merged;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return normalizeState(JSON.parse(raw));
+      } catch (e) {
+        console.warn('Planner data could not be read; defaults loaded.', e);
+      }
+      return normalizeState(DEFAULT_STATE);
+    }
+
+    function dailySnapshot() {
+      return {
+        water: state.water, sleep: state.sleep, sleepLogged: state.sleepLogged !== false,
+        targets: { ...state.targets },
+        moveMin: state.moveMin, pagesRead: state.pagesRead, mood: state.mood, energy: state.energy,
+        habits: (state.habits || []).map(h => ({ id: h.id, name: h.name, done: !!h.done })),
+        focus: (state.focus || []).map(f => ({ id: f.id, text: f.text, done: !!f.done })),
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function applyDailySnapshot(day) {
+      if (!isPlainObject(day)) return;
+      ['water', 'sleep', 'moveMin', 'pagesRead', 'mood', 'energy', 'sleepLogged'].forEach(k => {
+        if (day[k] !== undefined) state[k] = day[k];
+      });
+      if (Array.isArray(day.habits)) {
+        state.habits = state.habits.map(h => ({
+          ...h, done: !!day.habits.find(x => x.id === h.id)?.done
+        }));
+      }
+      if (Array.isArray(day.focus)) state.focus = day.focus.map(f => ({ ...f }));
+    }
+
+    function archiveCurrentDay() {
+      const key = state.dailyDate || DAY_KEY();
+      state.history = isPlainObject(state.history) ? state.history : {};
+      // Always refresh the active day's snapshot. This prevents stale records.
+      state.history[key] = dailySnapshot();
+    }
+
+    function rolloverDayIfNeeded() {
+      const today = DAY_KEY();
+      if (state.dailyDate === today) return false;
+      archiveCurrentDay();
+      if (isPlainObject(state.history[today])) {
+        applyDailySnapshot(state.history[today]);
+      } else {
+        state.water = 0;
+        state.sleep = 0;
+        state.sleepLogged = false;
+        state.moveMin = 0;
+        state.pagesRead = 0;
+        state.habits.forEach(h => { h.done = false; });
+        state.focus = (state.focus || []).filter(f => !f.done);
+        state.mood = -1;
+        state.energy = -1;
+      }
+      state.dailyDate = today;
+      return true;
+    }
+
+    function saveState() {
+      hasUserEdited = true;
+      try {
+        rolloverDayIfNeeded();
+        archiveCurrentDay();
+        state.dailyDate = DAY_KEY();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const status = document.getElementById('storageStatus');
+        if (status) status.textContent = 'Saved on this device · ' + new Date().toLocaleTimeString();
+        return true;
+      } catch (err) {
+        console.error('Planner save failed', err);
+        showToast('Could not save — export a backup or free device storage');
+        return false;
+      }
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = String(str ?? '');
+      return d.innerHTML;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, onUndo) {
+      const el = document.getElementById('toast');
+      el.innerHTML = '';
+      const span = document.createElement('span');
+      span.textContent = msg;
+      el.appendChild(span);
+      if (typeof onUndo === 'function') {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Undo';
+        btn.className = 'ml-3 underline underline-offset-2 font-extrabold hover:opacity-80';
+        btn.addEventListener('click', () => {
+          clearTimeout(toastTimer);
+          el.classList.add('hidden');
+          onUndo();
+        });
+        el.appendChild(btn);
+      }
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), typeof onUndo === 'function' ? 5000 : 2200);
+    }
+
+    function renderDateHeader() {
+      const now = new Date();
+      const dayName = now.toLocaleDateString('en-US', { weekday: 'long' });
+      const shortDate = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      const fullDate = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      const monthYear = now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      const monthPct = Math.round((now.getDate() / daysInMonth) * 100);
+
+      document.getElementById('headerDate').textContent = shortDate;
+      document.getElementById('todayHeading').textContent = dayName;
+      document.getElementById('todaySubDate').textContent = fullDate;
+      document.getElementById('monthLabel').textContent = monthYear;
+      document.getElementById('monthProgressBar').style.width = monthPct + '%';
+
+      const target2027 = new Date(2027, 0, 1);
+      const diffDays = Math.ceil((target2027 - now) / (1000 * 60 * 60 * 24));
+      document.getElementById('yearProgressLabel').textContent = diffDays > 0
+        ? `${diffDays} days until 2027`
+        : `${monthPct}% through ${monthYear.split(' ')[0]}`;
+    }
+
+    function completionFor(rec) {
+      if (!rec) return 0;
+      const t = rec.targets || state.targets || { water: 8, move: 30, pages: 20 };
+      const vals = [
+        Math.min(1, (rec.water || 0) / Math.max(1, t.water)),
+        Math.min(1, (rec.moveMin || 0) / Math.max(1, t.move)),
+        Math.min(1, (rec.pagesRead || 0) / Math.max(1, t.pages))
+      ];
+      if (rec.habits?.length) vals.push(rec.habits.filter(x => x.done).length / rec.habits.length);
+      if (rec.focus?.length) vals.push(rec.focus.filter(x => x.done).length / rec.focus.length);
+      return Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 100);
+    }
+
+    function computeTodayPercent() {
+      return completionFor({
+        water: state.water,
+        moveMin: state.moveMin,
+        pagesRead: state.pagesRead,
+        habits: state.habits,
+        focus: state.focus
+      });
+    }
+
+    function renderProgressRing() {
+      const pct = computeTodayPercent();
+      const circ = 2 * Math.PI * 42;
+      document.getElementById('todayRingCircle').style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(2);
+      document.getElementById('todayPctText').textContent = pct + '%';
+    }
+
+    function renderWater() {
+      const target = Math.max(1, Number(state.targets.water) || 8);
+      document.getElementById('waterCount').textContent = state.water;
+      document.getElementById('waterGoalHeader').textContent = `goal ${target} cups`;
+      document.getElementById('waterGoalDenominator').textContent = `/${target}`;
+      document.getElementById('waterFill').style.height = Math.min(100, (state.water / target) * 100) + '%';
+
+      const dotCount = Math.min(target, 16);
+      const dotsEl = document.getElementById('waterDots');
+      dotsEl.innerHTML = Array.from({ length: dotCount }, (_, i) => {
+        const val = i + 1;
+        const active = val <= state.water;
+        return `<button type="button" data-water-idx="${val}" aria-label="Set water to ${val}" class="w-2.5 h-2.5 rounded-full transition-colors ${active ? 'bg-indigo-300 shadow-[0_0_8px_rgba(165,180,252,0.8)]' : 'bg-slate-700 hover:bg-slate-600'}"></button>`;
+      }).join('');
+      dotsEl.querySelectorAll('[data-water-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.water = Number(btn.dataset.waterIdx);
+          saveState();
+          renderWater();
+          renderProgressRing();
+        });
+      });
+    }
+
+    function getLast7SleepDays() {
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const key = DAY_KEY(d);
+        const label = d.toLocaleDateString('en-US', { weekday: 'narrow' });
+        const record = i === 0 ? null : state.history?.[key];
+        const hrs = i === 0 ? (state.sleepLogged === false ? null : Number(state.sleep))
+          : (record && record.sleepLogged !== false && Number.isFinite(Number(record.sleep)) ? Number(record.sleep) : null);
+        days.push({ label, hrs, isToday: i === 0 });
+      }
+      return days;
+    }
+
+    function renderSleep() {
+      const days = getLast7SleepDays();
+      const recorded = days.filter(d => d.hrs !== null);
+      const avg = recorded.length ? (recorded.reduce((a, d) => a + d.hrs, 0) / recorded.length).toFixed(1) + 'h' : '—';
+      const sleepHoursEl = document.getElementById('sleepHours');
+      const sleepUnitEl = document.getElementById('sleepUnit');
+      const isSleepLogged = state.sleepLogged !== false;
+      sleepHoursEl.textContent = isSleepLogged ? state.sleep.toFixed(1).replace(/\.0$/, '') : '—';
+      sleepHoursEl.classList.toggle('text-amber-200', isSleepLogged);
+      sleepHoursEl.classList.toggle('text-slate-400', !isSleepLogged);
+      if (sleepUnitEl) sleepUnitEl.classList.toggle('hidden', !isSleepLogged);
+      document.getElementById('sleepAvgLabel').textContent = `${recorded.length ? recorded.length + '-night' : 'No'} avg ${avg}`;
+      document.getElementById('sleepBars').innerHTML = days.map(d => {
+        const hPct = d.hrs === null ? 3 : Math.max(16, Math.min(100, Math.round((d.hrs / 9.5) * 100)));
+        return `<div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full rounded-md ${d.isToday ? 'bg-indigo-300' : 'bg-slate-700/80'}" style="height:${hPct}%" title="${d.hrs === null ? 'Not recorded' : d.hrs + 'h'}"></div><span class="text-[9px] font-semibold ${d.isToday ? 'text-indigo-200' : 'text-slate-500'}">${d.label}</span></div>`;
+      }).join('');
+    }
+
+    function renderMove() {
+      const target = Math.max(1, Number(state.targets.move) || 30);
+      document.getElementById('moveMinutes').textContent = state.moveMin;
+      document.getElementById('moveGoalHeader').textContent = `goal ${target} min`;
+      const circ = 2 * Math.PI * 42;
+      const pct = Math.min(1, state.moveMin / target);
+      document.getElementById('moveRingCircle').style.strokeDashoffset = (circ * (1 - pct)).toFixed(2);
+    }
+
+    function habitStreak(habit) {
+      const dates = new Set(Array.isArray(habit.completionDates) ? habit.completionDates : []);
+      if (habit.done) dates.add(DAY_KEY());
+      let cursor = new Date();
+      if (!dates.has(DAY_KEY())) cursor.setDate(cursor.getDate() - 1);
+      let count = 0;
+      while (dates.has(DAY_KEY(cursor)) && count < 3660) {
+        count++;
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      return count;
+    }
+
+    function renderHabits() {
+      const doneCount = state.habits.filter(h => h.done).length;
+      document.getElementById('habitsCountLabel').textContent = `${doneCount}/${state.habits.length} today`;
+      const list = document.getElementById('habitsList');
+      list.innerHTML = state.habits.map(h => {
+        const dates = new Set(h.completionDates || []);
+        const streak = [];
+        for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); streak.push(dates.has(DAY_KEY(d)) || (i === 0 && h.done)); }
+        const dots = streak.map((val, i) => `<span class="w-2 h-2 rounded-full ${val ? 'bg-indigo-300' : 'bg-slate-700/80'} ${i === 6 ? 'ring-1 ring-slate-400/50' : ''}"></span>`).join('');
+        return `<li class="flex items-center gap-2.5 rounded-xl bg-slate-900/50 border border-slate-800/80 px-3 py-2"><button type="button" data-toggle-habit="${escapeHtml(h.id)}" aria-label="${h.done ? 'Mark incomplete' : 'Complete'} ${escapeHtml(h.name)}" aria-pressed="${!!h.done}" class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${h.done ? 'bg-indigo-400 border-indigo-400 text-slate-950' : 'border-slate-500 hover:border-indigo-300'}">${h.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}</button><span class="flex-1 text-xs sm:text-sm truncate ${h.done ? 'line-through text-slate-500' : 'text-slate-100'}">${escapeHtml(h.name)}</span><span class="text-[10px] text-amber-200">${habitStreak(h)}d</span><div class="hidden sm:flex items-center gap-1">${dots}</div><button type="button" data-del-habit="${escapeHtml(h.id)}" aria-label="Delete ${escapeHtml(h.name)}" class="text-slate-600 hover:text-rose-400 p-0.5"><i data-lucide="x" class="w-3.5 h-3.5"></i></button></li>`;
+      }).join('');
+      list.querySelectorAll('[data-toggle-habit]').forEach(btn => btn.addEventListener('click', () => {
+        const h = state.habits.find(x => x.id === btn.dataset.toggleHabit);
+        if (!h) return;
+        h.completionDates = Array.isArray(h.completionDates) ? h.completionDates : [];
+        h.done = !h.done;
+        const today = DAY_KEY();
+        h.completionDates = h.done ? [...new Set([...h.completionDates, today])].sort() : h.completionDates.filter(d => d !== today);
+        saveState(); renderHabits(); renderStreaks(); renderProgressRing();
+      }));
+      list.querySelectorAll('[data-del-habit]').forEach(btn => btn.addEventListener('click', () => {
+        const idx = state.habits.findIndex(x => x.id === btn.dataset.delHabit);
+        if (idx === -1) return;
+        const removed = state.habits[idx];
+        state.habits = state.habits.filter(x => x.id !== removed.id);
+        saveState(); renderHabits(); renderStreaks(); renderProgressRing();
+        showToast(`Deleted "${removed.name}"`, () => {
+          if (state.habits.some(x => x.id === removed.id)) return;
+          state.habits.splice(Math.min(idx, state.habits.length), 0, removed);
+          saveState(); renderHabits(); renderStreaks(); renderProgressRing();
+        });
+      }));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderReading() {
+      const target = Math.max(1, Number(state.targets.pages) || 20);
+      document.getElementById('bookTitleInput').value = state.bookTitle;
+      document.getElementById('pagesRead').textContent = state.pagesRead;
+      document.getElementById('pagesGoalLabel').textContent = `/ ${target} pages`;
+      const pct = Math.min(100, Math.round((state.pagesRead / target) * 100));
+      document.getElementById('readingBar').style.width = pct + '%';
+      const left = Math.max(0, target - state.pagesRead);
+      const weekTotal = (state.pagesWeeklyBase || 0) + state.pagesRead;
+      document.getElementById('readingMeta').textContent = left > 0
+        ? `${left} to go · ${weekTotal} this week`
+        : `Goal hit! · ${weekTotal} this week`;
+    }
+
+    function renderCheckIn() {
+      const moodEl = document.getElementById('moodSelector');
+      moodEl.innerHTML = MOODS.map((label, i) => `
+        <button type="button" data-mood="${i}" class="rounded-xl py-2 px-1 flex flex-col items-center gap-1 border text-[10px] font-medium transition-all ${state.mood === i ? 'bg-indigo-500/25 border-indigo-300 text-indigo-100' : 'bg-slate-950/50 border-slate-800 text-slate-400 hover:border-slate-600'}">
+          <div class="flex gap-0.5">${Array.from({ length: i + 1 }, () => `<span class="w-1 h-1 rounded-full ${state.mood === i ? 'bg-indigo-200' : 'bg-slate-600'}"></span>`).join('')}</div>
+          <span>${label}</span>
+        </button>
+      `).join('');
+      moodEl.querySelectorAll('[data-mood]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mood = Number(btn.dataset.mood);
+          saveState();
+          renderCheckIn();
+          document.getElementById('checkInSaved').textContent = `logged: ${MOODS[state.mood]}`;
+        });
+      });
+
+      const energyEl = document.getElementById('energySelector');
+      energyEl.innerHTML = ENERGIES.map((label, i) => `
+        <button type="button" data-energy="${i}" class="rounded-xl py-2 px-1 flex flex-col items-center gap-1 border text-[10px] font-medium transition-all ${state.energy === i ? 'bg-emerald-500/20 border-emerald-300 text-emerald-100' : 'bg-slate-950/50 border-slate-800 text-slate-400 hover:border-slate-600'}">
+          <div class="flex gap-0.5">${Array.from({ length: i + 1 }, () => `<span class="w-1 h-1 rounded-full ${state.energy === i ? 'bg-emerald-200' : 'bg-slate-600'}"></span>`).join('')}</div>
+          <span>${label}</span>
+        </button>
+      `).join('');
+      energyEl.querySelectorAll('[data-energy]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.energy = Number(btn.dataset.energy);
+          saveState();
+          renderCheckIn();
+          document.getElementById('checkInSaved').textContent = `energy: ${ENERGIES[state.energy]}`;
+        });
+      });
+    }
+
+    function renderFocus() {
+      const done = state.focus.filter(f => f.done).length;
+      document.getElementById('focusCountLabel').textContent = `${done} of ${state.focus.length}`;
+      const list = document.getElementById('focusList');
+      list.innerHTML = state.focus.map(f => `
+        <li class="flex items-center gap-2.5 rounded-xl bg-slate-900/50 border border-slate-800/80 px-3 py-2">
+          <button type="button" data-toggle-focus="${escapeHtml(f.id)}" aria-label="Toggle focus" class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${f.done ? 'bg-amber-300 border-amber-300 text-slate-950' : 'border-slate-500 hover:border-amber-300'}">
+            ${f.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+          </button>
+          <span class="flex-1 text-xs sm:text-sm truncate ${f.done ? 'line-through text-slate-500' : 'text-slate-100'}">${escapeHtml(f.text)}</span>
+          <button type="button" data-del-focus="${escapeHtml(f.id)}" aria-label="Remove focus" class="text-slate-600 hover:text-rose-400 p-0.5"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+        </li>
+      `).join('');
+
+      list.querySelectorAll('[data-toggle-focus]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.focus.find(x => x.id === btn.dataset.toggleFocus);
+          if (item) item.done = !item.done;
+          saveState();
+          renderFocus();
+          renderProgressRing();
+        });
+      });
+      list.querySelectorAll('[data-del-focus]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.focus = state.focus.filter(x => x.id !== btn.dataset.delFocus);
+          saveState();
+          renderFocus();
+          renderProgressRing();
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderJournal() {
+      document.getElementById('journalRecentList').innerHTML = state.journal.slice(0, 3).map(entry => `
+        <li class="flex gap-2.5 text-slate-300 leading-relaxed">
+          <span class="font-semibold text-indigo-300/90 shrink-0">${escapeHtml(entry.date)}</span>
+          <span class="truncate">${escapeHtml(entry.text)}</span>
+        </li>
+      `).join('');
+      renderAllNotes();
+    }
+
+    function renderAllNotes() {
+      const query = (document.getElementById('notesSearch').value || '').toLowerCase();
+      const list = document.getElementById('allNotesList');
+      const filtered = state.journal.filter(e =>
+        e.text.toLowerCase().includes(query) || e.date.toLowerCase().includes(query)
+      );
+      if (!filtered.length) {
+        list.innerHTML = `<li class="bento-card rounded-2xl p-6 text-center text-xs text-slate-400">No matching notes yet.</li>`;
+        return;
+      }
+      list.innerHTML = filtered.map(e => `
+        <li class="bento-card rounded-2xl p-4 flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">${escapeHtml(e.date)}</span>
+            <p class="text-sm text-slate-100 mt-1">${escapeHtml(e.text)}</p>
+          </div>
+          <button type="button" data-del-note="${escapeHtml(e.id)}" aria-label="Delete note" class="text-slate-500 hover:text-rose-400 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        </li>
+      `).join('');
+      list.querySelectorAll('[data-del-note]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.journal = state.journal.filter(x => x.id !== btn.dataset.delNote);
+          saveState();
+          renderJournal();
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderStreaks() {
+      const list = document.getElementById('streaksList');
+      const habitRows = (state.habits || []).map(h => `<li class="flex items-center justify-between gap-2 rounded-xl bg-slate-900/50 border border-slate-800/80 px-3 py-2"><div><p class="text-xs font-medium text-slate-200">${escapeHtml(h.name)}</p><p class="text-[11px] text-amber-200 font-bold">${habitStreak(h)} day${habitStreak(h) === 1 ? '' : 's'} · automatic</p></div><span class="text-[10px] text-slate-500">${h.done ? 'Done today' : 'Not done today'}</span></li>`);
+      const manualRows = (state.streaks || []).map(s => `<li class="flex items-center justify-between gap-2 rounded-xl bg-slate-900/50 border border-slate-800/80 px-3 py-2"><div><p class="text-xs font-medium text-slate-200">${escapeHtml(s.label)}</p><p class="text-[11px] text-slate-400 font-bold">${Math.max(0, Number(s.days) || 0)} days · manual counter</p></div><button type="button" data-inc-streak="${escapeHtml(s.id)}" aria-label="Increase ${escapeHtml(s.label)} counter" class="w-7 h-7 rounded-full glass-btn text-xs font-bold text-indigo-200">+1</button></li>`);
+      list.innerHTML = [...habitRows, ...manualRows].join('') || '<li class="text-xs text-slate-500">Add a habit to start tracking streaks.</li>';
+      list.querySelectorAll('[data-inc-streak]').forEach(btn => btn.addEventListener('click', () => {
+        const streak = state.streaks.find(x => String(x.id) === btn.dataset.incStreak);
+        if (streak) streak.days = Math.max(0, Number(streak.days) || 0) + 1;
+        saveState(); renderStreaks();
+      }));
+    }
+
+    function renderMonths() {
+      const grid = document.getElementById('monthsGrid');
+      const plannedCount = MONTHS.filter((_, i) => (state.monthThemes[i] || '').trim()).length;
+      document.getElementById('yearGoalsDone').textContent = `${plannedCount} / 12 months planned`;
+
+      grid.innerHTML = MONTHS.map((m, i) => `
+        <div class="bento-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white">${m}</h3>
+            <span class="text-[10px] font-semibold text-slate-500">2027</span>
+          </div>
+          <textarea data-month-idx="${i}" rows="2" placeholder="Set focus for ${m}..." class="w-full rounded-xl bg-slate-950/60 border border-slate-800 px-2.5 py-1.5 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-indigo-400/60 resize-none">${escapeHtml(state.monthThemes[i] || '')}</textarea>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('[data-month-idx]').forEach(ta => {
+        ta.addEventListener('input', () => {
+          state.monthThemes[ta.dataset.monthIdx] = ta.value;
+          saveState();
+          const count = MONTHS.filter((_, i) => (state.monthThemes[i] || '').trim()).length;
+          document.getElementById('yearGoalsDone').textContent = `${count} / 12 months planned`;
+        });
+      });
+    }
+
+    function renderGoals() {
+      const grid = document.getElementById('goalsGrid');
+      if (!state.goals.length) {
+        grid.innerHTML = `<div class="col-span-full bento-card rounded-2xl p-8 text-center text-sm text-slate-400">No 2027 goals yet. Click "New Goal" to add one.</div>`;
+        return;
+      }
+      grid.innerHTML = state.goals.map(g => {
+        const total = g.steps.length;
+        const done = g.steps.filter(s => s.done).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        return `
+          <div class="bento-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-300">${escapeHtml(g.category)}</span>
+                <h3 class="text-base font-bold text-white mt-0.5">${escapeHtml(g.title)}</h3>
+              </div>
+              <button type="button" data-del-goal="${escapeHtml(g.id)}" aria-label="Delete goal" class="text-slate-500 hover:text-rose-400 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] text-slate-400"><span>Progress</span><span class="text-indigo-200 font-semibold">${pct}%</span></div>
+              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-indigo-400 to-emerald-400 transition-all" style="width: ${pct}%"></div>
+              </div>
+            </div>
+            <ul class="space-y-1.5">
+              ${g.steps.map((s, si) => `
+                <li class="flex items-center gap-2 text-xs">
+                  <button type="button" data-goal-step="${escapeHtml(g.id)}:${si}" class="w-4 h-4 rounded border flex items-center justify-center shrink-0 ${s.done ? 'bg-emerald-400 border-emerald-400 text-slate-950' : 'border-slate-600'}">
+                    ${s.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+                  </button>
+                  <span class="${s.done ? 'line-through text-slate-500' : 'text-slate-200'}">${escapeHtml(s.text)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-goal-step]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [gid, si] = btn.dataset.goalStep.split(':');
+          const g = state.goals.find(x => x.id === gid);
+          if (g && g.steps[Number(si)]) g.steps[Number(si)].done = !g.steps[Number(si)].done;
+          saveState();
+          renderGoals();
+        });
+      });
+      grid.querySelectorAll('[data-del-goal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.goals = state.goals.filter(x => x.id !== btn.dataset.delGoal);
+          saveState();
+          renderGoals();
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    let calendarCursor = new Date();
+    calendarCursor.setDate(1);
+    function renderCalendar() {
+      const year = calendarCursor.getFullYear();
+      const month = calendarCursor.getMonth();
+      document.getElementById('calendarMonth').textContent = calendarCursor.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+      const first = new Date(year, month, 1).getDay();
+      const count = new Date(year, month + 1, 0).getDate();
+      let html = '';
+      for (let i = 0; i < first; i++) html += '<span></span>';
+      for (let d = 1; d <= count; d++) {
+        const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const rec = state.history[key];
+        const today = key === DAY_KEY();
+        html += `<button type="button" data-cal-date="${key}" class="min-h-11 rounded-xl border ${today ? 'border-indigo-300' : 'border-slate-800'} ${rec ? 'bg-indigo-500/15 text-indigo-100' : 'bg-slate-950/40 text-slate-300'} hover:border-indigo-300 text-sm">${d}${rec ? '<span class="block mx-auto mt-1 w-1 h-1 rounded-full bg-emerald-300"></span>' : ''}</button>`;
+      }
+      document.getElementById('calendarGrid').innerHTML = html;
+      document.querySelectorAll('[data-cal-date]').forEach(b => {
+        b.addEventListener('click', () => {
+          const key = b.dataset.calDate;
+          const r = state.history[key];
+          const label = new Date(key + 'T12:00:00').toLocaleDateString(undefined, { dateStyle: 'full' });
+          document.getElementById('calendarDayDetail').innerHTML = r
+            ? `<h3 class="font-bold text-white mb-2">${escapeHtml(label)}</h3><p>Water: ${r.water} cups · Sleep: ${r.sleep}h · Movement: ${r.moveMin} min · Reading: ${r.pagesRead} pages</p><p class="mt-2">Habits: ${(r.habits || []).filter(x => x.done).length}/${(r.habits || []).length} · Focus: ${(r.focus || []).filter(x => x.done).length}/${(r.focus || []).length}</p>`
+            : `<h3 class="font-bold text-white">${escapeHtml(label)}</h3><p class="mt-2 text-slate-400">No activity saved for this date.</p>`;
+        });
+      });
+    }
+
+    function renderAnalytics() {
+      const records = { ...(state.history || {}) };
+      records[DAY_KEY()] = dailySnapshot();
+      const keys = Object.keys(records).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
+      const last = keys.slice(-7);
+      const rs = last.map(k => records[k]);
+      const avg = field => {
+        const values = rs.filter(r => field !== 'sleep' || r.sleepLogged !== false).map(r => Number(r?.[field])).filter(Number.isFinite);
+        return values.length ? (values.reduce((a, b) => a + b, 0) / values.length).toFixed(1) : '—';
+      };
+      document.getElementById('analyticsSummary').innerHTML = [
+        ['Days tracked', keys.length], ['Avg. water', avg('water') + ' cups'],
+        ['Avg. sleep', avg('sleep') + ' h'], ['Avg. movement', avg('moveMin') + ' min']
+      ].map(([label, val]) => `<div class="bento-card rounded-2xl p-4"><p class="text-xs text-slate-400">${label}</p><p class="text-2xl font-extrabold text-white mt-1">${val}</p></div>`).join('');
+      document.getElementById('analyticsBars').innerHTML = Array.from({ length: 7 }, (_, i) => {
+        const key = last[i]; const r = key ? records[key] : null; const pct = r ? completionFor(r) : 0;
+        return `<div class="h-full flex flex-col items-center justify-end gap-2"><span class="text-[10px] text-slate-400">${r ? pct + '%' : '—'}</span><div class="w-full max-w-9 rounded-t-lg bg-indigo-400/80" style="height:${r ? Math.max(4, pct) : 2}%"></div><span class="text-[10px] text-slate-500">${key ? new Date(key + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short' }) : '—'}</span></div>`;
+      }).join('');
+      document.getElementById('analyticsHistory').innerHTML = keys.slice().reverse().slice(0, 30).map(k => {
+        const r = records[k];
+        return `<div class="flex items-center justify-between gap-3 border-b border-slate-800 pb-2 text-xs"><span class="text-slate-300">${new Date(k + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span><span class="text-indigo-200">${completionFor(r)}% complete</span></div>`;
+      }).join('') || '<p class="text-xs text-slate-500">Your saved days will appear here as you log progress.</p>';
+    }
+
+    function renderSettings() {
+      document.getElementById('targetWater').value = state.targets.water;
+      document.getElementById('targetMove').value = state.targets.move;
+      document.getElementById('targetPages').value = state.targets.pages;
+      document.querySelectorAll('.accent-swatch').forEach(btn => {
+        const selected = btn.dataset.theme === state.theme;
+        btn.classList.toggle('border-white/70', selected);
+        btn.classList.toggle('border-transparent', !selected);
+      });
+    }
+
+    function applyAccent(color, shouldSave = false) {
+      state.theme = color;
+      document.documentElement.style.setProperty('--planner-accent', color);
+      document.documentElement.style.setProperty('--planner-accent-deep', color + 'bb');
+      if (shouldSave) saveState();
+      renderSettings();
+    }
+
+    function applyLightMode(enabled) {
+      document.documentElement.classList.toggle('light-mode', enabled);
+      document.documentElement.classList.toggle('dark', !enabled);
+    }
+
+    function openView(view) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === 'view-' + view));
+      document.querySelectorAll('.nav-tab').forEach(t => {
+        const active = t.dataset.view === view;
+        t.className = 'nav-tab px-3 py-1 rounded-lg text-xs transition-all ' + (
+          active
+            ? 'font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/25'
+            : 'font-medium text-slate-400 hover:text-slate-200 border border-transparent'
+        );
+        t.setAttribute('aria-current', active ? 'page' : 'false');
+      });
+      if (view === 'analytics') renderAnalytics();
+      if (view === 'calendar') renderCalendar();
+      if (view === 'settings') renderSettings();
+      if (view === 'today') renderAll();
+    }
+
+    // Bind events
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => openView(btn.dataset.view));
+    });
+
+    document.querySelectorAll('.quick-dump-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ta = document.getElementById('brainDumpInput');
+        ta.value = (ta.value.trim() ? ta.value.trim() + '\n' : '') + btn.dataset.quickDump;
+        ta.focus();
+      });
+    });
+
+    document.getElementById('sortBrainDumpBtn').addEventListener('click', () => {
+      const ta = document.getElementById('brainDumpInput');
+      const lines = ta.value.split('\n').map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return showToast('Write a thought first');
+      let habitAdded = 0, taskAdded = 0;
+      lines.forEach(line => {
+        if (/every|daily/i.test(line)) {
+          state.habits.push({ id: 'h_' + Date.now() + Math.random(), name: line, done: false, streak: [0,0,0,0,0,0,0], completionDates: [] });
+          habitAdded++;
+        } else {
+          state.focus.unshift({ id: 'f_' + Date.now() + Math.random(), text: line, done: false });
+          taskAdded++;
+        }
+      });
+      ta.value = '';
+      saveState(); renderHabits(); renderFocus(); renderProgressRing();
+      showToast(`Sorted ${taskAdded} focus & ${habitAdded} habit item(s)`);
+    });
+
+    document.getElementById('waterMinusBtn').addEventListener('click', () => {
+      state.water = Math.max(0, state.water - 1);
+      saveState(); renderWater(); renderProgressRing();
+    });
+    document.getElementById('waterPlusBtn').addEventListener('click', () => {
+      const cap = Math.max(30, Number(state.targets.water) || 8);
+      state.water = Math.min(cap, state.water + 1);
+      saveState(); renderWater(); renderProgressRing();
+    });
+
+    document.getElementById('sleepMinusBtn').addEventListener('click', () => {
+      state.sleep = Math.max(0, +(state.sleep - 0.5).toFixed(1));
+      state.sleepLogged = true;
+      saveState(); renderSleep();
+    });
+    document.getElementById('sleepPlusBtn').addEventListener('click', () => {
+      state.sleep = Math.min(12, +(state.sleep + 0.5).toFixed(1));
+      state.sleepLogged = true;
+      saveState(); renderSleep();
+    });
+
+    document.querySelectorAll('.move-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.moveMin = Math.max(0, state.moveMin + Number(btn.dataset.moveDelta));
+        saveState(); renderMove(); renderProgressRing();
+      });
+    });
+
+    document.getElementById('bookTitleInput').addEventListener('input', e => {
+      state.bookTitle = e.target.value;
+      saveState();
+    });
+    document.querySelectorAll('.read-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.pagesRead = Math.max(0, state.pagesRead + Number(btn.dataset.readDelta));
+        saveState(); renderReading(); renderProgressRing();
+      });
+    });
+
+    document.getElementById('addHabitForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('newHabitInput');
+      const name = input.value.trim();
+      if (!name) return;
+      state.habits.push({ id: 'h_' + Date.now(), name, done: false, streak: [0,0,0,0,0,0,0], completionDates: [] });
+      input.value = '';
+      saveState(); renderHabits(); renderProgressRing();
+    });
+
+    document.getElementById('addFocusForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('newFocusInput');
+      const text = input.value.trim();
+      if (!text) return;
+      state.focus.unshift({ id: 'f_' + Date.now(), text, done: false });
+      input.value = '';
+      saveState(); renderFocus(); renderProgressRing();
+    });
+
+    document.getElementById('journalForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('journalInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const label = new Date().toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' });
+      state.journal.unshift({ id: 'j_' + Date.now(), date: label, text });
+      input.value = '';
+      saveState(); renderJournal();
+      showToast('Line saved');
+    });
+
+    document.getElementById('notesSearch').addEventListener('input', renderAllNotes);
+
+    document.getElementById('calPrev').addEventListener('click', () => {
+      calendarCursor.setMonth(calendarCursor.getMonth() - 1);
+      renderCalendar();
+    });
+    document.getElementById('calNext').addEventListener('click', () => {
+      calendarCursor.setMonth(calendarCursor.getMonth() + 1);
+      renderCalendar();
+    });
+
+    document.getElementById('saveTargets').addEventListener('click', () => {
+      const w = Number(document.getElementById('targetWater').value);
+      const m = Number(document.getElementById('targetMove').value);
+      const p = Number(document.getElementById('targetPages').value);
+      if (!w || !m || !p || w < 1 || m < 1 || p < 1) return showToast('Enter valid targets');
+      state.targets = { water: Math.min(30, w), move: Math.min(600, m), pages: Math.min(500, p) };
+      saveState();
+      renderWater(); renderMove(); renderReading(); renderProgressRing();
+      showToast('Targets saved');
+    });
+
+    document.querySelectorAll('[data-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyAccent(btn.dataset.theme, true);
+        showToast('Accent updated');
+      });
+    });
+
+    document.getElementById('toggleTheme').addEventListener('click', () => {
+      state.lightMode = !state.lightMode;
+      applyLightMode(state.lightMode);
+      saveState();
+      showToast(state.lightMode ? 'Light mode enabled' : 'Dark mode enabled');
+    });
+
+    // Goal Modal
+    const goalModal = document.getElementById('goalModal');
+    document.getElementById('openGoalModalBtn').addEventListener('click', () => goalModal.classList.remove('hidden'));
+    document.getElementById('closeGoalModalBtn').addEventListener('click', () => goalModal.classList.add('hidden'));
+    document.getElementById('cancelGoalBtn').addEventListener('click', () => goalModal.classList.add('hidden'));
+    document.getElementById('goalForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const title = document.getElementById('goalTitle').value.trim();
+      const category = document.getElementById('goalCategory').value;
+      const steps = document.getElementById('goalSteps').value.split('\n').map(s => s.trim()).filter(Boolean).map(text => ({ text, done: false }));
+      if (!title) return;
+      state.goals.unshift({ id: 'g_' + Date.now(), title, category, steps: steps.length ? steps : [{ text: 'First milestone', done: false }] });
+      e.target.reset();
+      goalModal.classList.add('hidden');
+      saveState(); renderGoals();
+      showToast('Goal added');
+    });
+
+    // Export / Import Backup with in-page modal
+    document.getElementById('exportBackup').addEventListener('click', () => {
+      saveState();
+      const blob = new Blob([JSON.stringify({ app: 'Personal Planner 2027', version: 3, exportedAt: new Date().toISOString(), state }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `personal-planner-2027-backup-${DAY_KEY()}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Backup exported');
+    });
+
+    const importModal = document.getElementById('importConfirmModal');
+    document.getElementById('importBackup').addEventListener('change', async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        if (file.size > 10 * 1024 * 1024) throw new Error('Backup is larger than 10 MB');
+        const data = JSON.parse(await file.text());
+        const incoming = data?.state || data;
+        if (!isPlainObject(incoming) || !Array.isArray(incoming.habits) || !Array.isArray(incoming.goals)) throw new Error('Invalid backup structure');
+        pendingImportState = normalizeState(incoming);
+        importModal.classList.remove('hidden');
+      } catch (err) {
+        console.warn('Backup import rejected', err);
+        showToast('Could not import: invalid or unsupported backup');
+      } finally { e.target.value = ''; }
+    });
+
+    document.getElementById('cancelImportBtn').addEventListener('click', () => {
+      pendingImportState = null; importModal.classList.add('hidden');
+    });
+
+    document.getElementById('confirmImportBtn').addEventListener('click', () => {
+      if (!pendingImportState) return;
+      let previousRaw = null;
+      try { previousRaw = localStorage.getItem(STORAGE_KEY); } catch (_) {}
+      const previousState = state;
+      const imported = normalizeState(pendingImportState);
+      state = imported;
+      state.dailyDate = DAY_KEY();
+      pendingImportState = null;
+      if (!saveState()) {
+        state = previousState;
+        try { if (previousRaw === null) localStorage.removeItem(STORAGE_KEY); else localStorage.setItem(STORAGE_KEY, previousRaw); } catch (_) {}
+        showToast('Restore failed — existing data kept');
+        return;
+      }
+      importModal.classList.add('hidden');
+      applyLightMode(!!state.lightMode); applyAccent(state.theme || '#8da2fb', false);
+      renderAll(); showToast('Backup restored');
+    });
+
+    const resetModal = document.getElementById('resetConfirmModal');
+    document.getElementById('resetDayBtn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      state.water = 0;
+      state.moveMin = 0;
+      state.pagesRead = 0;
+      state.sleep = 0;
+      state.sleepLogged = false;
+      state.mood = -1;
+      state.energy = -1;
+      state.habits.forEach(h => { h.done = false; h.completionDates = (h.completionDates || []).filter(d => d !== DAY_KEY()); });
+      state.focus.forEach(f => f.done = false);
+      saveState();
+      renderWater(); renderSleep(); renderMove(); renderReading(); renderHabits(); renderCheckIn(); renderFocus(); renderStreaks(); renderProgressRing();
+      showToast('Today reset for a fresh start');
+    });
+
+    const clearStarterModal = document.getElementById('clearStarterModal');
+    const STARTER_FOCUS_IDS = new Set(['f1', 'f2', 'f3']);
+    const STARTER_JOURNAL_IDS = new Set(['j1', 'j2']);
+    document.getElementById('clearStarterBtn').addEventListener('click', () => {
+      clearStarterModal.classList.remove('hidden');
+    });
+    document.getElementById('cancelClearStarterBtn').addEventListener('click', () => {
+      clearStarterModal.classList.add('hidden');
+    });
+    document.getElementById('confirmClearStarterBtn').addEventListener('click', () => {
+      clearStarterModal.classList.add('hidden');
+      const beforeFocus = state.focus.length;
+      const beforeJournal = state.journal.length;
+      state.focus = state.focus.filter(f => !STARTER_FOCUS_IDS.has(f.id));
+      state.journal = state.journal.filter(j => !STARTER_JOURNAL_IDS.has(j.id));
+      const removedCount = (beforeFocus - state.focus.length) + (beforeJournal - state.journal.length);
+      saveState(); renderFocus(); renderJournal(); renderProgressRing();
+      showToast(removedCount ? `Cleared ${removedCount} starter item${removedCount === 1 ? '' : 's'}` : 'No starter items left to clear');
+    });
+
+    function renderAll() {
+      renderDateHeader();
+      renderWater();
+      renderSleep();
+      renderMove();
+      renderHabits();
+      renderReading();
+      renderCheckIn();
+      renderFocus();
+      renderJournal();
+      renderStreaks();
+      renderMonths();
+      renderGoals();
+      renderProgressRing();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Boot cleanly without polluting history on initial demo load
+    rolloverDayIfNeeded();
+    applyLightMode(!!state.lightMode);
+    applyAccent(state.theme || '#8da2fb', false);
+    renderAll();
+
+    // Catch a date boundary before a user action mutates yesterday's in-memory state.
+    const scheduleRolloverRender = () => {
+      if (rolloverDayIfNeeded()) {
+        saveState();
+        queueMicrotask(() => renderAll());
+      }
+    };
+    document.addEventListener('click', scheduleRolloverRender, true);
+    document.addEventListener('submit', scheduleRolloverRender, true);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && hasUserEdited) saveState();
+      if (document.visibilityState === 'visible' && rolloverDayIfNeeded()) { renderAll(); saveState(); }
+    });
+    window.addEventListener('pagehide', () => {
+      if (hasUserEdited) saveState();
+    });
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
 </body>
 </html>
