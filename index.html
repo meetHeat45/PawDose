@@ -160,7 +160,7 @@
       }
     }
     @media (max-width: 640px) {
-      header nav { overflow-x: auto; max-width: 58vw; scrollbar-width: none; }
+      header nav { overflow-x: auto; width: 100%; max-width: 100%; scrollbar-width: none; }
       header nav::-webkit-scrollbar { display: none; }
     }
   </style>
@@ -169,30 +169,33 @@
 
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="w-7 h-7 rounded-lg bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
-          <i data-lucide="sparkles" class="w-4 h-4"></i>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="w-7 h-7 rounded-lg bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <span class="font-bold text-sm sm:text-base tracking-tight text-white">Planner <span class="text-indigo-300 font-semibold">2027</span></span>
         </div>
-        <span class="font-bold text-sm sm:text-base tracking-tight text-white">Planner <span class="text-indigo-300 font-semibold">2027</span></span>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="headerDate" class="hidden sm:inline text-xs font-medium text-slate-400">Wed, Dec 23</span>
+          <button type="button" id="resetDayBtn" title="Reset today's counters" aria-label="Reset today's counters" class="p-1.5 rounded-lg glass-btn text-slate-300 hover:text-white">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
       </div>
 
-      <nav class="flex items-center gap-1 bg-slate-900/70 p-1 rounded-xl border border-slate-800" aria-label="Views">
-        <button type="button" data-view="today" aria-current="page" class="nav-tab px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-indigo-500/20 text-indigo-200 border border-indigo-400/25">Today</button>
-        <button type="button" data-view="year" aria-current="false" class="nav-tab px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">2027</button>
-        <button type="button" data-view="goals" aria-current="false" class="nav-tab px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Goals</button>
-        <button type="button" data-view="notes" aria-current="false" class="nav-tab px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Notes</button>
-        <button type="button" data-view="analytics" aria-current="false" class="nav-tab px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Stats</button>
-        <button type="button" data-view="calendar" aria-current="false" class="nav-tab px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Calendar</button>
-        <button type="button" data-view="settings" aria-current="false" class="nav-tab px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Settings</button>
+      <nav class="flex items-center gap-1 bg-slate-900/70 p-1 rounded-xl border border-slate-800 w-full overflow-x-auto" aria-label="Views">
+        <button type="button" data-view="today" aria-current="page" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-indigo-500/20 text-indigo-200 border border-indigo-400/25">Today</button>
+        <button type="button" data-view="goals" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Goals</button>
+        <button type="button" data-view="notes" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Notes</button>
+        <button type="button" data-view="analytics" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Stats</button>
+        <button type="button" data-view="calendar" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Calendar</button>
+        <button type="button" data-view="year" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">2027</button>
+        <button type="button" data-view="streaks" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Streaks</button>
+        <button type="button" data-view="settings" aria-current="false" class="nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">Settings</button>
       </nav>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <span id="headerDate" class="hidden sm:inline text-xs font-medium text-slate-400">Wed, Dec 23</span>
-        <button type="button" id="resetDayBtn" title="Reset today's counters" aria-label="Reset today's counters" class="p-1.5 rounded-lg glass-btn text-slate-300 hover:text-white">
-          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-        </button>
-      </div>
     </div>
   </header>
 
@@ -201,11 +204,11 @@
     <!-- TODAY BENTO DASHBOARD -->
     <section id="view-today" class="view-panel active space-y-4">
 
-      <!-- Row 1: Today Ring + Clear Your Head -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Row 1: Daily Snapshot -->
+      <div class="grid grid-cols-1 gap-4">
 
         <!-- Today Progress Ring Card -->
-        <div class="bento-card rounded-2xl p-5 lg:col-span-5 flex flex-col justify-between min-h-[170px] relative overflow-hidden">
+        <div class="bento-card rounded-2xl p-5 flex flex-col justify-between min-h-[170px] relative overflow-hidden">
           <div class="absolute -left-10 -top-10 w-40 h-40 rounded-full bg-indigo-500/15 blur-2xl pointer-events-none"></div>
           <div class="flex items-center justify-between gap-4 relative">
             <div class="space-y-1">
@@ -243,34 +246,11 @@
           </div>
         </div>
 
-        <!-- Clear Your Head Card -->
-        <div class="bento-card rounded-2xl p-5 lg:col-span-7 flex flex-col gap-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <i data-lucide="sparkles" class="w-4 h-4 text-indigo-300"></i>
-              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">Clear Your Head</h2>
-            </div>
-            <span class="text-[11px] text-slate-400">one thought per line</span>
-          </div>
 
-          <textarea id="brainDumpInput" rows="3" placeholder="dentist tue 4pm&#10;gym every mon wed fri 7am&#10;buy flowers" class="w-full rounded-xl bg-slate-950/60 border border-slate-700/70 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60 resize-none leading-relaxed"></textarea>
-
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" data-quick-dump="call Mom sat 10am" class="quick-dump-pill px-2.5 py-1 rounded-full text-[11px] bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/80 transition-colors">call Mom sat 10am</button>
-              <button type="button" data-quick-dump="walk every day 6pm" class="quick-dump-pill px-2.5 py-1 rounded-full text-[11px] bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/80 transition-colors">walk every day 6pm</button>
-              <button type="button" data-quick-dump="revise weak topics 45m" class="quick-dump-pill px-2.5 py-1 rounded-full text-[11px] bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/80 transition-colors">revise weak topics</button>
-            </div>
-            <button type="button" id="sortBrainDumpBtn" class="accent-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs shrink-0">
-              Sort It
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
       </div>
 
-      <!-- Row 2: Water + Sleep + Move -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- Row 2: Water + Sleep -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
         <!-- Water Widget -->
         <div class="bento-card rounded-2xl p-5 flex flex-col justify-between gap-4">
@@ -326,38 +306,6 @@
           <div id="sleepBars" class="grid grid-cols-7 gap-1.5 items-end h-12 pt-1"></div>
         </div>
 
-        <!-- Move / Active Minutes Widget -->
-        <div class="bento-card rounded-2xl p-5 flex flex-col justify-between gap-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <i data-lucide="flame" class="w-4 h-4 text-amber-300"></i>
-              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">Move</h2>
-            </div>
-            <span id="moveGoalHeader" class="text-[11px] text-slate-400">goal 30 min</span>
-          </div>
-
-          <div class="flex items-center gap-4">
-            <div class="relative w-20 h-20 shrink-0">
-              <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
-                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="9"></circle>
-                <circle id="moveRingCircle" cx="50" cy="50" r="42" fill="none" stroke="#8da2fb" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89"></circle>
-              </svg>
-              <div class="absolute inset-0 flex flex-col items-center justify-center">
-                <span id="moveMinutes" class="text-xl font-extrabold text-white leading-none">0</span>
-                <span class="text-[10px] text-slate-400 mt-0.5">min</span>
-              </div>
-            </div>
-
-            <div class="flex-1 space-y-2">
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" data-move-delta="10" class="move-btn accent-btn py-1.5 rounded-full text-xs">+10</button>
-                <button type="button" data-move-delta="5" class="move-btn accent-btn py-1.5 rounded-full text-xs">+5</button>
-                <button type="button" data-move-delta="-10" class="move-btn glass-btn py-1.5 rounded-full text-xs text-slate-300">−10</button>
-                <button type="button" data-move-delta="-5" class="move-btn glass-btn py-1.5 rounded-full text-xs text-slate-300">−5</button>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- Row 3: Habits + Reading + Check-In -->
@@ -436,17 +384,40 @@
         </div>
       </div>
 
-      <!-- Row 4: Top Focus Tasks + One Line a Day + Streaks -->
+      <!-- Row 4: Today's Focus + One Line a Day -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
         <!-- Today's Focus -->
-        <div class="bento-card rounded-2xl p-5 lg:col-span-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
+        <div class="bento-card rounded-2xl p-5 lg:col-span-6 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <i data-lucide="target" class="w-4 h-4 text-amber-300"></i>
               <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">Today's Focus</h2>
             </div>
-            <span id="focusCountLabel" class="text-[11px] text-slate-400">0 of 3</span>
+            <div class="flex items-center gap-2">
+              <span id="focusCountLabel" class="text-[11px] text-slate-400">0 of 3</span>
+              <button type="button" id="toggleFocusQuickAddBtn" title="Add checklist items" aria-label="Add multiple checklist items" aria-expanded="false" class="w-6 h-6 rounded-lg accent-btn flex items-center justify-center font-bold text-sm leading-none">+</button>
+            </div>
+          </div>
+
+          <div id="focusQuickAddPanel" class="hidden rounded-xl bg-slate-950/65 border border-slate-700/80 p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-indigo-200">Quick checklist add</span>
+              <span class="text-[10px] text-slate-400">one item per line</span>
+            </div>
+            <textarea id="brainDumpInput" rows="3" placeholder="dentist tue 4pm&#10;buy flowers&#10;gym every mon wed fri 7am" class="w-full rounded-xl bg-slate-900/80 border border-slate-700/70 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60 resize-none leading-relaxed"></textarea>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-quick-dump="call Mom sat 10am" class="quick-dump-pill px-2.5 py-1 rounded-full text-[10px] bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/80 transition-colors">call Mom sat 10am</button>
+              <button type="button" data-quick-dump="walk every day 6pm" class="quick-dump-pill px-2.5 py-1 rounded-full text-[10px] bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/80 transition-colors">walk every day 6pm</button>
+              <button type="button" data-quick-dump="revise weak topics 45m" class="quick-dump-pill px-2.5 py-1 rounded-full text-[10px] bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/80 transition-colors">revise weak topics</button>
+            </div>
+            <div class="flex items-center justify-end gap-2">
+              <button type="button" id="closeFocusQuickAddBtn" class="glass-btn px-3 py-1 rounded-full text-[11px] font-medium text-slate-300">Close</button>
+              <button type="button" id="sortBrainDumpBtn" class="accent-btn inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] shrink-0">
+                Add to checklist
+                <i data-lucide="check" class="w-3 h-3"></i>
+              </button>
+            </div>
           </div>
           <ul id="focusList" class="space-y-2 flex-1"></ul>
           <form id="addFocusForm" class="flex gap-2">
@@ -456,13 +427,28 @@
         </div>
 
         <!-- One Line a Day -->
-        <div class="bento-card rounded-2xl p-5 lg:col-span-5 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
+        <div class="bento-card rounded-2xl p-5 lg:col-span-6 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <i data-lucide="pen-line" class="w-4 h-4 text-indigo-300"></i>
               <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">One Line a Day</h2>
             </div>
-            <span class="text-[11px] text-slate-400">journal</span>
+            <span id="journalCountBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-200 border border-indigo-400/25">0 entries</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-950/50 border border-slate-800/80 px-3 py-2">
+            <button type="button" id="journalPromptText" class="text-left text-[11px] text-indigo-200/90 hover:text-indigo-100 transition-colors flex-1 leading-snug">What gave you energy today?</button>
+            <button type="button" id="shufflePromptBtn" title="New reflection prompt" aria-label="New reflection prompt" class="p-1 rounded-lg text-slate-400 hover:text-indigo-200 hover:bg-slate-800/70 transition-colors shrink-0">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div id="journalTagRow" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Journal tag">
+            <button type="button" data-jtag="Win" class="journal-tag-pill px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-indigo-400/50 transition-colors">Win</button>
+            <button type="button" data-jtag="Grateful" class="journal-tag-pill px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-indigo-400/50 transition-colors">Grateful</button>
+            <button type="button" data-jtag="Lesson" class="journal-tag-pill px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-indigo-400/50 transition-colors">Lesson</button>
+            <button type="button" data-jtag="Funny" class="journal-tag-pill px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-indigo-400/50 transition-colors">Funny</button>
+            <button type="button" data-jtag="Tough" class="journal-tag-pill px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-indigo-400/50 transition-colors">Tough</button>
           </div>
 
           <form id="journalForm" class="flex gap-2">
@@ -473,17 +459,7 @@
           <ul id="journalRecentList" class="space-y-2 text-xs"></ul>
         </div>
 
-        <!-- Streaks -->
-        <div class="bento-card rounded-2xl p-5 lg:col-span-3 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <i data-lucide="zap" class="w-4 h-4 text-amber-300"></i>
-              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">Streaks</h2>
-            </div>
-            <span class="text-[11px] text-slate-400">days</span>
-          </div>
-          <ul id="streaksList" class="space-y-2.5 flex-1"></ul>
-        </div>
+
       </div>
     </section>
 
@@ -568,7 +544,43 @@
       <div id="calendarDayDetail" class="bento-card rounded-2xl p-5 text-sm text-slate-300">Select a date to see its recorded activity.</div>
     </section>
 
-    <!-- SETTINGS VIEW -->
+    <!-- STREAKS VIEW -->
+    <section id="view-streaks" class="view-panel space-y-5">
+      <div>
+        <h1 class="text-2xl font-extrabold text-white tracking-tight">Streaks</h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Automatic streaks count up whenever you check off a habit on Today. Manual counters let you tap <span class="text-indigo-200 font-semibold">+1</span> each day for anything else.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bento-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="zap" class="w-4 h-4 text-amber-300"></i>
+              <h2 class="text-sm font-bold text-white">Automatic Habit Streaks</h2>
+            </div>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/25">linked to Habits</span>
+          </div>
+          <ul id="autoStreaksList" class="space-y-2"></ul>
+        </div>
+
+        <div class="bento-card rounded-2xl p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="flame" class="w-4 h-4 text-indigo-300"></i>
+              <h2 class="text-sm font-bold text-white">Custom Day Counters</h2>
+            </div>
+            <span class="text-[11px] text-slate-400">tap +1 daily</span>
+          </div>
+          <ul id="streaksList" class="space-y-2 flex-1"></ul>
+          <form id="addStreakForm" class="flex gap-2 pt-1">
+            <input id="newStreakInput" type="text" placeholder="Add a custom counter (e.g. No junk food)" class="flex-1 rounded-xl bg-slate-950/60 border border-slate-700/70 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60" />
+            <button type="submit" class="accent-btn px-3.5 py-2 rounded-xl text-xs shrink-0">Add</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+        <!-- SETTINGS VIEW -->
     <section id="view-settings" class="view-panel space-y-5">
       <div>
         <h1 class="text-2xl font-extrabold text-white tracking-tight">Planner Settings</h1>
@@ -1046,8 +1058,10 @@
     }
 
     function renderMove() {
+      const el = document.getElementById('moveMinutes');
+      if (!el) return;
       const target = Math.max(1, Number(state.targets.move) || 30);
-      document.getElementById('moveMinutes').textContent = state.moveMin;
+      el.textContent = state.moveMin;
       document.getElementById('moveGoalHeader').textContent = `goal ${target} min`;
       const circ = 2 * Math.PI * 42;
       const pct = Math.min(1, state.moveMin / target);
@@ -1184,13 +1198,74 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    const JOURNAL_PROMPTS = [
+      'What gave you energy today?',
+      'One small win worth keeping?',
+      'What made you smile today?',
+      'One thing you learned today?',
+      'What are you grateful for right now?',
+      'What felt harder than expected—and how did you handle it?',
+      'A moment you’d want to remember next year?'
+    ];
+    let journalPromptIdx = new Date().getDate() % JOURNAL_PROMPTS.length;
+    let selectedJournalTag = '';
+
+    function renderJournalPrompt() {
+      const pEl = document.getElementById('journalPromptText');
+      if (pEl) pEl.textContent = JOURNAL_PROMPTS[journalPromptIdx];
+    }
+
+    function renderJournalTags() {
+      document.querySelectorAll('.journal-tag-pill').forEach(btn => {
+        const active = btn.dataset.jtag === selectedJournalTag;
+        btn.classList.toggle('bg-indigo-500/25', active);
+        btn.classList.toggle('text-indigo-100', active);
+        btn.classList.toggle('border-indigo-400/60', active);
+        btn.classList.toggle('bg-slate-800/70', !active);
+        btn.classList.toggle('text-slate-300', !active);
+        btn.classList.toggle('border-slate-700/80', !active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+
     function renderJournal() {
-      document.getElementById('journalRecentList').innerHTML = state.journal.slice(0, 3).map(entry => `
-        <li class="flex gap-2.5 text-slate-300 leading-relaxed">
-          <span class="font-semibold text-indigo-300/90 shrink-0">${escapeHtml(entry.date)}</span>
-          <span class="truncate">${escapeHtml(entry.text)}</span>
-        </li>
-      `).join('');
+      const badge = document.getElementById('journalCountBadge');
+      if (badge) {
+        const n = state.journal.length;
+        badge.textContent = `${n} ${n === 1 ? 'entry' : 'entries'}`;
+      }
+      renderJournalPrompt();
+      renderJournalTags();
+      const recentList = document.getElementById('journalRecentList');
+      if (!state.journal.length) {
+        recentList.innerHTML = `<li class="rounded-xl bg-slate-900/40 border border-dashed border-slate-700/70 px-3 py-3 text-center text-[11px] text-slate-400">No entries yet—capture one line about today.</li>`;
+      } else {
+        recentList.innerHTML = state.journal.slice(0, 3).map(entry => `
+          <li class="rounded-xl bg-slate-900/50 border border-slate-800/80 px-3 py-2 flex items-start justify-between gap-2.5">
+            <div class="space-y-1 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-semibold text-indigo-300/90 text-[11px]">${escapeHtml(entry.date)}</span>
+                ${entry.tag ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/25">${escapeHtml(entry.tag)}</span>` : ''}
+              </div>
+              <p class="text-slate-200 leading-relaxed break-words">${escapeHtml(entry.text)}</p>
+            </div>
+            <button type="button" data-del-journal-inline="${escapeHtml(entry.id)}" aria-label="Delete journal entry" class="text-slate-600 hover:text-rose-400 p-0.5 shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+          </li>
+        `).join('');
+        recentList.querySelectorAll('[data-del-journal-inline]').forEach(btn => btn.addEventListener('click', () => {
+          const idx = state.journal.findIndex(x => x.id === btn.dataset.delJournalInline);
+          if (idx === -1) return;
+          const removed = state.journal[idx];
+          state.journal.splice(idx, 1);
+          saveState(); renderJournal();
+          showToast('Entry deleted', () => {
+            if (state.journal.some(x => x.id === removed.id)) return;
+            state.journal.splice(Math.min(idx, state.journal.length), 0, removed);
+            saveState(); renderJournal();
+          });
+        }));
+      }
+      if (window.lucide) lucide.createIcons();
       renderAllNotes();
     }
 
@@ -1198,7 +1273,9 @@
       const query = (document.getElementById('notesSearch').value || '').toLowerCase();
       const list = document.getElementById('allNotesList');
       const filtered = state.journal.filter(e =>
-        e.text.toLowerCase().includes(query) || e.date.toLowerCase().includes(query)
+        e.text.toLowerCase().includes(query) ||
+        e.date.toLowerCase().includes(query) ||
+        (e.tag || '').toLowerCase().includes(query)
       );
       if (!filtered.length) {
         list.innerHTML = `<li class="bento-card rounded-2xl p-6 text-center text-xs text-slate-400">No matching notes yet.</li>`;
@@ -1207,7 +1284,10 @@
       list.innerHTML = filtered.map(e => `
         <li class="bento-card rounded-2xl p-4 flex items-start justify-between gap-3">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">${escapeHtml(e.date)}</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">${escapeHtml(e.date)}</span>
+              ${e.tag ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/25">${escapeHtml(e.tag)}</span>` : ''}
+            </div>
             <p class="text-sm text-slate-100 mt-1">${escapeHtml(e.text)}</p>
           </div>
           <button type="button" data-del-note="${escapeHtml(e.id)}" aria-label="Delete note" class="text-slate-500 hover:text-rose-400 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
@@ -1224,15 +1304,74 @@
     }
 
     function renderStreaks() {
+      const autoList = document.getElementById('autoStreaksList');
+      if (autoList) {
+        const habits = state.habits || [];
+        autoList.innerHTML = habits.length ? habits.map(h => {
+          const days = habitStreak(h);
+          return `<li class="flex items-center justify-between gap-2 rounded-xl bg-slate-900/50 border border-slate-800/80 px-3 py-2.5">
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-medium text-slate-100 truncate">${escapeHtml(h.name)}</p>
+              <p class="text-[11px] text-amber-200 font-bold">${days} day${days === 1 ? '' : 's'}</p>
+            </div>
+            <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full shrink-0 ${h.done ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/25' : 'bg-slate-800/80 text-slate-400 border border-slate-700/80'}">${h.done ? 'Done today' : 'Not done today'}</span>
+          </li>`;
+        }).join('') : '<li class="text-xs text-slate-400 text-center py-4">Add a habit on Today to track automatic streaks.</li>';
+      }
+
       const list = document.getElementById('streaksList');
-      const habitRows = (state.habits || []).map(h => `<li class="flex items-center justify-between gap-2 rounded-xl bg-slate-900/50 border border-slate-800/80 px-3 py-2"><div><p class="text-xs font-medium text-slate-200">${escapeHtml(h.name)}</p><p class="text-[11px] text-amber-200 font-bold">${habitStreak(h)} day${habitStreak(h) === 1 ? '' : 's'} · automatic</p></div><span class="text-[10px] text-slate-500">${h.done ? 'Done today' : 'Not done today'}</span></li>`);
-      const manualRows = (state.streaks || []).map(s => `<li class="flex items-center justify-between gap-2 rounded-xl bg-slate-900/50 border border-slate-800/80 px-3 py-2"><div><p class="text-xs font-medium text-slate-200">${escapeHtml(s.label)}</p><p class="text-[11px] text-slate-400 font-bold">${Math.max(0, Number(s.days) || 0)} days · manual counter</p></div><button type="button" data-inc-streak="${escapeHtml(s.id)}" aria-label="Increase ${escapeHtml(s.label)} counter" class="w-7 h-7 rounded-full glass-btn text-xs font-bold text-indigo-200">+1</button></li>`);
-      list.innerHTML = [...habitRows, ...manualRows].join('') || '<li class="text-xs text-slate-500">Add a habit to start tracking streaks.</li>';
+      if (!list) return;
+      const manual = state.streaks || [];
+      list.innerHTML = manual.length ? manual.map(s => {
+        const d = Math.max(0, Number(s.days) || 0);
+        return `<li class="flex items-center justify-between gap-2 rounded-xl bg-slate-900/50 border border-slate-800/80 px-3 py-2.5">
+          <div class="min-w-0 flex-1">
+            <p class="text-xs sm:text-sm font-medium text-slate-100 truncate">${escapeHtml(s.label)}</p>
+            <p class="text-[11px] text-indigo-200 font-bold">${d} day${d === 1 ? '' : 's'}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-dec-streak="${escapeHtml(s.id)}" aria-label="Decrease ${escapeHtml(s.label)}" class="w-7 h-7 rounded-full glass-btn text-xs font-bold text-slate-300">−</button>
+            <button type="button" data-inc-streak="${escapeHtml(s.id)}" aria-label="Increase ${escapeHtml(s.label)}" class="w-7 h-7 rounded-full accent-btn text-xs font-bold">+1</button>
+            <button type="button" data-reset-streak="${escapeHtml(s.id)}" title="Reset to 0" aria-label="Reset ${escapeHtml(s.label)}" class="px-2 py-1 rounded-lg glass-btn text-[10px] font-medium text-slate-400 hover:text-amber-200">Reset</button>
+            <button type="button" data-del-streak="${escapeHtml(s.id)}" aria-label="Delete ${escapeHtml(s.label)}" class="text-slate-600 hover:text-rose-400 p-0.5"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+          </div>
+        </li>`;
+      }).join('') : '<li class="text-xs text-slate-400 text-center py-4">No custom counters yet—add one below.</li>';
+
       list.querySelectorAll('[data-inc-streak]').forEach(btn => btn.addEventListener('click', () => {
-        const streak = state.streaks.find(x => String(x.id) === btn.dataset.incStreak);
-        if (streak) streak.days = Math.max(0, Number(streak.days) || 0) + 1;
+        const s = state.streaks.find(x => String(x.id) === btn.dataset.incStreak);
+        if (s) s.days = Math.max(0, Number(s.days) || 0) + 1;
         saveState(); renderStreaks();
       }));
+      list.querySelectorAll('[data-dec-streak]').forEach(btn => btn.addEventListener('click', () => {
+        const s = state.streaks.find(x => String(x.id) === btn.dataset.decStreak);
+        if (s) s.days = Math.max(0, (Number(s.days) || 0) - 1);
+        saveState(); renderStreaks();
+      }));
+      list.querySelectorAll('[data-reset-streak]').forEach(btn => btn.addEventListener('click', () => {
+        const s = state.streaks.find(x => String(x.id) === btn.dataset.resetStreak);
+        if (!s) return;
+        const prev = Math.max(0, Number(s.days) || 0);
+        s.days = 0;
+        saveState(); renderStreaks();
+        showToast(`Reset "${s.label}"`, () => {
+          s.days = prev;
+          saveState(); renderStreaks();
+        });
+      }));
+      list.querySelectorAll('[data-del-streak]').forEach(btn => btn.addEventListener('click', () => {
+        const idx = state.streaks.findIndex(x => String(x.id) === btn.dataset.delStreak);
+        if (idx === -1) return;
+        const removed = state.streaks[idx];
+        state.streaks.splice(idx, 1);
+        saveState(); renderStreaks();
+        showToast(`Deleted "${removed.label}"`, () => {
+          if (state.streaks.some(x => String(x.id) === String(removed.id))) return;
+          state.streaks.splice(Math.min(idx, state.streaks.length), 0, removed);
+          saveState(); renderStreaks();
+        });
+      }));
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderMonths() {
@@ -1399,7 +1538,7 @@
       document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === 'view-' + view));
       document.querySelectorAll('.nav-tab').forEach(t => {
         const active = t.dataset.view === view;
-        t.className = 'nav-tab px-3 py-1 rounded-lg text-xs transition-all ' + (
+        t.className = 'nav-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs transition-all ' + (
           active
             ? 'font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/25'
             : 'font-medium text-slate-400 hover:text-slate-200 border border-transparent'
@@ -1409,6 +1548,7 @@
       if (view === 'analytics') renderAnalytics();
       if (view === 'calendar') renderCalendar();
       if (view === 'settings') renderSettings();
+      if (view === 'streaks') renderStreaks();
       if (view === 'today') renderAll();
     }
 
@@ -1440,9 +1580,31 @@
         }
       });
       ta.value = '';
+      const qPanel = document.getElementById('focusQuickAddPanel');
+      const qBtn = document.getElementById('toggleFocusQuickAddBtn');
+      if (qPanel) qPanel.classList.add('hidden');
+      if (qBtn) qBtn.setAttribute('aria-expanded', 'false');
       saveState(); renderHabits(); renderFocus(); renderProgressRing();
-      showToast(`Sorted ${taskAdded} focus & ${habitAdded} habit item(s)`);
+      showToast(habitAdded ? `Added ${taskAdded} checklist & ${habitAdded} habit item(s)` : `Added ${taskAdded} item(s) to checklist`);
     });
+
+    const focusQuickAddPanel = document.getElementById('focusQuickAddPanel');
+    const toggleFocusQuickAddBtn = document.getElementById('toggleFocusQuickAddBtn');
+    const closeFocusQuickAddBtn = document.getElementById('closeFocusQuickAddBtn');
+    if (toggleFocusQuickAddBtn && focusQuickAddPanel) {
+      toggleFocusQuickAddBtn.addEventListener('click', () => {
+        const willOpen = focusQuickAddPanel.classList.contains('hidden');
+        focusQuickAddPanel.classList.toggle('hidden', !willOpen);
+        toggleFocusQuickAddBtn.setAttribute('aria-expanded', String(willOpen));
+        if (willOpen) document.getElementById('brainDumpInput')?.focus();
+      });
+    }
+    if (closeFocusQuickAddBtn && focusQuickAddPanel) {
+      closeFocusQuickAddBtn.addEventListener('click', () => {
+        focusQuickAddPanel.classList.add('hidden');
+        toggleFocusQuickAddBtn?.setAttribute('aria-expanded', 'false');
+      });
+    }
 
     document.getElementById('waterMinusBtn').addEventListener('click', () => {
       state.water = Math.max(0, state.water - 1);
@@ -1503,19 +1665,49 @@
       saveState(); renderFocus(); renderProgressRing();
     });
 
+    document.getElementById('shufflePromptBtn')?.addEventListener('click', () => {
+      journalPromptIdx = (journalPromptIdx + 1) % JOURNAL_PROMPTS.length;
+      renderJournalPrompt();
+    });
+    document.getElementById('journalPromptText')?.addEventListener('click', () => {
+      const inp = document.getElementById('journalInput');
+      if (inp) {
+        inp.placeholder = JOURNAL_PROMPTS[journalPromptIdx];
+        inp.focus();
+      }
+    });
+    document.querySelectorAll('.journal-tag-pill').forEach(btn => btn.addEventListener('click', () => {
+      selectedJournalTag = selectedJournalTag === btn.dataset.jtag ? '' : btn.dataset.jtag;
+      renderJournalTags();
+    }));
+
     document.getElementById('journalForm').addEventListener('submit', e => {
       e.preventDefault();
       const input = document.getElementById('journalInput');
       const text = input.value.trim();
       if (!text) return;
       const label = new Date().toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' });
-      state.journal.unshift({ id: 'j_' + Date.now(), date: label, text });
+      const entry = { id: 'j_' + Date.now(), date: label, text };
+      if (selectedJournalTag) entry.tag = selectedJournalTag;
+      state.journal.unshift(entry);
       input.value = '';
+      selectedJournalTag = '';
       saveState(); renderJournal();
-      showToast('Line saved');
+      showToast(entry.tag ? `Saved (${entry.tag})` : 'Line saved');
     });
 
     document.getElementById('notesSearch').addEventListener('input', renderAllNotes);
+
+    document.getElementById('addStreakForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('newStreakInput');
+      const label = (inp?.value || '').trim();
+      if (!label) return;
+      state.streaks.push({ id: 's_' + Date.now(), label, days: 0 });
+      inp.value = '';
+      saveState(); renderStreaks();
+      showToast('Custom counter added');
+    });
 
     document.getElementById('calPrev').addEventListener('click', () => {
       calendarCursor.setMonth(calendarCursor.getMonth() - 1);
