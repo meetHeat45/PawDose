@@ -1064,6 +1064,37 @@ html[data-app-theme="linen"] #diaryBodyInput {
   padding-top: 6px !important;
 }
 
+/* =====================================================================
+   v22: HIGH-CONTRAST FIX FOR OPACITY-VARIANT LABELS & MOTIVATIONAL TEXT
+   Fixes text-indigo-100/90 & text-indigo-300/90 across ALL light themes
+   (Midori, Zen, Winter, Muji Grid, Moleskine, Swiss Print)
+   ===================================================================== */
+:is(
+  html[data-app-theme="midori"],
+  html[data-app-theme="zen"],
+  html[data-app-theme="winter"],
+  html[data-app-theme="muji"],
+  html[data-app-theme="moleskine"],
+  html[data-app-theme="swiss"]
+) :is(.text-indigo-100\/90, .text-indigo-300\/90, #snapshotGreetingEyebrow) {
+  color: var(--planner-accent-deep) !important;
+}
+:is(
+  html[data-app-theme="midori"],
+  html[data-app-theme="zen"],
+  html[data-app-theme="winter"],
+  html[data-app-theme="muji"],
+  html[data-app-theme="moleskine"],
+  html[data-app-theme="swiss"]
+) #dayMotivationText {
+  color: var(--t-text-soft) !important;
+  font-weight: 500;
+}
+/* Ensure Warm Linen & dark themes stay soft and crisp */
+html[data-app-theme="linen"] #dayMotivationText {
+  color: #dfd7c6 !important;
+}
+
   </style>
   <style id="editorialDesignSystem">
 /* =====================================================================
@@ -3136,20 +3167,9 @@ html[data-app-theme="moleskine"] .studio-theme-card {
 
       const pct = computeTodayPercent();
       const motEl = document.getElementById('dayMotivationText');
-      if (motEl) {
-        let msg = '';
-        if (pct >= 80) {
-          msg = `Strong momentum—${hrs}h ${mins}m left to finish everything on a high note.`;
-        } else if (hrs >= 14) {
-          msg = `Fresh stretch ahead (${hrs}h left). Knock out one meaningful task early—you can cover serious ground today.`;
-        } else if (hrs >= 8) {
-          msg = `Still ${hrs}h ${mins}m on the clock—one focused block right now can turn your whole day around.`;
-        } else if (hrs >= 3) {
-          msg = `${hrs}h ${mins}m left today. Plenty of time for one solid push before you wind down.`;
-        } else {
-          msg = `Only ${hrs}h ${mins}m left—grab one quick win or wrap up proud of what you moved today.`;
-        }
-        motEl.textContent = msg;
+      if (motEl && !motEl.dataset.initialized) {
+        showRandomMotivation(hrs, mins, pct);
+        motEl.dataset.initialized = '1';
       }
 
       // Exam countdown
@@ -4049,7 +4069,7 @@ html[data-app-theme="moleskine"] .studio-theme-card {
       if (view === 'settings') { renderSettings(); syncDiaryLockUI(); renderWidgetToggles(); }
       if (view === 'notes') renderJournal();
       if (view === 'streaks') renderStreaks();
-      if (view === 'today') renderAll();
+      if (view === 'today') { renderAll(); showRandomMotivation(); }
       document.querySelectorAll('#mobileBottomNav [data-mbn-view]').forEach(btn => {
         btn.setAttribute('aria-current', btn.dataset.mbnView === view ? 'page' : 'false');
       });
@@ -4272,6 +4292,54 @@ html[data-app-theme="moleskine"] .studio-theme-card {
         isPopNavigating = false;
       }
     });
+
+
+    // ===== v22: Random Non-Repeating Motivational Messages =====
+    const MOTIVATION_POOL = [
+      (h, m) => `You still have ${h}h ${m}m left today—one calm, focused hour changes everything.`,
+      (h, m) => `Small steps stack fast. Pick the single most important thing and give it 25 quiet minutes.`,
+      (h, m) => `${h}h left on the clock. Progress doesn't need perfection—just one finished block.`,
+      (h, m) => `You've got ${h}h ${m}m of daylight left in this day. Make one task future-you will thank you for.`,
+      (h, m) => `Start before you feel ready. Momentum shows up five minutes after you begin.`,
+      (h, m) => `Less juggling, more finishing. Cross off one small win right now.`,
+      (h, m) => `${h}h ${m}m remaining—steady focus beats frantic speed every single time.`,
+      (h, m) => `Protect your attention for one uninterrupted study block today.`,
+      (h, m) => `A quiet 20-minute push now is worth more than waiting for the perfect evening.`,
+      (h, m) => `Keep it simple: hydrate, clear one task, and leave a margin for rest.`,
+      (h, m) => `You don't have to finish everything today—just move the needle on what matters most.`,
+      (h, m) => `Consistency beats intensity. Show up for today's page and let it count.`,
+      (h, m) => `Still ${h}h ${m}m left to turn today into a day you're proud to look back on.`,
+      (h, m) => `Close the extra tabs in your head. One clear priority, one clean finish.`,
+      (h, m) => `Slow progress is still progress—keep moving forward with ${h}h left today.`,
+      (h, m) => `Take a breath, pick one row from Today's Focus, and start at minute zero.`,
+      (h, m) => `Good days are built from ordinary focus blocks done reliably.`,
+      (h, m) => `Whatever the morning looked like, the next ${h}h ${m}m are still yours.`
+    ];
+    let _lastMotIdx = -1;
+    function showRandomMotivation(hrs, mins, pct) {
+      const motEl = document.getElementById('dayMotivationText');
+      if (!motEl) return;
+      if (typeof hrs !== 'number' || typeof mins !== 'number') {
+        const now = new Date();
+        const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+        const totalMins = Math.max(0, Math.floor((end - now) / 60000));
+        hrs = Math.floor(totalMins / 60);
+        mins = totalMins % 60;
+      }
+      try {
+        if (_lastMotIdx === -1) {
+          const saved = Number(sessionStorage.getItem('planner_last_mot_idx'));
+          if (Number.isInteger(saved)) _lastMotIdx = saved;
+        }
+      } catch (_) {}
+      let idx = Math.floor(Math.random() * MOTIVATION_POOL.length);
+      if (MOTIVATION_POOL.length > 1 && idx === _lastMotIdx) {
+        idx = (idx + 1 + Math.floor(Math.random() * (MOTIVATION_POOL.length - 1))) % MOTIVATION_POOL.length;
+      }
+      _lastMotIdx = idx;
+      try { sessionStorage.setItem('planner_last_mot_idx', String(idx)); } catch (_) {}
+      motEl.textContent = MOTIVATION_POOL[idx](hrs, mins, pct);
+    }
 
     // Bind events
     document.querySelectorAll('[data-view]').forEach(btn => {

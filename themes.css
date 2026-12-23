@@ -897,3 +897,34 @@ html[data-app-theme="linen"] #diaryBodyInput {
   line-height: 28px !important;
   padding-top: 6px !important;
 }
+
+/* =====================================================================
+   v22: HIGH-CONTRAST FIX FOR OPACITY-VARIANT LABELS & MOTIVATIONAL TEXT
+   Fixes text-indigo-100/90 & text-indigo-300/90 across ALL light themes
+   (Midori, Zen, Winter, Muji Grid, Moleskine, Swiss Print)
+   ===================================================================== */
+:is(
+  html[data-app-theme="midori"],
+  html[data-app-theme="zen"],
+  html[data-app-theme="winter"],
+  html[data-app-theme="muji"],
+  html[data-app-theme="moleskine"],
+  html[data-app-theme="swiss"]
+) :is(.text-indigo-100\/90, .text-indigo-300\/90, #snapshotGreetingEyebrow) {
+  color: var(--planner-accent-deep) !important;
+}
+:is(
+  html[data-app-theme="midori"],
+  html[data-app-theme="zen"],
+  html[data-app-theme="winter"],
+  html[data-app-theme="muji"],
+  html[data-app-theme="moleskine"],
+  html[data-app-theme="swiss"]
+) #dayMotivationText {
+  color: var(--t-text-soft) !important;
+  font-weight: 500;
+}
+/* Ensure Warm Linen & dark themes stay soft and crisp */
+html[data-app-theme="linen"] #dayMotivationText {
+  color: #dfd7c6 !important;
+}
